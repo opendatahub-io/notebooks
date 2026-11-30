@@ -62,6 +62,12 @@ The `.pinact.yaml` at repo root configures this automatically.
 Renovate/MintMaker is configured (`enabledManagers` includes `github-actions`) to
 automatically propose SHA pin updates when new action versions are released.
 
+The exception is `fullsend-ai/fullsend`, which a package rule in
+`.github/renovate.json5` excludes. The fullsend workflow files and
+`.fullsend/config.yaml` are rendered from `repos.yaml`, so do not edit or re-pin
+them by hand. To upgrade fullsend, change `github.fullsend_ref` in `repos.yaml`
+and run `fullsend repos install` (see the header of `repos.yaml`).
+
 ## Actions without major tags
 
 Some actions only publish exact version tags (no `v8` major tag, only `v8.0.0`):
