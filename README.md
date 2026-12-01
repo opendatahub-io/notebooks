@@ -14,7 +14,7 @@ For a deeper understanding of the architecture underlying this repository, pleas
 ### Prerequisites
 Make sure the following tools are installed in your environment:
  - podman/docker
- - python 3.14
+ - python 3.14 or higher
  - [uv](https://docs.astral.sh/uv/)
  - make (on macOS: `brew install make` and add `/opt/homebrew/opt/make/libexec/gnubin` to `PATH`)
  - curl
