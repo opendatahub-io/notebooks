@@ -77,6 +77,8 @@ MintMaker runs on `opendatahub-io/notebooks` `main` and on the supported RHDS re
 
 The repository also has a self-hosted workflow at `.github/workflows/renovate-self-hosted.yaml`. It runs daily at 05:00 UTC for the configured repositories and can be started manually with `workflow_dispatch`, including lookup, full, and extract dry-run modes. Self-hosted runs process Dockerfiles, custom regex managers, and GitHub Actions; Tekton is intentionally excluded because MintMaker handles it.
 
+`fullsend-ai/fullsend` is excluded from the `github-actions` updates by a package rule. fullsend is upgraded by changing `github.fullsend_ref` in `repos.yaml` and running `fullsend repos install`, which rewrites the fullsend workflow files together; a pin-only bump leaves them on different versions.
+
 `"forkProcessing": "enabled"` permits Renovate to process forks, but does not independently schedule or launch runs there. Actual execution is controlled by MintMaker's branch configuration or the self-hosted workflow.
 
 Validate the repository-specific configuration with:

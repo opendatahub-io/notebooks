@@ -1,17 +1,35 @@
 # fullsend manifest for opendatahub-io/notebooks.
 #
 # This file is the source of truth for fullsend in this repo.
-# fullsend renders .fullsend/config.yaml and .github/workflows/fullsend.yaml
-# from it and overwrites any direct edit to those files on the next install.
+# fullsend renders .fullsend/config.yaml and the fullsend workflow files
+# (fullsend.yaml, fullsend-fork-pr.yaml, fullsend-poll-jira.yml and
+# prioritize.yml under .github/workflows/) from it and overwrites any direct
+# edit to those files on the next install.
 #
 # To change a setting or upgrade fullsend:
-#   1. Edit this file (to upgrade, bump github.fullsend_ref to a released tag).
+#   1. Edit this file (to upgrade, bump github.fullsend_ref to a released tag,
+#      and move the code agent's source: URL below to the matching
+#      fullsend-ai/agents release, or it stays on the old one). Then check
+#      that triage still does not start from Jira: at v0.58.0 that rests
+#      only on the triage entry having no source:, and a later fullsend
+#      release (fullsend#9831) starts it from Jira by default.
 #   2. Download the fullsend CLI of the SAME release as fullsend_ref:
 #      https://github.com/fullsend-ai/fullsend/releases
 #   3. As a repo admin: fullsend repos install -f repos.yaml --dry-run
 #      then:            fullsend repos install -f repos.yaml
 #   4. Merge the PR that install opens, and commit any edits install makes
 #      to this file.
+#
+# Renovate does not upgrade fullsend (see the fullsend-ai/fullsend rule in
+# .github/renovate.json5). It can only move the uses: pin, which leaves the
+# workflow files, this file and the code agent's source: on different
+# versions.
+#
+# The Jira poll needs two repository secrets that install does not create
+# here: FULLSEND_JIRA_CLIENT_ID and FULLSEND_JIRA_CLIENT_SECRET (the Jira
+# service account's OAuth credential). Do not add them to
+# red-hat-data-services/notebooks: this file reaches it through the sync
+# from this repo, and its poll would then act on this repo's Jira issues.
 #
 # Docs: https://github.com/fullsend-ai/fullsend/blob/main/docs/cli/repos.md
 ---
@@ -22,14 +40,64 @@ defaults:
   config:
     inference:
       project: it-gcp-adlc-user-rhai
+    # fullsend accepts one tracker per repository. Jira replaces the GitHub
+    # block that let agents open issues in other repositories of the
+    # opendatahub-io and red-hat-data-services orgs. Issues in this
+    # repository itself are still allowed. Jira also becomes the default
+    # tracker of the `fullsend issues` commands, and RHAI a project that
+    # agents may create issues in. The built-in agents pick the tracker
+    # from where a run started, so GitHub-started runs still use GitHub.
     tracker:
-      github:
-        allowed_targets:
-          orgs:
-            - opendatahub-io
-            - red-hat-data-services
+      jira:
+        base_url: https://redhat.atlassian.net
+        project: RHAI
+        poll:
+          enabled: true
+          # RHAI issues whose URL field names this repository (with or
+          # without a trailing slash) and that are not finished.
+          query: >-
+            "URL[URL Field]" in ("https://github.com/opendatahub-io/notebooks",
+            "https://github.com/opendatahub-io/notebooks/")
+            AND statusCategory != Done ORDER BY updated DESC
+    # Jira users who may start agents from an RHAI issue, by Jira account
+    # ID (the last part of the user's Jira profile URL), each with the
+    # person's GitHub handle. Everyone else is ignored. Ask for the code
+    # agent by adding the ready-to-code label (fullsend ADR 0096).
+    # labels: allowlist makes this list apply to labels too. To ask again,
+    # remove the label and add it back.
+    authorization:
+      - provider: jira
+        write:
+          accounts:
+            - "712020:827a9d62-5a58-4f8d-adc4-571c3fb2ad23"  # jwm4
+            - "70121:b074b443-a102-4ceb-8bae-cb348a503905"  # ysok
+            - "712020:4c6fa1db-f30f-43b0-b44b-e69732682b58"  # ayush17
+            - "712020:4d8ab7b7-4491-490a-b85b-8246663b9db3"  # nickommen
+            - "712020:edc01a19-169f-4c40-a837-d2e5ba10ad89"  # atheo89
+            - "63063ec0716dceb83cfee4c7"  # daniellutz
+            - "712020:c6b14253-2030-476c-8b20-50ad930db95e"  # dibryant
+            - "712020:45267848-9515-45c1-97b6-045e9ef40879"  # mtchoum1
+        labels: allowlist
+    # This repository is public and RHAI is not. For runs started from
+    # Jira, keep the agent's conversation out of the run artifact and its
+    # output out of the job log. Not covered: the job log still shows the
+    # issue key, URL, type and labels and the Jira account ID of the person
+    # who asked, and for a run started by a /fs-code comment the full text
+    # of that comment. A label carries no text, which is one more reason to
+    # ask by label. Pull requests, commits and branch names the agent
+    # writes are public too, and the agent may quote issue text in them.
+    artifacts:
+      by_source:
+        jira: metadata
+    progress:
+      by_source:
+        jira: quiet
     agents:
       - name: code
+        # The Jira poller only dispatches agents that have a source
+        # (fullsend#9503). Pinned to the fullsend-ai/agents v0.58.0 commit. The
+        # pin applies to every code agent run, GitHub-started ones included.
+        source: https://raw.githubusercontent.com/fullsend-ai/agents/8f5ebd4ad8021d6d593e1f692e81bb22ce2549da/harness/code.yaml#sha256=1f5654a5d2f5f2b189126b7341e51496b82dc77749ec7a4d90221e32bb3809f0
         enabled: true
         runtime: claude
         model: opus
@@ -51,11 +119,17 @@ defaults:
       - name: retro
         enabled: false
       - name: triage
+        # No source: on purpose, so triage does not start from Jira. A Jira
+        # triage run comments on the issue, changes its labels and can close
+        # it, and with a source it would also start by itself whenever a
+        # listed person opens an issue or edits its summary or description.
+        # Triage on GitHub issues is unaffected. Re-check this on every
+        # fullsend_ref bump (see the upgrade steps at the top of this file).
         enabled: true
         model: sonnet
 github:
   # The CLI that runs install must be this same release.
-  fullsend_ref: v0.57.1
+  fullsend_ref: v0.58.0
   repos:
     - name: opendatahub-io/notebooks
       config:
