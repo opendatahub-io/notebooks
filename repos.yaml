@@ -102,7 +102,14 @@ defaults:
         runtime: claude
         model: opus
       - name: fix
-        enabled: false
+        # Acts on review feedback on a pull request whose branch is in this
+        # repository (not on fork pull requests): started by the review agent
+        # requesting changes, or by a /fs-fix comment from someone with write
+        # access. Uses the same GitHub App as the code agent, and the same
+        # runtime and model.
+        enabled: true
+        runtime: claude
+        model: opus
       - name: prioritize
         enabled: false
       - name: review
