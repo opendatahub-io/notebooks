@@ -431,6 +431,7 @@ marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' a
 wheels = [
     { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/feast-0.67.0+rhaiv.1-2-py3-none-any.whl", upload-time = 2026-10-29T20:48:03Z, size = 8431475, hashes = { sha256 = "6f394e33b3b6fe6cfce86a321303ad5ed9bfa8eccf3a9b3ec95e07c4e377e615" } },
     { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/feast-0.67.0+rhaiv.1-3-py3-none-any.whl", upload-time = 2026-11-10T19:44:50Z, size = 8468804, hashes = { sha256 = "c927a8cba4de93e0401a23db6e861389e639ee20ea7e9140c6e41c200ab59ba8" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/feast-0.67.0+rhaiv.1-4-py3-none-any.whl", upload-time = 2026-12-01T18:22:26Z, size = 8469067, hashes = { sha256 = "c75700334768a9bbe784e6d69f0af686b77d7416f8f8b1302389a5a5d26524c6" } },
 ]
 
 [[packages]]
@@ -765,12 +766,6 @@ name = "jupyter-bokeh"
 version = "4.1.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/jupyter_bokeh-4.1.0-1-py3-none-any.whl", upload-time = 2026-10-13T04:48:47Z, size = 1335041, hashes = { sha256 = "2160529ae0af3d0e4cba52a201edb9217f994a87a801f9fc53b539db14cdf152" } }]
-
-[[packages]]
-name = "jupyter-builder"
-version = "1.3.0"
-marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/jupyter_builder-1.3.0-1-py3-none-any.whl", upload-time = 2026-11-18T21:44:25Z, size = 952101, hashes = { sha256 = "07081eebc01d8098ddbe7cfcea4de62b85f0ebe75194d34f2e6f2bb570cc4571" } }]
 
 [[packages]]
 name = "jupyter-client"
@@ -1200,9 +1195,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "notebook"
-version = "7.6.5"
+version = "7.5.8"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/notebook-7.6.5-1-py3-none-any.whl", upload-time = 2026-11-10T19:44:50Z, size = 5631708, hashes = { sha256 = "a2155639f64eef1cd39901921cc52f3b2e4fb5f567a09a9e380bcbc32a5e1b9a" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda13.0-torch2.13-el9.8/notebook-7.5.8-1-py3-none-any.whl", upload-time = 2026-10-20T04:17:22Z, size = 14588443, hashes = { sha256 = "c42e0e5042721f856d1074e3e3534cd254e310ad4fec334a801029e502f19041" } }]
 
 [[packages]]
 name = "notebook-shim"
