@@ -245,6 +245,12 @@ marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' a
 wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/jsonschema_specifications-2025.9.1-1-py3-none-any.whl", upload-time = 2026-10-08T18:41:16Z, size = 20294, hashes = { sha256 = "c572e5dc90be3b3db801c1091a55bb60a5ed979e0b36115bef89f9ec97c71166" } }]
 
 [[packages]]
+name = "jupyter-builder"
+version = "1.3.1"
+marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/jupyter_builder-1.3.1-1-py3-none-any.whl", upload-time = 2026-11-30T14:22:42Z, size = 952873, hashes = { sha256 = "4f4aab83b5fd66b2409076f9974c691ef231b5ff69f679746bcf80ff71c5cb80" } }]
+
+[[packages]]
 name = "jupyter-client"
 version = "8.10.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
@@ -288,9 +294,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm
 
 [[packages]]
 name = "jupyterlab"
-version = "4.5.11"
+version = "4.6.6"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/jupyterlab-4.5.11-1-py3-none-any.whl", upload-time = 2026-10-20T02:52:03Z, size = 12457449, hashes = { sha256 = "5b35482521f173deb835f94ca7ec6637286949e76d27c705786f2cb7fa3720c9" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/rocm7.14-torch2.12-el9.8/jupyterlab-4.6.6-1-py3-none-any.whl", upload-time = 2026-11-10T19:44:47Z, size = 17336758, hashes = { sha256 = "49f49d25f1ff1b3cff153230c9f7e036aecc373310f0f7b30e6968c7d0611637" } }]
 
 [[packages]]
 name = "jupyterlab-git"

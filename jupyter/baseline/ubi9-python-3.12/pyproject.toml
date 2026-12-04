@@ -43,6 +43,11 @@ environments = [
 ]
 
 override-dependencies = [
+    # CVE-2026-102831 / CVE-2026-102832: odh-elyra 5.0.x requires jupyterlab~=4.5.0,
+    # which keeps notebook 7.5.8. notebook 7.6.5 requires jupyterlab>=4.6.6,<4.7.
+    # Public-index locks do not read dependencies/overrides.txt. Same arch gate as
+    # the jupyterlab meta deps so this does not pull JupyterLab onto ppc64le/s390x.
+    "jupyterlab>=4.6.6,<4.7; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')",
     # odh-elyra pins jupyter-resource-usage<1.2.dev0, but 1.1.1 needs psutil<6 while
     # ipython 9.14+ on the RH index needs psutil>=7. Index ships 1.2.1.
     # Keep the same arch markers as the direct dep: an ungated override pulls

@@ -11,8 +11,11 @@ urllib3>=2.7.0
 keras>=3.13.1
 # RHAIENG-3210: CVE-2026-40192 Pillow FITS GZIP decompression bomb
 pillow>=12.2.0
-# RHAIENG-4890: CVE-2026-42557 JupyterLab HTML command injection
-jupyterlab>=4.5.7
+# CVE-2026-102831: clipboard XSS. Patched in 4.6.4; notebook 7.6.5 requires >=4.6.6.
+jupyterlab>=4.6.6
+# CVE-2026-102831 (high) and CVE-2026-102832 (medium): notebook <7.6.3.
+# Without this floor the resolver keeps 7.5.8 to satisfy odh-elyra's jupyterlab~=4.5.0.
+notebook>=7.6.5
 # RHAIENG-3644: CVE-2026-0846 NLTK arbitrary file read via improper path validation
 nltk>=3.9.3
 # RHAIENG-5355: CVE-2026-48710 Starlette security restriction bypass via malformed HTTP Host header
