@@ -187,6 +187,7 @@ Most dependency/CVE work is `chore`. See `.coderabbit.yaml` for validation rules
   see [CONTRIBUTING.md](CONTRIBUTING.md).
 - For GitHub Actions changes, run the SHA pinning flow in [`.github/AGENTS.md`](.github/AGENTS.md).
 - For browser tests, follow [`tests/browser/AGENTS.md`](tests/browser/AGENTS.md) instead of inventing local conventions.
+- For AIPCC package requests on ODH `main`, use the fondue target branch `main`.
 
 ## Local-only notes
 
