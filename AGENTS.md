@@ -188,11 +188,6 @@ Most dependency/CVE work is `chore`. See `.coderabbit.yaml` for validation rules
 - For GitHub Actions changes, run the SHA pinning flow in [`.github/AGENTS.md`](.github/AGENTS.md).
 - For browser tests, follow [`tests/browser/AGENTS.md`](tests/browser/AGENTS.md) instead of inventing local conventions.
 
-## Package sources
-
-- ODH `main` builds use public PyPI.
-- RHOAI/AIPCC builds use the AIPCC index.
-
 ## AIPCC package requests
 
 When asked to request AIPCC to onboard a new package, fill out and submit the [AIPCC package request form](https://team-tracker.apps.int.spoke.prod.us-west-2.aws.paas.redhat.com/#/product-builds/package-request). Use the request details provided by the user; ask for any required information that is missing before submitting.
