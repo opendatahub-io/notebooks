@@ -134,7 +134,7 @@ def _discover_candidate_dirs() -> list[Path]:
         "Pipfile.lock.cpu",
         "Pipfile.lock.gpu",
     )
-    roots = ("jupyter", "codeserver", "codeserver-baseline", "runtimes")
+    roots = ("jupyter", "codeserver", "codeserver-baseline", "codeserver-minimal", "runtimes")
     seen: set[Path] = set()
     out: list[Path] = []
     for root in roots:

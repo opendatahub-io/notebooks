@@ -4,9 +4,12 @@
 # for obsolete, broken, or dangerous pins. Do not hesitate to fix or remove
 # anything that is no longer justified — do the right thing immediately.
 
-# Pin version due to conflicts issues with the latest: https://redhat-internal.slack.com/archives/C05TTTYG599/p1787186871895519?thread_ts=1787154375.793519&cid=C05TTTYG599
-jupyterlab>=4.5.7,<4.6
-
 # RHAIENG-7790: pandas 2.3.x cannot unpickle its own data (RHOAIENG-99347).
 # 3.0.6 is fixed, but feast and mlflow cap pandas<3, so every image stays on 2.2.3.
 pandas==2.2.3
+
+# CVE-2026-102831 / CVE-2026-102832: odh-elyra 5.0.x requires jupyterlab~=4.5.0,
+# which pulls notebook 7.5.8 (both CVEs; fixed in notebook 7.6.3). notebook 7.6.5
+# requires jupyterlab>=4.6.6,<4.7. This replaces elyra's pin. Remove it when
+# odh-elyra allows JupyterLab 4.6.
+jupyterlab>=4.6.6,<4.7
