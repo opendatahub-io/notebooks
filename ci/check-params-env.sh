@@ -1230,4 +1230,18 @@ for file_ in  "${PARAMS_ENV_PATH}" "${PARAMS_LATEST_ENV_PATH}"; do
     fi
 done
 
+# The Quay fallback in check_image() lets pre-GA digests pass. For RHOAI keepers and
+# retiring stubs, also require GA (registry.redhat.io) digests that are listed in the
+# Disconnected Install Helper so disconnected mirrors don't miss them.
+if [ "${_MANIFESTS_VARIANT}" = "rhoai" ]; then
+    echo "Checking RHOAI keeper/retiring-stub digests against registry.redhat.io and the DIH"
+    if python3 ci/check-rhoai-dih-digests.py --params "${PARAMS_ENV_PATH}"; then
+        echo "------------------------"
+    else
+        echo "The '${PARAMS_ENV_PATH}' file has pre-GA or DIH-missing digests, please check above!"
+        echo "------------------------"
+        ret_code=1
+    fi
+fi
+
 exit "${ret_code}"
