@@ -183,10 +183,11 @@ Use the **stdlib-only** baseline Elyra pipeline with this image as the runtime
 
 | Path | Detail |
 |------|--------|
-| ODH PR / push | `.tekton/odh-workbench-jupyter-universal-cpu-py312-c9s-*-request.yaml` / `*-push.yaml` |
-| Manual PR trigger | `/build-jupyter-universal` (also `/build-konflux` / `/kfbuild-all`) |
-| Hermetic | `hermetic: true`; prefetch mongocli (gomod), `prefetch-input/odh` (rpm+generic), pip from `requirements.cpu.txt` |
-| Platforms | `linux/x86_64`, `arm64`, `ppc64le`, `s390x` |
+| ODH PR / push (CPU) | `.tekton/odh-workbench-jupyter-universal-cpu-py312-c9s-*-request.yaml` / `*-push.yaml` |
+| ODH PR / push (CUDA) | `.tekton/odh-workbench-jupyter-universal-cuda-py312-ci-pull-request.yaml` / `-ci-push.yaml` |
+| Manual PR trigger | CPU: `/build-jupyter-universal`; CUDA: `/build-universal-cuda` (both also `/build-konflux` / `/kfbuild-all`) |
+| Hermetic | `hermetic: true`; prefetch mongocli (gomod), `prefetch-input/odh` (rpm+generic), pip from `requirements.cpu.txt` / `requirements.cuda.txt` |
+| Platforms | CPU: `linux/x86_64`, `arm64`, `ppc64le`, `s390x`; CUDA: `linux/x86_64`, `arm64` |
 | GHA matrix | `jupyter-universal-ubi9-python-3.12` (ODH + RHOAI) in `ci/cached-builds/gen_gha_matrix_jobs.py` |
 | Group test | `.tekton/notebooks-group-testing-pipeline.yaml` includes deploy/test/undeploy for universal |
 
