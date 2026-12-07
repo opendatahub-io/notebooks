@@ -253,7 +253,7 @@ This follows [Konflux: Overriding compute resources](https://konflux-ci.dev/docs
 
 ### PR builds
 
-Bare `/retest` and bare `/test` are [PaC GitOps commands](https://pipelinesascode.com/docs/guides/gitops-commands/) that still evaluate each pipeline's `on-cel-expression` (including `pathChanged()`). They only affect pipelines whose CEL matches the PR's changed files — typically the same subset that auto-triggered on push. They do **not** start all 22 pipelines. Use `/build-konflux` or `/kfbuild-all` to bypass CEL and trigger everything (see [How PR comment commands match pipelines](#how-pr-comment-commands-match-pipelines) below).
+Bare `/retest` and bare `/test` are [PaC GitOps commands](https://pipelinesascode.com/docs/guides/gitops-commands/) that still evaluate each pipeline's `on-cel-expression` (including `pathChanged()`). They only affect pipelines whose CEL matches the PR's changed files — typically the same subset that auto-triggered on push. They do **not** start all 23 pipelines. Use `/build-konflux` or `/kfbuild-all` to bypass CEL and trigger everything (see [How PR comment commands match pipelines](#how-pr-comment-commands-match-pipelines) below).
 
 PaC *intends* bare `/retest` to retry only **failed** pipelines within that CEL-matched subset, but in our Konflux setup that success filtering is **unreliable**: bare `/retest` often re-runs **all** CEL-matched pipelines on the commit, including ones that already passed. This is especially likely after PipelineRun pruning (`max-keep-runs: 3` on our pipelines) — see [tektoncd/pipelines-as-code#2580](https://github.com/tektoncd/pipelines-as-code/issues/2580) ([`filterSuccessfulTemplates`](https://github.com/openshift-pipelines/pipelines-as-code/blob/main/pkg/matcher/annotation_matcher.go#L451); GitHub [`GetCommitStatuses`](https://github.com/openshift-pipelines/pipelines-as-code/blob/main/pkg/provider/github/github.go#L383-L385) returns `nil`, so Konflux Checks API results are not used as fallback). Verified on [PR #4161](https://github.com/opendatahub-io/notebooks/pull/4161) (5 passed + 2 failed → all 7 CEL-matched pipelines restarted after bare `/retest`).
 
@@ -269,7 +269,7 @@ PaC evaluates PipelineRun templates differently depending on the comment:
 
 | Command | Matching | Scope on ODH | Success filter |
 |---------|----------|--------------|----------------|
-| `/build-konflux` / `/kfbuild-all` | `on-comment` regex; **CEL skipped** ([source](https://github.com/openshift-pipelines/pipelines-as-code/blob/main/pkg/matcher/annotation_matcher.go#L275-L307)) | All **22** PR pipelines | None |
+| `/build-konflux` / `/kfbuild-all` | `on-comment` regex; **CEL skipped** ([source](https://github.com/openshift-pipelines/pipelines-as-code/blob/main/pkg/matcher/annotation_matcher.go#L275-L307)) | All **23** PR pipelines | None |
 | `/build-<type>` | `on-comment` regex; **CEL skipped** | One pipeline | None |
 | bare `/test` | Built-in GitOps; **CEL evaluated** | Pipelines whose `pathChanged()` is true for this PR | None |
 | bare `/retest` | Same CEL scope as bare `/test` | Same subset | *Intended* failed-only; **unreliable** on GitHub — [#2580](https://github.com/tektoncd/pipelines-as-code/issues/2580) |
@@ -304,7 +304,7 @@ Our push pipelines use `on-cel-expression` combining event + branch + `pathChang
 `*-pull-request.yaml` declares a regex like
 `^/(kfbuild\-all|build\-konflux|build\-base\-cpu)`.
 
-- `/kfbuild-all` or `/build-konflux` -- triggers all PR build pipelines (22 on ODH)
+- `/kfbuild-all` or `/build-konflux` -- triggers all PR build pipelines (23 on ODH)
 - `/build-<type>` -- triggers a specific image, e.g.:
   - `/build-base-cpu`, `/build-base-cuda-12-9`, `/build-base-cuda-13-0`, `/build-base-rocm`
   - `/build-runtime-minimal-cpu`, `/build-runtime-datascience`
@@ -314,6 +314,7 @@ Our push pipelines use `on-cel-expression` combining event + branch + `pathChang
   - `/build-datascience`, `/build-codeserver`, `/build-codeserver-baseline`, `/build-jupyter-baseline`, `/build-runtime-baseline`
   - `/build-pytorch-cuda`, `/build-pytorch-llmcompressor`
   - `/build-tensorflow-cuda`
+  - `/build-jupyter-universal`, `/build-universal-cuda`
 - `/group-test` -- triggers the integration test pipeline (ODH only; tests the `main`-sourced CI/nightly images — see [Integration Testing guide](konflux-integration.md))
 - `kfbuild-*` labels -- PR labels also trigger builds on RHDS (e.g. `kfbuild-all`, `kfbuild-runtime`, `kfbuild-workbench`, `kfbuild-cpu`, `kfbuild-cuda`, `kfbuild-rocm`, `kfbuild-pytorch`, `kfbuild-tensorflow`, etc.)
 

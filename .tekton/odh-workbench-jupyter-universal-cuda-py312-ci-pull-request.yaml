@@ -7,25 +7,26 @@ metadata:
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/cancel-in-progress: "false"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
-    pipelinesascode.tekton.dev/on-comment: ^/(kfbuild\-all|build\-konflux|build\-jupyter\-universal)
+    pipelinesascode.tekton.dev/on-comment: ^/(kfbuild\-all|build\-konflux|build\-universal\-cuda)
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "pull_request" && target_branch == "main" &&
       !("manifests/base/params-latest.env".pathChanged()) &&
       (
-        ".tekton/odh-workbench-jupyter-universal-cuda-py312-pull-request.yaml".pathChanged() ||
+        ".tekton/odh-workbench-jupyter-universal-cuda-py312-ci-pull-request.yaml".pathChanged() ||
         "jupyter/universal/ubi9-python-3.12/**".pathChanged() ||
         "jupyter/universal/ubi9-python-3.12/build-args/cuda.conf".pathChanged() ||
         "jupyter/utils/**".pathChanged() ||
         "jupyter/minimal/ubi9-python-3.12/start-notebook.sh".pathChanged() ||
         "prefetch-input/mongocli/**".pathChanged() ||
-        "prefetch-input/odh/**".pathChanged()
+        "prefetch-input/elyra-v4.3.1/**".pathChanged() ||
+        "base-images/utils/**".pathChanged()
       ) && body.repository.full_name == "opendatahub-io/notebooks"
   creationTimestamp: null
   labels:
     appstudio.openshift.io/application: opendatahub-builds
     appstudio.openshift.io/component: odh-workbench-jupyter-universal-cuda-py312-ci
     pipelines.appstudio.openshift.io/type: build
-  name: odh-workbench-jupyter-universal-cuda-py312-on-pull-request
+  name: odh-workbench-jupyter-universal-cuda-py312-ci-on-pull-request
   namespace: open-data-hub-tenant
 spec:
   timeouts:
