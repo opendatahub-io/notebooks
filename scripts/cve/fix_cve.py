@@ -17,7 +17,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from scripts.cve.cve_groups import CVEGroup, discover_open_groups, group_from_issue, resolve_input
+from scripts.cve.cve_groups import (
+    CVEGroup,
+    QueueSelection,
+    discover_open_groups,
+    discover_queue,
+    group_from_issue,
+    resolve_input,
+)
 from scripts.cve.jira_client import JiraClient
 from scripts.cve.plan_fix import build_fix_plan, format_plan
 
@@ -101,10 +108,38 @@ def _build_parser() -> argparse.ArgumentParser:
         default=Path("tests/unit/scripts/cve/fixtures/classify"),
         help="Offline Jira fixtures keyed by issue id",
     )
+    parser.add_argument(
+        "--status",
+        action="store_true",
+        help="Show assigned-to-me, unassigned, and other-owner CVE groups",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Plan only; no git/PR/Jira writes")
     parser.add_argument("--pretty", action="store_true", help="Pretty-print JSON plan output")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable plan JSON")
     return parser
+
+
+def format_queue(selection: QueueSelection) -> str:
+    """Text report for /fix-cve status."""
+    lines = [f"Next run: {selection.scope}"]
+
+    def _block(title: str, groups: list[CVEGroup]) -> None:
+        lines.append(f"{title} ({len(groups)})")
+        if not groups:
+            lines.append("  (none)")
+            return
+        for group in groups:
+            lines.append(f"  {group.group_key}  tickets={group.ticket_count}")
+
+    _block("Assigned to me", selection.assigned_to_me)
+    _block("Unassigned", selection.unassigned)
+    lines.append(f"Left with another owner ({len(selection.skipped)})")
+    if not selection.skipped:
+        lines.append("  (none)")
+    else:
+        for group_key, reason in selection.skipped:
+            lines.append(f"  {group_key}  {reason}")
+    return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -116,6 +151,12 @@ def main(argv: list[str] | None = None) -> int:
         client = JiraClient.from_env()
     except Exception:
         client = None
+
+    if args.status:
+        if client is None:
+            raise SystemExit("Jira client required for --status")
+        print(format_queue(discover_queue(client, max_results=args.max_results)))
+        return 0
 
     groups = _resolve_groups(client, args)
     if not groups:

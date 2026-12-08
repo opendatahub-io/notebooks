@@ -23,7 +23,7 @@ BRANCH_SUFFIX_RE = re.compile(r"\[rhoai-(\d+\.\d+)]", re.IGNORECASE)
 CVE_ID_RE = re.compile(r"^CVE-\d{4}-\d+$", re.IGNORECASE)
 BRANCH_VALUE_RE = re.compile(r"^rhoai-\d+\.\d+$", re.IGNORECASE)
 
-SEARCH_FIELDS = "key,summary,status,labels,description,issuetype,issuelinks,project,components,due"
+SEARCH_FIELDS = "key,summary,status,labels,description,issuetype,issuelinks,project,components,due,assignee"
 
 
 @dataclass
@@ -111,14 +111,32 @@ def _escape_jql_string(value: str) -> str:
     return value.replace("\\", "\\\\").replace('"', '\\"')
 
 
-def notebooks_prodsec_jql(*, extra: str = "", unresolved_only: bool = True) -> str:
-    """JQL for ProdSec Notebooks Images vulnerabilities in RHOAIENG and RHAI."""
+def notebooks_prodsec_jql(
+    *,
+    extra: str = "",
+    unresolved_only: bool = True,
+    assignee_scope: str | None = None,
+) -> str:
+    """JQL for ProdSec Notebooks Images vulnerabilities in RHOAIENG and RHAI.
+
+    ``assignee_scope`` is ``None`` (any assignee), ``"current"`` (``currentUser()``),
+    or ``"empty"`` (unassigned).
+    """
     resolution = "AND resolution = Unresolved " if unresolved_only else ""
+    if assignee_scope is None:
+        assignee = ""
+    elif assignee_scope == "current":
+        assignee = "AND assignee = currentUser() "
+    elif assignee_scope == "empty":
+        assignee = "AND assignee is EMPTY "
+    else:
+        raise ValueError(f"unsupported assignee_scope: {assignee_scope!r}")
     projects = ", ".join(PRODSEC_PROJECTS)
     base = (
         f"project in ({projects}) AND issuetype in (Bug, Vulnerability, Weakness) "
         f"AND labels = SecurityTracking {resolution}"
-        f'AND component = "{NOTEBOOKS_IMAGES_COMPONENT}"'
+        f'AND component = "{NOTEBOOKS_IMAGES_COMPONENT}" '
+        f"{assignee}".rstrip()
     )
     if extra:
         return f"{base} AND {extra} ORDER BY created DESC"
@@ -284,11 +302,123 @@ def resolve_input(
     raise ValueError(f"Unsupported issue project for /fix-cve: {project or token}")
 
 
-def discover_open_groups(client: JiraClient, *, max_results: int = 500) -> list[CVEGroup]:
+def issue_assignee_id(issue: dict[str, Any]) -> str | None:
+    """Jira account id, or None when the ticket is unassigned."""
+    assignee = (issue.get("fields") or {}).get("assignee")
+    if not isinstance(assignee, dict):
+        return None
+    account_id = assignee.get("accountId")
+    if not account_id:
+        return None
+    return str(account_id)
+
+
+def group_ownership(issues: list[dict[str, Any]], my_account_id: str) -> str:
+    """Classify a CVE group as mine, unassigned, mixed, or other.
+
+    A group that is partly assigned to ``my_account_id`` and partly unassigned
+    is ``mine``: that is a failed run that should be picked up again. Any
+    ticket assigned to someone else makes the group ``mixed`` or ``other``.
+    """
+    mine = False
+    unassigned = False
+    others = False
+    for issue in issues:
+        account_id = issue_assignee_id(issue)
+        if account_id is None:
+            unassigned = True
+        elif account_id == my_account_id:
+            mine = True
+        else:
+            others = True
+    if others:
+        return "mixed" if mine or unassigned else "other"
+    if mine:
+        return "mine"
+    if unassigned:
+        return "unassigned"
+    return "other"
+
+
+@dataclass
+class QueueSelection:
+    """Assigned-to-me groups first, then unassigned groups. Other owners are skipped."""
+
+    scope: str
+    groups: list[CVEGroup]
+    assigned_to_me: list[CVEGroup]
+    unassigned: list[CVEGroup]
+    skipped: list[tuple[str, str]]
+
+
+def _group_sort_key(group: CVEGroup) -> tuple[int, str]:
+    return (-len(group.source_keys), group.cve_id)
+
+
+def select_queue(issues: list[dict[str, Any]], my_account_id: str) -> QueueSelection:
+    """Pick the next /fix-cve queue from one Jira search result."""
+    members: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for issue in issues:
+        cve_id = _issue_cve_id(issue)
+        summary = _summary(issue)
+        branch = extract_version(summary) or _extract_branch(summary, "")
+        if not cve_id or not branch:
+            continue
+        members.setdefault((cve_id.upper(), branch.lower()), []).append(issue)
+
+    grouped = group_issues(issues)
+    assigned_to_me: list[CVEGroup] = []
+    unassigned: list[CVEGroup] = []
+    skipped: list[tuple[str, str]] = []
+    for key, group_issues_list in members.items():
+        group = grouped.get(key)
+        if group is None:
+            continue
+        ownership = group_ownership(group_issues_list, my_account_id)
+        if ownership == "mine":
+            assigned_to_me.append(group)
+        elif ownership == "unassigned":
+            unassigned.append(group)
+        else:
+            reason = (
+                "mixed assignees; left with the other owner" if ownership == "mixed" else "assigned to another engineer"
+            )
+            skipped.append((group.group_key, reason))
+
+    assigned_to_me.sort(key=_group_sort_key)
+    unassigned.sort(key=_group_sort_key)
+    skipped.sort()
+    if assigned_to_me:
+        return QueueSelection(
+            scope="assigned-to-me",
+            groups=assigned_to_me,
+            assigned_to_me=assigned_to_me,
+            unassigned=unassigned,
+            skipped=skipped,
+        )
+    return QueueSelection(
+        scope="unassigned" if unassigned else "empty",
+        groups=unassigned,
+        assigned_to_me=assigned_to_me,
+        unassigned=unassigned,
+        skipped=skipped,
+    )
+
+
+def discover_queue(client: JiraClient, *, max_results: int = 500) -> QueueSelection:
+    """Load the open ProdSec queue and apply the assignee order."""
     issues = client.search_issues(
         notebooks_prodsec_jql(),
         fields=SEARCH_FIELDS,
         max_results=max_results,
     )
-    groups = list(group_issues(issues).values())
-    return sorted(groups, key=lambda g: (-len(g.source_keys), g.cve_id))
+    return select_queue(issues, client.current_account_id())
+
+
+def discover_open_groups(client: JiraClient, *, max_results: int = 500) -> list[CVEGroup]:
+    """Groups the next /fix-cve run should process.
+
+    Tickets already assigned to the caller come first. Unassigned groups are
+    used only when the caller has none. Groups owned by someone else are omitted.
+    """
+    return discover_queue(client, max_results=max_results).groups

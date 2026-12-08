@@ -113,6 +113,14 @@ class JiraClient:
                 return json.loads(content)
             return {}
 
+    def current_account_id(self) -> str:
+        """Account id of the authenticated Jira user (``currentUser()``)."""
+        data = self._request("GET", "/rest/api/3/myself")
+        account_id = data.get("accountId")
+        if not account_id:
+            raise RuntimeError("Jira /myself did not return an accountId")
+        return str(account_id)
+
     def search_issues(self, jql: str, fields: str, max_results: int = 500) -> list[dict]:
         """Search for issues using JQL (API v3, token-based pagination)."""
         all_issues: list[dict] = []
