@@ -188,6 +188,40 @@ Most dependency/CVE work is `chore`. See `.coderabbit.yaml` for validation rules
 - For GitHub Actions changes, run the SHA pinning flow in [`.github/AGENTS.md`](.github/AGENTS.md).
 - For browser tests, follow [`tests/browser/AGENTS.md`](tests/browser/AGENTS.md) instead of inventing local conventions.
 
+## AIPCC package requests
+
+When asked to request AIPCC to onboard a new package, fill out and submit the [AIPCC package request form](https://team-tracker.apps.int.spoke.prod.us-west-2.aws.paas.redhat.com/#/product-builds/package-request). Use the request details provided by the user; ask for any required information that is missing before submitting.
+
+For a package update in a frozen RHOAI index, follow [Updating Packages in Frozen Wheel Indexes](https://docs.aipcc.redhat.com/ecosystems/policy-updating-packages-in-frozen-indexes/).
+
+Use this exact workflow:
+
+1. Create the RHAI Jira request in the `RHAI` project, not `RHAIENG`.
+2. Create the fondue merge request in `redhat/rhel-ai/wheels/fondue`.
+3. Do **not** use the historical `redhat/rhel-ai/rhai/pipeline` repository for frozen-index updates.
+4. Link the Jira request and fondue merge request to each other.
+5. Use the GitLab API, not the browser.
+6. Run the applicable fondue linter before pushing or opening the merge request.
+7. If the policy requires a Slack notification, use the Slack MCP/API connection configured for this workspace for read only. Draft the Slack message and identify the channel, but do not send it automatically.
+
+For ODH `main`, the fondue target branch is `main`.
+
+## Git hosting
+
+- Upstream repository: <https://github.com/opendatahub-io/notebooks>
+- Downstream production repository: <https://github.com/red-hat-data-services/notebooks>
+- konflux-release-data: <https://gitlab.cee.redhat.com/releng/konflux-release-data.git>
+- konflux-central: <https://github.com/red-hat-data-services/konflux-central.git>
+- odh-konflux-central: <https://github.com/opendatahub-io/odh-konflux-central.git>
+
+## Rebuilding a Konflux image via PR comment
+
+To trigger a Konflux rebuild of a specific component, post a PR comment with that component's `on-comment` trigger, read from the matching `.tekton/*-pull-request.yaml` file's `pipelinesascode.tekton.dev/on-comment` annotation. Do not guess; look it up.
+
+Post one trigger comment at a time, each as a separate PR comment. Never combine multiple triggers. If rebuilding several components, post each comment one by one, waiting for each to be created before posting the next.
+
+`/build-konflux` always rebuilds all components in the PR; a component-specific comment rebuilds only that one.
+
 ## Local-only notes
 
 If present, `CLAUDE.local.md` is gitignored and may contain personal preferences or internal-only

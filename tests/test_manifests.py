@@ -146,7 +146,7 @@ class TestManifests:
             "content: {'name': 'stderr', 'text': '----------------------------------------------------------------------\\n"
             "Ran 4 tests in 0.012s\\n\\nOK\\n'}\n"
             "os.kill(self.pid, sig)\n"
-            "PermissionError: [Errno 13] Permission denied\n",
+            "PermissionError: [Errno 1] Operation not permitted\n",
             encoding="utf-8",
         )
         failed_notebook_log = tmp_path / "failed-notebook.log"
