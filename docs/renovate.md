@@ -48,7 +48,15 @@ Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSI
 | Blocked updates | Major/minor jumps, including on upstream `main`; digest-only drift when the tag is unchanged |
 | Grouping | One PR per branch: **rhoai params.env 3.6 and 3.7** |
 
-Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. The manager does not rewrite `commit.env`.
+Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. This manager does not rewrite `commit.env`.
+
+Refresh the matching `commit.env` keys (`…-ubi9-commit-3-6` and `…-ubi9-commit-3-7`) from those pins:
+
+```bash
+uv run scripts/update-commit-latest-env.py --variant rhoai-released
+```
+
+The command reads `manifests/rhoai/base/params.env`, inspects each 3.6 and 3.7 image by digest, and writes the first 7 characters of `vcs-ref`. If `registry.redhat.io` cannot be read, it retries the same digest on `quay.io/rhoai`. Other `commit.env` lines, including 3.5 and older, stay as they are. `commit-latest.env` is unchanged.
 
 ### Base image upgrade policy
 

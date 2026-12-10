@@ -200,7 +200,7 @@ endef
 #######################################        Build helpers                 #######################################
 
 # https://stackoverflow.com/questions/78899903/how-to-create-a-make-target-which-is-an-implicit-dependency-for-all-other-target
-skip-init-for := all-images deploy% undeploy% test% validate% refresh-lock-files sync-build-args-from-versions sync-commit-env-files update-imagestream-annotations refresh-imagestream-metadata scan-image-vulnerabilities print-release kickoff-release clean-rpm-lockfile-cache check-payload-config
+skip-init-for := all-images deploy% undeploy% test% validate% refresh-lock-files sync-build-args-from-versions sync-rhoai-released-commit-env update-imagestream-annotations refresh-imagestream-metadata scan-image-vulnerabilities print-release kickoff-release clean-rpm-lockfile-cache check-payload-config
 # CI uses the pre-built container image via buildinputs_runner.py instead
 ifneq ($(CI),true)
 ifneq (,$(filter-out $(skip-init-for),$(MAKECMDGOALS) $(.DEFAULT_GOAL)))
@@ -654,12 +654,16 @@ kickoff-release:
 #   gmake update-imagestream-annotations IMAGESTREAM_VARIANT=rhoai DRY_RUN=1
 # Prerequisites:
 #   - uv sync --locked (or make setup) so scripts run in the project venv
-#   - skopeo on PATH (sync-commit-env-files inspects images from params*.env)
+#   - skopeo on PATH (`make sync-rhoai-released-commit-env` inspects images from params.env)
 #   - For private registry pulls: mkdir -p ~/.config/containers &&
 #       cp ci/secrets/pull-secret.json ~/.config/containers/auth.json
 #   - Full clone / fetch-depth 0 helps update-imagestream-annotations when git show needs SHAs
 #       not already in the local object database (script can fetch from GitHub when needed).
 # ======================================================================================
+.PHONY: sync-rhoai-released-commit-env
+sync-rhoai-released-commit-env:
+	uv run scripts/update-commit-latest-env.py --variant rhoai-released
+
 IMAGESTREAM_VARIANT ?=
 DRY_RUN ?=
 .PHONY: update-imagestream-annotations
