@@ -46,7 +46,17 @@ SDK inside an image rebuild until Notebooks commits a new pin.
    - `jupyter-universal-gpu-notebook-imagestream.yaml`
    - `code-server-minimal-notebook-imagestream.yaml`
 
-5. Rebuild the three images. Konflux comment triggers are on the matching
+5. Update the expected version in:
+
+   - `tests/test_main.py` (`_KUBEFLOW_SDK_REQUIREMENT` and `_KUBEFLOW_MANIFEST_VERSION`)
+   - `tests/containers/workbenches/kubeflow_sdk_test.py` (`_KUBEFLOW_SDK_VERSION`)
+   - `jupyter/universal/ubi9-python-3.12/test/test_notebook.ipynb` (`TestKubeflow`)
+
+6. If the new wheel changes the `kubernetes`, `pydantic`, or `pydantic-core` pins,
+   update `_UNIVERSAL_KUBEFLOW_DOWNGRADES` in `tests/test_pylock_downgrade.py`.
+   That allowlist covers only the two universal Jupyter locks. A downgrade of
+   those packages in any other image still fails.
+7. Rebuild the three images. Konflux comment triggers are on the matching
    `.tekton/*-pull-request.yaml` files (`pipelinesascode.tekton.dev/on-comment`).
 
 If lock generation cannot find a wheel for an architecture listed in
@@ -55,9 +65,10 @@ request that wheel from AIPCC. Do not drop the architecture from the image to
 make the lock succeed.
 
 `kubeflow==0.5.0+rhaiv.1` requires `kubernetes<36` and `pydantic==2.13.4`.
-On the universal image that moves `kubernetes` from 37.0.3 to 35.0.0 and
-`pydantic` from 2.14.4 to 2.13.4. Those caps come from the SDK wheel, not from
-a floating resolve.
+On the universal image that moves `kubernetes` from 37.0.3 to 35.0.0,
+`pydantic` from 2.14.4 to 2.13.4, and `pydantic-core` from 2.50.5 to 2.46.4.
+Those caps come from the SDK wheel, not from a floating resolve. The downgrade
+guard allowlists those three versions on the universal locks only.
 
 ## Checks
 
