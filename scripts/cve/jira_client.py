@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 import urllib.parse
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 from scripts.cve import create_ssl_context
 from scripts.cve.jira_auth import (
@@ -80,6 +84,11 @@ class JiraClient:
                 base_url = resolve_cloud_base_url(token, jira_url)
 
         return cls(base_url, auth_headers)
+
+    @classmethod
+    def from_env(cls, environ: Mapping[str, str] | None = None) -> JiraClient:
+        """Build a client from ``JIRA_*`` environment variables."""
+        return cls.from_config(JiraConnectionConfig.from_env(os.environ if environ is None else environ))
 
     def _request(self, method: str, endpoint: str, params: dict | None = None, data: dict | None = None) -> dict:
         """Make a request to the Jira API."""

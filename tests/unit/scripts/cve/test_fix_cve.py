@@ -17,6 +17,7 @@ def test_fix_cve_dry_run_offline_rhoaieng(capsys, monkeypatch, constraints, json
     monkeypatch.setattr("scripts.cve.fix_cve.JiraClient", SimpleNamespace(from_env=lambda: None))
     monkeypatch.setattr("scripts.cve.plan_fix.read_constraints_for_branch", lambda *a, **kw: constraints)
     monkeypatch.setattr("scripts.cve.plan_fix.find_open_pr", lambda *a, **kw: None)
+    monkeypatch.setattr("scripts.cve.plan_fix.find_open_branch_pr", lambda *a, **kw: None)
     assert (
         main(
             [
@@ -35,6 +36,8 @@ def test_fix_cve_dry_run_offline_rhoaieng(capsys, monkeypatch, constraints, json
     if json_output:
         plan = json.loads(output)
         assert plan["dry_run"] is True
+        assert plan["branch"] == "rhoai-3.5"
+        assert plan["pr_branch"] == ("" if constraints else "fix/cves-rhoai-3.5")
         assert plan["verdict"] == ("already_fixed" if constraints else None)
     else:
         assert "Dry-run only" in output
@@ -46,10 +49,13 @@ def test_fix_cve_dry_run_offline_rhai(capsys, monkeypatch) -> None:
     monkeypatch.setattr("scripts.cve.fix_cve.JiraClient", SimpleNamespace(from_env=lambda: None))
     monkeypatch.setattr("scripts.cve.plan_fix.read_constraints_for_branch", lambda *a, **kw: "")
     monkeypatch.setattr("scripts.cve.plan_fix.find_open_pr", lambda *a, **kw: None)
+    monkeypatch.setattr("scripts.cve.plan_fix.find_open_branch_pr", lambda *a, **kw: None)
     assert main(["RHAI-3507", "--dry-run", "--json", "--fixture-dir", str(FIXTURE_DIR)]) == 0
     plan = json.loads(capsys.readouterr().out)
-    assert plan["cve_id"] == "CVE-2026-78676"
-    assert plan["rhai_count"] == 1
-    assert plan["rhoaieng_count"] == 0
+    assert plan["branch"] == "rhoai-3.5"
+    assert plan["pr_branch"] == "fix/cves-rhoai-3.5"
+    assert plan["groups"][0]["cve_id"] == "CVE-2026-78676"
+    assert plan["groups"][0]["rhai_count"] == 1
+    assert plan["groups"][0]["rhoaieng_count"] == 0
     assert plan["comment_keys"] == ["RHAI-3507"]
-    assert plan["constraint_line"] == "gitpython>=3.1.59"
+    assert plan["constraint_lines"] == ["gitpython>=3.1.59"]

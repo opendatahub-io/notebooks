@@ -1,4 +1,4 @@
-"""Build an executable /fix-cve plan for a CVE group."""
+"""Build an executable /fix-cve plan for one CVE group or one release branch."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any
 from scripts.cve.classify_ticket import Classification, classify_ticket
 
 if TYPE_CHECKING:
-    from scripts.cve.cve_groups import CVEGroup
+    from scripts.cve.cve_groups import BranchBatch, CVEGroup
 
 CONSTRAINT_LINE_RE = re.compile(
     r"^(?P<package>[a-z0-9][a-z0-9._-]*)\s*>=\s*(?P<version>[^\s#]+)",
@@ -328,4 +328,239 @@ def format_plan(plan: FixPlan) -> str:
     if plan.dry_run and not plan.verdict:
         lines.append("│ Action:    would commit, open PR, comment tickets   │")
     lines.append("└──────────────────────────────────────────────────────┘")
+    return "\n".join(lines)
+
+
+def find_open_branch_pr(repo: str, branch: str) -> str | None:
+    """Return an open pull request that already batches this release branch."""
+    head = f"fix/cves-{branch}"
+    try:
+        result = subprocess.run(
+            [
+                "gh",
+                "pr",
+                "list",
+                "--repo",
+                repo,
+                "--state",
+                "open",
+                "--base",
+                branch,
+                "--search",
+                f"head:{head}",
+                "--json",
+                "url,headRefName",
+                "--limit",
+                "10",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except subprocess.CalledProcessError, FileNotFoundError:
+        return None
+
+    try:
+        items = json.loads(result.stdout or "[]")
+    except json.JSONDecodeError:
+        return None
+    for item in items:
+        if str(item.get("headRefName") or "") == head:
+            return str(item.get("url") or "") or None
+    return None
+
+
+def _is_commit_plan(plan: FixPlan) -> bool:
+    return plan.classification.action == "autofix" and plan.verdict is None and bool(plan.constraint_line)
+
+
+def _merge_constraint_entries(plans: list[FixPlan]) -> list[dict[str, Any]]:
+    """One floor per package. The higher required version wins."""
+    by_package: dict[str, list[FixPlan]] = {}
+    for plan in plans:
+        by_package.setdefault(plan.package, []).append(plan)
+
+    entries: list[dict[str, Any]] = []
+    for package in sorted(by_package):
+        group_plans = by_package[package]
+        winner = group_plans[0]
+        for plan in group_plans[1:]:
+            if not constraint_satisfied(winner.floor_version, plan.floor_version):
+                winner = plan
+        cve_ids = sorted({plan.group.cve_id for plan in group_plans})
+        keys: list[str] = []
+        for plan in group_plans:
+            keys.extend(plan.comment_keys)
+        entries.append(
+            {
+                "package": package,
+                "floor_version": winner.floor_version,
+                "constraint_line": f"{package}>={winner.floor_version}",
+                "cve_ids": cve_ids,
+                "comment_keys": sorted(set(keys)),
+            }
+        )
+    return entries
+
+
+@dataclass
+class BranchFixPlan:
+    """One pull request covering every fixable Python CVE on a release branch."""
+
+    batch: BranchBatch
+    plans: list[FixPlan]
+    repo: str
+    open_pr_url: str | None = None
+    dry_run: bool = True
+
+    @property
+    def included(self) -> list[FixPlan]:
+        return [plan for plan in self.plans if _is_commit_plan(plan)]
+
+    @property
+    def skipped(self) -> list[FixPlan]:
+        included_ids = {id(plan) for plan in self.included}
+        return [plan for plan in self.plans if id(plan) not in included_ids]
+
+    @property
+    def branch(self) -> str:
+        return self.batch.branch
+
+    @property
+    def verdict(self) -> str | None:
+        if self.included:
+            return None
+        skipped = self.skipped
+        if any(plan.verdict == "needs_info" for plan in skipped):
+            return "needs_info"
+        if any(plan.verdict == "already_fixed" for plan in skipped) and not any(
+            plan.verdict == "not_fixable" for plan in skipped
+        ):
+            return "already_fixed"
+        if any(plan.verdict == "not_fixable" for plan in skipped):
+            return "not_fixable"
+        if any(plan.verdict == "research" for plan in skipped):
+            return "research"
+        return "needs_info"
+
+    @property
+    def pr_branch(self) -> str:
+        if not self.included:
+            return ""
+        return f"fix/cves-{self.branch}"
+
+    @property
+    def pr_title(self) -> str:
+        included = self.included
+        if not included:
+            return ""
+        if len(included) == 1:
+            return included[0].pr_title
+        return f"fix(cve): Python floors on {self.branch} ({len(included)} CVEs)"
+
+    @property
+    def comment_keys(self) -> list[str]:
+        keys: list[str] = []
+        for plan in self.included:
+            keys.extend(plan.comment_keys)
+        return sorted(set(keys))
+
+    @property
+    def constraint_entries(self) -> list[dict[str, Any]]:
+        return _merge_constraint_entries(self.included)
+
+    @property
+    def constraint_lines(self) -> list[str]:
+        return [str(entry["constraint_line"]) for entry in self.constraint_entries]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "batch_key": self.branch,
+            "branch": self.branch,
+            "repo": self.repo,
+            "pr_branch": self.pr_branch,
+            "pr_title": self.pr_title,
+            "constraint_lines": self.constraint_lines,
+            "constraint_entries": self.constraint_entries,
+            "included_groups": [plan.group.group_key for plan in self.included],
+            "skipped_groups": [
+                {
+                    "group_key": plan.group.group_key,
+                    "verdict": plan.verdict,
+                    "reason": plan.verdict_reason,
+                }
+                for plan in self.skipped
+            ],
+            "comment_keys": self.comment_keys,
+            "open_pr_url": self.open_pr_url,
+            "verdict": self.verdict,
+            "dry_run": self.dry_run,
+            "groups": [plan.to_dict() for plan in self.plans],
+        }
+
+
+def build_branch_plan(
+    batch: BranchBatch,
+    *,
+    anchor_issues: dict[str, dict[str, Any]],
+    repo: str = "red-hat-data-services/notebooks",
+    repo_root: Path | None = None,
+    dry_run: bool = True,
+) -> BranchFixPlan:
+    plans: list[FixPlan] = []
+    for group in batch.groups:
+        anchor = anchor_issues.get(group.anchor_key)
+        if anchor is None:
+            raise ValueError(f"missing anchor issue for {group.group_key}")
+        plans.append(
+            build_fix_plan(
+                group,
+                anchor_issue=anchor,
+                repo=repo,
+                repo_root=repo_root,
+                dry_run=dry_run,
+            )
+        )
+    return BranchFixPlan(
+        batch=batch,
+        plans=plans,
+        repo=repo,
+        open_pr_url=find_open_branch_pr(repo, batch.branch),
+        dry_run=dry_run,
+    )
+
+
+def format_branch_plan(plan: BranchFixPlan) -> str:
+    action = plan.verdict or "commit"
+    lines = [
+        "┌─ Branch fix plan ────────────────────────────────────┐",
+        f"│ Branch:    {plan.branch:<43} │",
+        f"│ Repo:      {plan.repo:<43} │",
+        f"│ PR branch: {(plan.pr_branch or '-'):<43} │",
+        f"│ PR title:  {(plan.pr_title or '-')[:43]:<43} │",
+        f"│ Included:  {len(plan.included):<43} │",
+        f"│ Skipped:   {len(plan.skipped):<43} │",
+        f"│ Verdict:   {action:<43} │",
+        "└──────────────────────────────────────────────────────┘",
+    ]
+    if plan.constraint_entries:
+        lines.append("Constraints:")
+        for entry in plan.constraint_entries:
+            lines.append(f"  # {', '.join(entry['cve_ids'])}")
+            lines.append(f"  {entry['constraint_line']}")
+    if plan.included:
+        lines.append("Included CVEs:")
+        for item in plan.included:
+            lines.append(f"  {item.group.group_key}  {item.constraint_line}")
+    if plan.skipped:
+        lines.append("Skipped:")
+        for item in plan.skipped:
+            detail = f"  {item.constraint_line}" if item.constraint_line else ""
+            lines.append(f"  {item.group.group_key}  {item.verdict or item.classification.action}{detail}")
+    if plan.open_pr_url:
+        lines.append(f"Open branch PR: {plan.open_pr_url}")
+        if plan.included:
+            lines.append("Add the new floors to that pull request. Do not open a second PR for this branch.")
+    if plan.comment_keys:
+        lines.append("Comment this PR on: " + ", ".join(plan.comment_keys))
     return "\n".join(lines)
