@@ -349,7 +349,9 @@ The Red Hat catalog uses `rhel9` in repository names, while the upstream ODH/par
 | `rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9` | `odh-workbench-jupyter-minimal-cpu-py312-ubi9` | `rhel9` → `ubi9` |
 | `rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9` | `odh-workbench-codeserver-datascience-cpu-py312-ubi9` | `rhel9` → `ubi9` |
 
-The `params.env` value format is `registry.redhat.io/rhoai/<catalog-repo-name>@sha256:<digest>` -- note the value still uses the `rhel9` catalog name, only the variable name on the left side uses `ubi9`.
+The `params.env` value format is usually `registry.redhat.io/rhoai/<catalog-repo-name>@sha256:<digest>`. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` use `registry.redhat.io/rhoai/<catalog-repo-name>:v<version>-<build-id>@sha256:<digest>` so Renovate can track z-stream tag promotions. Older streams stay digest-only.
+
+The value still uses the `rhel9` catalog repository name; only the variable name on the left side uses `ubi9`. Backfill 3.6 and 3.7 tags with `manifests/tools/backfill_rhoai_params_tags.py`.
 
 ## Scripting Tool
 

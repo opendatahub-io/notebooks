@@ -95,6 +95,7 @@ def test_minimal_valid_config_passes_validation() -> None:
             [
                 f"missing customManager: {validator.KONFLUX_BASE_MANAGER_DESCRIPTION!r}",
                 f"missing customManager: {validator.ODH_BASE_MANAGER_DESCRIPTION!r}",
+                f"missing customManager: {validator.RHOAI_PARAMS_MANAGER_DESCRIPTION!r}",
             ],
             id="missing-base-image-managers",
         ),
@@ -103,7 +104,10 @@ def test_minimal_valid_config_passes_validation() -> None:
                 **config,
                 "customManagers": [testdata.odh_base_image_custom_manager()],
             },
-            [f"missing customManager: {validator.KONFLUX_BASE_MANAGER_DESCRIPTION!r}"],
+            [
+                f"missing customManager: {validator.KONFLUX_BASE_MANAGER_DESCRIPTION!r}",
+                f"missing customManager: {validator.RHOAI_PARAMS_MANAGER_DESCRIPTION!r}",
+            ],
             id="missing-konflux-base-manager",
         ),
         pytest.param(

@@ -13,7 +13,7 @@ If both `.github/renovate.json` and `.github/renovate.json5` exist, Renovate ign
 |---------|---------|----------|
 | `tekton` | Updates task digests in `.tekton/` pipeline definitions | After 5am on Saturday |
 | `dockerfile` | Updates `FROM` statements in Dockerfiles | Before 5am |
-| `custom.regex` | Tracks `BASE_IMAGE=` references in Konflux and ODH build-args files | Default |
+| `custom.regex` | Tracks `BASE_IMAGE=` references in Konflux and ODH build-args files, and RHOAI 3.6/3.7 `params.env` pins | Default |
 | `github-actions` | Updates and pins GitHub Actions references | Default |
 
 ### Custom regex manager: BASE_IMAGE tracking
@@ -36,6 +36,19 @@ Legacy RHAI semver tags remain supported in the same manager until all branches 
 ODH build-args use Docker versioning for tags such as `latest`, `v12.9`, or `v7.14`, but Renovate is configured for **digest-only** updates on `quay.io/opendatahub/` pins (one grouped PR on `main`). Changing the image tag is done via `versions_config.yml` and `gmake sync-build-args-from-versions`, not Renovate.
 
 Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSIONING_TEMPLATE` in `scripts/ci/validate_renovate_config.py` and its tag fixture tests.
+
+### Custom regex manager: RHOAI `params.env` (3.6 and 3.7)
+
+[manifests/rhoai/base/params.env](../manifests/rhoai/base/params.env) pins released workbench images for operator ImageStreams. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` use **`tag@digest`** (for example `registry.redhat.io/rhoai/…:v3.6.0-1793421266@sha256:…`) so MintMaker can track z-stream rebuilds. Older keys (`-ubi9-3-5`, `-3-4`, `-2025-*`) stay digest-only and are not selected by this manager.
+
+| Policy | Behavior |
+|--------|----------|
+| Versioning | `v3.x.y-<unix-build-id>` (optional leading `v`). The build segment classifies as patch-like |
+| Stream caps | `3-6` keys accept only `v3.6.*-*`; `3-7` keys accept only `v3.7.*-*` |
+| Blocked updates | Major/minor jumps, including on upstream `main`; digest-only drift when the tag is unchanged |
+| Grouping | One PR per branch: **rhoai params.env 3.6 and 3.7** |
+
+Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. The manager does not rewrite `commit.env`.
 
 ### Base image upgrade policy
 

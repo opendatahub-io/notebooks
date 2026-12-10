@@ -150,8 +150,30 @@ function discover_expected_commit_num_records() {
         | awk -F '=' '$1 !~ /^odh-pipeline-runtime-/ { count++ } END { print count + 0 }'
 }
 
+# skopeo rejects repo:tag@sha256:digest. Drop an optional tag when a digest is present.
+function strip_optional_tag_before_digest() {
+    local image_url="${1}"
+    local digest=""
+    local base=""
+    local name=""
+
+    if [[ "${image_url}" != *@sha256:* ]]; then
+        echo "${image_url}"
+        return 0
+    fi
+
+    digest="${image_url##*@}"
+    base="${image_url%@*}"
+    name="${base##*/}"
+    if [[ "${name}" == *:* ]]; then
+        base="${base%:*}"
+    fi
+    echo "${base}@${digest}"
+}
+
 function get_rhoai_quay_fallback_image_url() {
     local image_url="${1}"
+    local stripped=""
 
     if [ "${_MANIFESTS_VARIANT}" != "rhoai" ]; then
         return 0
@@ -161,7 +183,8 @@ function get_rhoai_quay_fallback_image_url() {
         return 0
     fi
 
-    echo "${image_url}" | sed 's#^registry.redhat.io/rhoai/#quay.io/rhoai/#'
+    stripped="$(strip_optional_tag_before_digest "${image_url}")"
+    echo "${stripped}" | sed 's#^registry.redhat.io/rhoai/#quay.io/rhoai/#'
 }
 
 function check_image_variable_matches_name_and_commitref_and_size() {
@@ -970,7 +993,8 @@ function check_image_repo_name() {
 function check_image() {
     local image_variable="${1}"
     local image_url="${2}"
-    local image_url_for_inspect="${image_url}"
+    local image_url_for_inspect=""
+    image_url_for_inspect="$(strip_optional_tag_before_digest "${image_url}")"
 
     # Baseline images are ODH-only. RHOAI does not ship them in params.env and
     # must not validate them if a baseline key is present.
