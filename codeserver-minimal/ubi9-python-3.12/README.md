@@ -3,7 +3,9 @@
 Minimal code-server (VS Code in the browser) image with Python 3.12, built for
 Open Data Hub and OpenShift AI workbenches. This variant keeps the shared
 code-server runtime, debugging, Jupyter kernel, and OpenShift tooling, but does
-not add the data-science package collection.
+not add the data-science package collection. The Kubeflow Trainer SDK is
+preinstalled; version ownership and bumps are in
+[Kubeflow Trainer SDK](../../docs/kubeflow-sdk.md).
 
 ## Code-server version
 

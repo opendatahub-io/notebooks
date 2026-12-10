@@ -28,6 +28,11 @@ dependencies = [
 
     # Required by code-server's hermetic build and runtime search
     "ripgrep",
+
+    # RHAI-150499: Kubeflow Trainer SDK build validated with the RHOAI Trainer operator.
+    # Exact pin so image rebuilds keep that combination.
+    # This build requires kubernetes<36 and pydantic==2.13.4.
+    "kubeflow==0.5.0+rhaiv.1",
 ]
 
 [tool.uv]

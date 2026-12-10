@@ -83,6 +83,8 @@ TESTCONTAINERS_RYUK_DISABLED=true uv run --offline --no-sync pytest \
 For **Universal Jupyter** (`jupyter-universal`), use the same suites with a universal
 image ref (lean JupyterLab; datascience library tests skip automatically). Dual-mode
 entrypoint unit tests: `tests/unit/jupyter/universal/test_entrypoint_universal.py`.
+`tests/containers/workbenches/kubeflow_sdk_test.py` checks the preinstalled Kubeflow
+Trainer SDK on universal Jupyter and `codeserver-minimal` images.
 Build, operating modes, and full validation runbook:
 [`jupyter/universal/ubi9-python-3.12/README.md`](../../jupyter/universal/ubi9-python-3.12/README.md).
 

@@ -193,8 +193,14 @@ kfp-pipeline-spec==2.18.3 ; python_full_version == '3.12.*' and implementation_n
     --hash=sha256:27293949cccdda44002796abf2f1944d9a34b1a6984e50112a08b69fe3ad67ec
 kfp-server-api==2.18.3 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:e11a09912a7ca128c43a266a5333444d034c409e76aa43ebd8551bf1039ca6ae
-kubernetes==37.0.3 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:b0072da1c9ff2f1f6f6bdbbb98ccaa3bb84d5c1c361540530a486cdc4220cba1
+kubeflow==0.5.0+rhaiv.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:d75620f73440a5b272373b0cc0ef7932398d094a67b955d743054ec6313efa43
+kubeflow-katib-api==0.19.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:aadac3029b876e036063a05f9b95c6abe959d6f238bb3398bd8405dbed83ef36
+kubeflow-trainer-api==2.4.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:1093d7b7036f0efd742d98e041e486150183137997f47fa11db02ab174b8a45f
+kubernetes==35.0.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:4fd633d642dc879e185f1a0ab2013cdba3743b7cc4037fdcddf006a2f2257a5d
 lark==1.3.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:3eee82589591ed263d85cc2c03b952408d288d060057d3f0d5bec56bcdcff8c9
 lazy-importer==0.1.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
@@ -332,13 +338,13 @@ pycryptodome==4.7.0 ; python_full_version == '3.12.*' and implementation_name ==
     --hash=sha256:82a67dee5473959675f57918dfa1987fdd7e6ca6e999739756f48141dfc814d3 \
     --hash=sha256:126995920ce4505c2a117ee9b588b99a7261a9d1ceb731ab89d6f3ba0609efb5 \
     --hash=sha256:ea28f8aa9ae20d70e4a7b739837dfb8d72309207bcf73f0664b0e76a9d1c913b
-pydantic==2.14.4 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:f73b0e7b90e30d7e455a0efaab81765f3abc22b27f3c963d0a684eb9c0e91159
-pydantic-core==2.50.5 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
-    --hash=sha256:a87710fa49f4bf1dfe2cb7703d30f5a3174f83d3f013493581d8e98147eec531 \
-    --hash=sha256:02d99f8bc3b6a838d0a0ddf7898327cdb1e351ff54d5a6d5f4a5d3fa48397256 \
-    --hash=sha256:056c1895e80096fa081ba5ef173f22e78a70693cd9e005049308feeded40d392 \
-    --hash=sha256:ef14c5db3c51fc712a0a0c0c7c04a72af4f8e9da5e4b2effee11250bebbcb99a
+pydantic==2.13.4 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:15d23ce28584cb5ed1f16ff32afffd4d77e6e8b64dd795d4542af567f2be1a72
+pydantic-core==2.46.4 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:1b1ac58f2e7c56930f8bd1b3adb3eed4b64a04ffd8b5bd30156d5e54ab2f2851 \
+    --hash=sha256:6c9486f6a364a6b97ccea4f23ad27626e5a0d200e231378fc373407c82f68d6e \
+    --hash=sha256:5996682409dc3a946dd05958d837ce2405687d89134c363501f8a33319cdd40f \
+    --hash=sha256:cb7e04095b5e2f2c44314e0a4bc67c5f67bcf399473896e95402c0c70f880eb8
 pydocstyle==6.3.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:81bf4a24dbf806ddd5103ed1ab16864810e4bb80fea34993f82477d01d8539dc
 pyflakes==3.2.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
@@ -418,6 +424,8 @@ soupsieve==4.1.4 ; python_full_version == '3.12.*' and implementation_name == 'c
     --hash=sha256:3b3fbd491e2d65f3bd13272542ecd36ade24e6f80e891ee4b08f44a7b7988efb
 stack-data==0.6.3 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:971b046474b29484c423c5122c190b5a2fe45841c3b98d54e11bef9e14e21d01
+structlog==26.1.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
+    --hash=sha256:f18d6f359a895440acf0d1d0a799ee9cb222223be2b993b3f6c9e95bdf663b3e
 tabulate==0.10.0 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
     --hash=sha256:22ebd5d78937d9212287603eb3ba77a5f76e915a11d62b7131cc86be6d1c2788
 tenacity==9.2.1 ; python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux' \
