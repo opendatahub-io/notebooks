@@ -1,8 +1,9 @@
-"""Resolve CVE work units from Jira for /fix-cve (RHAIENG-7190).
+"""Resolve CVE work units from Jira for /fix-cve (RHAIENG-7190, RHAI-151198).
 
 Groups ProdSec per-image tickets from RHOAIENG and RHAI by (CVE id, release
-branch). RHAIENG parents are optional legacy context — fixes target one PR per
-CVE per release branch.
+branch). Those groups are then batched by release branch so one pull request
+covers every fixable Python CVE on that branch. RHAIENG parents are optional
+legacy context. Different release branches stay in different pull requests.
 """
 
 from __future__ import annotations
@@ -58,6 +59,31 @@ class CVEGroup:
         if self.rhaieng_keys:
             return self.rhaieng_keys[0]
         return ""
+
+
+@dataclass
+class BranchBatch:
+    """Every open CVE group that shares one release branch.
+
+    The batch is one pull request. Each ``CVEGroup`` inside it is still
+    classified and deduped on its own, and non-Python groups are left out of
+    the pull request.
+    """
+
+    branch: str
+    groups: list[CVEGroup] = field(default_factory=list)
+
+    @property
+    def batch_key(self) -> str:
+        return self.branch
+
+    @property
+    def source_ticket_count(self) -> int:
+        return sum(len(group.source_keys) for group in self.groups)
+
+    @property
+    def cve_ids(self) -> list[str]:
+        return [group.cve_id for group in self.groups]
 
 
 def extract_version(summary: str) -> str | None:
@@ -292,3 +318,27 @@ def discover_open_groups(client: JiraClient, *, max_results: int = 500) -> list[
     )
     groups = list(group_issues(issues).values())
     return sorted(groups, key=lambda g: (-len(g.source_keys), g.cve_id))
+
+
+def batch_groups_by_branch(groups: list[CVEGroup]) -> list[BranchBatch]:
+    """Collapse CVE groups into one batch per release branch.
+
+    The busiest branch comes first (open ProdSec ticket count, then branch
+    name). Groups inside a batch keep the CVE sort: more tickets first, then
+    CVE id. ``rhoai-3.5`` and ``rhoai-3.4`` are never placed in one batch.
+    """
+    by_branch: dict[str, list[CVEGroup]] = {}
+    for group in groups:
+        by_branch.setdefault(group.branch, []).append(group)
+
+    batches: list[BranchBatch] = []
+    for branch, items in by_branch.items():
+        items.sort(key=lambda group: (-len(group.source_keys), group.cve_id))
+        batches.append(BranchBatch(branch=branch, groups=items))
+
+    batches.sort(key=lambda batch: (-batch.source_ticket_count, batch.branch))
+    return batches
+
+
+def discover_open_batches(client: JiraClient, *, max_results: int = 500) -> list[BranchBatch]:
+    return batch_groups_by_branch(discover_open_groups(client, max_results=max_results))

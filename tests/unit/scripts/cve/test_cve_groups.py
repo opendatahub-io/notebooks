@@ -5,6 +5,7 @@ from pathlib import Path
 
 from scripts.cve.cve_groups import (
     CVEGroup,
+    batch_groups_by_branch,
     group_issues,
     notebooks_prodsec_jql,
     notebooks_rhoaieng_jql,
@@ -36,6 +37,23 @@ def test_group_issues_merges_rhoaieng_and_rhai_by_cve_branch() -> None:
     assert group.source_keys == [rhoaieng["key"], rhai["key"]]
     assert group.anchor_key == rhoaieng["key"]
     assert group.ticket_count == 2
+
+
+def test_batch_groups_by_branch_keeps_releases_apart() -> None:
+    gitpython = CVEGroup(cve_id="CVE-2026-78676", branch="rhoai-3.5", rhoaieng_keys=["RHOAIENG-1"])
+    urllib3 = CVEGroup(
+        cve_id="CVE-2026-22222",
+        branch="rhoai-3.5",
+        rhoaieng_keys=["RHOAIENG-2", "RHOAIENG-3"],
+    )
+    older = CVEGroup(cve_id="CVE-2026-78676", branch="rhoai-3.4", rhoaieng_keys=["RHOAIENG-9"])
+
+    batches = batch_groups_by_branch([gitpython, older, urllib3])
+
+    assert [batch.branch for batch in batches] == ["rhoai-3.5", "rhoai-3.4"]
+    assert batches[0].cve_ids == ["CVE-2026-22222", "CVE-2026-78676"]
+    assert batches[0].source_ticket_count == 3
+    assert batches[1].cve_ids == ["CVE-2026-78676"]
 
 
 def test_cve_group_anchor_prefers_rhai_when_no_rhoaieng() -> None:
