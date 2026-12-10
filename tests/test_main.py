@@ -601,6 +601,43 @@ def test_image_pyprojects_version_alignment(subtests: pytest.Subtests):
             )
 
 
+_KUBEFLOW_SDK_REQUIREMENT = "kubeflow==0.5.0+rhaiv.1"
+_KUBEFLOW_MANIFEST_VERSION = "0.5"
+_KUBEFLOW_PYPROJECTS = (
+    PROJECT_ROOT / "jupyter/universal/ubi9-python-3.12/pyproject.toml",
+    PROJECT_ROOT / "codeserver-minimal/ubi9-python-3.12/pyproject.toml",
+)
+_KUBEFLOW_IMAGESTREAMS = (
+    "jupyter-universal-notebook-imagestream.yaml",
+    "jupyter-universal-gpu-notebook-imagestream.yaml",
+    "code-server-minimal-notebook-imagestream.yaml",
+)
+
+
+def test_core_workbench_pyprojects_pin_kubeflow_sdk() -> None:
+    """RHAI-150499: record the validated Trainer SDK pin on the core workbench images."""
+    for pyproject_path in _KUBEFLOW_PYPROJECTS:
+        pyproject = tomllib.loads(pyproject_path.read_text())
+        assert _KUBEFLOW_SDK_REQUIREMENT in pyproject["project"]["dependencies"], pyproject_path
+
+
+@pytest.mark.parametrize("variant", ["odh", "rhoai"])
+def test_core_workbench_imagestreams_list_kubeflow_sdk(variant: str) -> None:
+    """RHAI-150499: dashboard metadata on the recommended tag names the pinned SDK."""
+    base = PROJECT_ROOT / "manifests" / variant / "base"
+    for filename in _KUBEFLOW_IMAGESTREAMS:
+        document = yaml.safe_load((base / filename).read_text())
+        recommended = [
+            tag
+            for tag in document["spec"]["tags"]
+            if tag["annotations"].get("opendatahub.io/workbench-image-recommended") == "true"
+        ]
+        assert len(recommended) == 1, filename
+        deps = json.loads(recommended[0]["annotations"]["opendatahub.io/notebook-python-dependencies"])
+        match = [dep for dep in deps if dep.get("name") == "Kubeflow"]
+        assert match == [{"name": "Kubeflow", "version": _KUBEFLOW_MANIFEST_VERSION}], filename
+
+
 def test_files_that_should_be_same_are_same(subtests: pytest.Subtests):
     file_groups = {
         "nginx/common.sh": [

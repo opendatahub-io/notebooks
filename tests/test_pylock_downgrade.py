@@ -26,6 +26,8 @@ if TYPE_CHECKING:
 
 # PyPI names for packages we advertise in ImageStream ``notebook-python-dependencies``
 # (same intent as ``tests.test_main`` / ``manifests/tools/update_imagestream_annotations_from_pylock``).
+# kubernetes, pydantic, and pydantic-core are not advertised. RHAI-150499 tracks them
+# because kubeflow==0.5.0+rhaiv.1 forces the universal image onto older pins.
 _TRACKED_PYPI_RAW: tuple[str, ...] = (
     "accelerate",
     "boto3",
@@ -35,12 +37,16 @@ _TRACKED_PYPI_RAW: tuple[str, ...] = (
     "jupyterlab",
     "kafka-python-ng",
     "kfp",
+    "kubeflow",
+    "kubernetes",
     "matplotlib",
     "mlflow",
     "numpy",
     "odh-elyra",
     "pandas",
     "psycopg",
+    "pydantic",
+    "pydantic-core",
     "pymongo",
     "pyodbc",
     "scikit-learn",
@@ -66,6 +72,23 @@ TRACKED_PACKAGES_CANONICAL: frozenset[str] = frozenset(packaging.utils.canonical
 _INTENTIONAL_DOWNGRADES: dict[str, str] = {
     "pandas": "2.2.3",
 }
+
+# RHAI-150499: kubeflow==0.5.0+rhaiv.1 requires kubernetes<36 and pydantic==2.13.4,
+# which pulls pydantic-core 2.46.4. Only the universal Jupyter locks move backward.
+# codeserver-minimal gains these packages and has no baseline pin to compare.
+_UNIVERSAL_KUBEFLOW_DOWNGRADES: dict[str, str] = {
+    "kubernetes": "35.0.0",
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+}
+_UNIVERSAL_KUBEFLOW_LOCKS = (
+    "jupyter/universal/ubi9-python-3.12/uv.lock.d/pylock.cpu.toml",
+    "jupyter/universal/ubi9-python-3.12/uv.lock.d/pylock.cuda.toml",
+)
+_INTENTIONAL_DOWNGRADES_BY_LOCK: dict[str, dict[str, str]] = dict.fromkeys(
+    _UNIVERSAL_KUBEFLOW_LOCKS,
+    _UNIVERSAL_KUBEFLOW_DOWNGRADES,
+)
 
 
 def _resolve_base_ref() -> str | None:
@@ -142,7 +165,10 @@ def _parse_pylock_versions_for_linux(pylock_text: str, python_full: str) -> dict
 
 
 def _iter_downgrades(
-    current: dict[str, str], baseline: dict[str, str]
+    current: dict[str, str],
+    baseline: dict[str, str],
+    *,
+    allowed_for_lock: dict[str, str] | None = None,
 ) -> Iterator[tuple[str, packaging.version.Version, packaging.version.Version]]:
     for raw_name, cur_s in current.items():
         cn = packaging.utils.canonicalize_name(raw_name)
@@ -164,6 +190,8 @@ def _iter_downgrades(
             continue
         if cur_v < base_v:
             allowed = _INTENTIONAL_DOWNGRADES.get(cn)
+            if allowed is None and allowed_for_lock is not None:
+                allowed = allowed_for_lock.get(cn)
             if allowed is not None and cur_v == packaging.version.parse(allowed):
                 continue
             yield (raw_name, cur_v, base_v)
@@ -222,7 +250,9 @@ def test_pylock_tracked_packages_not_downgraded_vs_git_base(subtests):
                 raise AssertionError(f"Failed to parse baseline pylock for downgrade check: {rel}") from e
             continue
 
-        downgrades = list(_iter_downgrades(cur_map, base_map))
+        downgrades = list(
+            _iter_downgrades(cur_map, base_map, allowed_for_lock=_INTENTIONAL_DOWNGRADES_BY_LOCK.get(rel))
+        )
         with subtests.test(msg=rel):
             if not downgrades:
                 continue
@@ -233,3 +263,33 @@ def test_pylock_tracked_packages_not_downgraded_vs_git_base(subtests):
             for name, cur_v, base_v in sorted(downgrades, key=lambda t: t[0].lower()):
                 lines.append(f"  - {name}: {cur_v} < {base_v} (baseline)")
             pytest.fail("\n".join(lines))
+
+
+def test_universal_kubeflow_downgrades_are_allowlisted() -> None:
+    current = {"kubernetes": "35.0.0", "pydantic": "2.13.4", "pydantic-core": "2.46.4"}
+    baseline = {"kubernetes": "37.0.3", "pydantic": "2.14.4", "pydantic-core": "2.50.5"}
+    allowed = _INTENTIONAL_DOWNGRADES_BY_LOCK["jupyter/universal/ubi9-python-3.12/uv.lock.d/pylock.cpu.toml"]
+
+    assert list(_iter_downgrades(current, baseline, allowed_for_lock=allowed)) == []
+    assert list(_iter_downgrades(current, baseline, allowed_for_lock=_UNIVERSAL_KUBEFLOW_DOWNGRADES)) == []
+
+
+def test_kubernetes_and_pydantic_downgrades_fail_outside_the_allowlist() -> None:
+    current = {"kubernetes": "35.0.0", "pydantic": "2.13.4", "pydantic-core": "2.46.4"}
+    baseline = {"kubernetes": "37.0.3", "pydantic": "2.14.4", "pydantic-core": "2.50.5"}
+
+    names = {name for name, _cur, _base in _iter_downgrades(current, baseline)}
+
+    assert names == {"kubernetes", "pydantic", "pydantic-core"}
+
+
+def test_further_universal_kubeflow_downgrade_still_fails() -> None:
+    current = {"kubernetes": "34.0.0", "pydantic": "2.13.4", "pydantic-core": "2.46.4"}
+    baseline = {"kubernetes": "37.0.3", "pydantic": "2.14.4", "pydantic-core": "2.50.5"}
+
+    names = {
+        name
+        for name, _cur, _base in _iter_downgrades(current, baseline, allowed_for_lock=_UNIVERSAL_KUBEFLOW_DOWNGRADES)
+    }
+
+    assert names == {"kubernetes"}

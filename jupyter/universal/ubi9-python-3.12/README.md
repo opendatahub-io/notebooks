@@ -11,8 +11,9 @@ Tracked by [RHAIENG-7730](https://redhat.atlassian.net/browse/RHAIENG-7730).
 - Dual-mode entrypoint (`entrypoint-universal.sh`): workbench when
   `NOTEBOOK_ARGS` / default CMD; pipeline runtime when the command is overridden
   or the first arg is `runtime` (see [Operating modes](#operating-modes)).
-- Lean package contract: JupyterLab + Elyra/Kale (+ PDF export). No datascience,
-  AI framework, or accelerator stacks.
+- Package contract: JupyterLab + Elyra/Kale (+ PDF export) and the pinned
+  Kubeflow Trainer SDK. No datascience or accelerator-framework stacks.
+  See [Kubeflow Trainer SDK](../../../docs/kubeflow-sdk.md).
 - RPMs and Python packages install from Cachi2 prefetch inputs.
 - Python install uses `requirements.${PYLOCK_FLAVOR}.txt` with
   `--no-index --find-links /cachi2/output/deps/pip` (no public PyPI at build time).
