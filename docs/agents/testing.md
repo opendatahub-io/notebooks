@@ -84,7 +84,8 @@ For **Universal Jupyter** (`jupyter-universal`), use the same suites with a univ
 image ref (lean JupyterLab; datascience library tests skip automatically). Dual-mode
 entrypoint unit tests: `tests/unit/jupyter/universal/test_entrypoint_universal.py`.
 `tests/containers/workbenches/kubeflow_sdk_test.py` checks the preinstalled Kubeflow
-Trainer SDK on universal Jupyter and `codeserver-minimal` images.
+Trainer SDK on the three images that install it: universal Jupyter CPU, universal
+Jupyter CUDA, and `codeserver-minimal`. Every other workbench image skips it.
 Build, operating modes, and full validation runbook:
 [`jupyter/universal/ubi9-python-3.12/README.md`](../../jupyter/universal/ubi9-python-3.12/README.md).
 

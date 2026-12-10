@@ -65,6 +65,7 @@ a floating resolve.
   ImageStream entry.
 - `tests/containers/workbenches/kubeflow_sdk_test.py` imports `kubeflow`, checks
   the installed version, and builds a `TrainJobTemplate` with `CustomTrainer`.
+  It runs only on the three images above. Other workbench images skip it.
   That is the documented training workflow without a cluster. Submitting the same
   template (`TrainerClient().train(**template)`) needs a cluster with the Trainer
   operator and is outside image CI.
