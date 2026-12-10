@@ -603,6 +603,14 @@ sdist = { url = "https://files.pythonhosted.org/packages/78/6b/f87742c806e544cc3
 wheels = [{ url = "https://files.pythonhosted.org/packages/5a/e8/aa3dbe6f34b76cffb416e571b27e7fff9412ace109d0ecedf373e2b7e0ee/jupyter_bokeh-4.1.0-py3-none-any.whl", upload-time = 2026-06-09T11:01:55Z, size = 1332993, hashes = { sha256 = "f25abed6052de447b759eb80d09f6aea676ce031e077462cd978fa8e941850db" } }]
 
 [[packages]]
+name = "jupyter-builder"
+version = "1.3.1"
+marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
+index = "https://pypi.org/simple"
+sdist = { url = "https://files.pythonhosted.org/packages/4f/a1/533866cded44e88dfaf222e6200f4a07de1c0f36145bcb759024227fd14c/jupyter_builder-1.3.1.tar.gz", upload-time = 2026-11-27T05:45:01Z, size = 1034041, hashes = { sha256 = "88379a0cf27caa674e360ac2478ff19c6238535f0fe8c66187da419e5de41c82" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl", upload-time = 2026-11-27T05:44:57Z, size = 950931, hashes = { sha256 = "710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3" } }]
+
+[[packages]]
 name = "jupyter-client"
 version = "8.10.0"
 marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
@@ -676,11 +684,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d1/2d/6674563f71c6320
 
 [[packages]]
 name = "jupyterlab"
-version = "4.5.11"
+version = "4.6.7"
 marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
 index = "https://pypi.org/simple"
-sdist = { url = "https://files.pythonhosted.org/packages/ec/c5/2bf995b906cd83581dbb3435ac1dc5d1cb1fab9de233735a99b3f5be8d51/jupyterlab-4.5.11.tar.gz", upload-time = 2026-09-21T16:19:46Z, size = 24000794, hashes = { sha256 = "6534bb389d31f5ceb4357b15d2c002206063b51ef9c1911a079f537749215ddc" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/0f/f2/a2f50a928fed0b8529dd80c4eb7d3aebe92f9658bfb3b63dce77fb5f1b95/jupyterlab-4.5.11-py3-none-any.whl", upload-time = 2026-09-21T16:19:41Z, size = 12455673, hashes = { sha256 = "e23e3d76b92ad172b529fb6faf91e3edd264ffdff65b543949eb85daf7f8b113" } }]
+sdist = { url = "https://files.pythonhosted.org/packages/c6/90/fdf8e42a45a3ab61a94f5c10eb23781bb47ebec3c8547dbfe58b588e6e55/jupyterlab-4.6.7.tar.gz", upload-time = 2026-12-03T17:49:07Z, size = 28432140, hashes = { sha256 = "59fb3e05fbb1b3ec17f0c87c7bc6123777074b9d1447b60fa094ec67e0e0072f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d5/ee/3e7f0276e56285b948eade0fb4009299d9fc97e8fff657d4fd291b051df8/jupyterlab-4.6.7-py3-none-any.whl", upload-time = 2026-12-03T17:49:02Z, size = 17348198, hashes = { sha256 = "82e0cf5e5b6e84783712a72248439089f8405f3d78ccae02f3a4e38d63584af3" } }]
 
 [[packages]]
 name = "jupyterlab-git"
@@ -926,11 +934,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f30
 
 [[packages]]
 name = "notebook"
-version = "7.5.8"
+version = "7.6.6"
 marker = "(implementation_name == 'cpython' and platform_machine == 'aarch64' and sys_platform == 'linux') or (implementation_name == 'cpython' and platform_machine == 'x86_64' and sys_platform == 'linux')"
 index = "https://pypi.org/simple"
-sdist = { url = "https://files.pythonhosted.org/packages/72/19/d71e2883bbe8e238a2290b15e8adc3fc223bc1b5bc5d4584c20918ff94d3/notebook-7.5.8.tar.gz", upload-time = 2026-10-05T06:23:49Z, size = 14174934, hashes = { sha256 = "3a32579666d1c3f9725dd94c95d8d07b9cae88124c9516cc9262fa798e411e90" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/26/c7/45602f74bba9d3b102fe2652c0eacdd9ad288248e37fdc9b0884d24087dd/notebook-7.5.8-py3-none-any.whl", upload-time = 2026-10-05T06:23:45Z, size = 14586628, hashes = { sha256 = "71e815b89f3f241d72407497362a851b1e0931b3505adddabdd10f0ff6840217" } }]
+sdist = { url = "https://files.pythonhosted.org/packages/72/aa/381e40beaf10e26f8f617c330deb9bc4a09edd1525a7ba3399359917bf71/notebook-7.6.6.tar.gz", upload-time = 2026-12-04T07:43:45Z, size = 5586698, hashes = { sha256 = "283dbbc719200315f2bba01f616a6eb0ee12438cde3a5689eaca8652be2fb6b0" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/fc/0f/08e3c64ef2f2a27d6d8956e792b5c2f1c94311553785f445ad31e9878bcb/notebook-7.6.6-py3-none-any.whl", upload-time = 2026-12-04T07:43:41Z, size = 5634800, hashes = { sha256 = "24af37c424a6591741f2859ce2f0a7a3bbbdde17dc9ec6f4a73cf5c26fcaa1e7" } }]
 
 [[packages]]
 name = "notebook-shim"
