@@ -46,7 +46,7 @@ Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSI
 | Versioning | `v3.x.y-<unix-build-id>` (optional leading `v`). The build segment classifies as patch-like |
 | Stream caps | `3-6` keys accept only `v3.6.*-*`; `3-7` keys accept only `v3.7.*-*` |
 | Blocked updates | Major/minor jumps, including on upstream `main`; digest-only drift when the tag is unchanged |
-| Grouping | One PR per branch: **rhoai params.env 3.6 and 3.7** |
+| Grouping | Two PRs per branch: **rhoai params.env 3.6** and **rhoai params.env 3.7** |
 
 Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. This manager does not rewrite `commit.env`.
 

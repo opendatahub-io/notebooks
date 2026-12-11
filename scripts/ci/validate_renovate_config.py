@@ -87,7 +87,6 @@ RHOAI_PARAMS_VERSIONING_SAMPLE_TAGS = (
     "v3.6.0-1793421266",
     "v3.7.0-1800000000",
 )
-RHOAI_PARAMS_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-(?:6|7)$/"
 RHOAI_PARAMS_36_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-6$/"
 RHOAI_PARAMS_37_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-7$/"
 RHOAI_PARAMS_36_ALLOWED_VERSIONS = r"/^v?3\.6\.\d+-\d+$/"
@@ -109,7 +108,12 @@ RHOAI_PARAMS_UNMANAGED_SAMPLE = (
     "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:"
     "v3.5.0-1786514915@sha256:4e0c3457dc3d9fd552a367f0d17f838e7021f0b479a0a1f4bfeacb7fda6375e0"
 )
-RHOAI_PARAMS_GROUP_RULE_DESCRIPTION = "Group RHOAI params.env 3.6 and 3.7 image updates"
+RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION = "Group RHOAI params.env 3.6 image updates"
+RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION = "Group RHOAI params.env 3.7 image updates"
+RHOAI_PARAMS_36_GROUP_NAME = "rhoai params.env 3.6"
+RHOAI_PARAMS_37_GROUP_NAME = "rhoai params.env 3.7"
+RHOAI_PARAMS_36_GROUP_SLUG = "rhoai-params-env-3-6"
+RHOAI_PARAMS_37_GROUP_SLUG = "rhoai-params-env-3-7"
 RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION = "RHOAI params.env 3.6 stream: cap tags to v3.6.x-z"
 RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION = "RHOAI params.env 3.7 stream: cap tags to v3.7.x-z"
 RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION = "RHOAI params.env 3.6 and 3.7: digest-only (require tag promotion)"
@@ -469,15 +473,33 @@ def validate_rhoai_params_env_policy(
             if _rhoai_params_match_string_groups(RHOAI_PARAMS_UNMANAGED_SAMPLE) is not None:
                 errors.append("RHOAI params.env matchStrings must not select 3.5 pins")
 
-    group_rule = _package_rule_by_description(package_rules, RHOAI_PARAMS_GROUP_RULE_DESCRIPTION)
-    if group_rule is None:
-        errors.append(f"missing packageRule: {RHOAI_PARAMS_GROUP_RULE_DESCRIPTION!r}")
-    elif group_rule.get("pinDigests") is not True:
-        errors.append("RHOAI params.env group rule must set pinDigests: true")
-    elif group_rule.get("matchPackageNames") != [RHOAI_PARAMS_PACKAGE_PATTERN]:
-        errors.append(
-            f"RHOAI params.env group rule must match only 3.6 and 3.7 keys, got {group_rule.get('matchPackageNames')!r}"
-        )
+    group_rules = (
+        (
+            RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_36_PACKAGE_PATTERN,
+            RHOAI_PARAMS_36_GROUP_NAME,
+            RHOAI_PARAMS_36_GROUP_SLUG,
+        ),
+        (
+            RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_37_PACKAGE_PATTERN,
+            RHOAI_PARAMS_37_GROUP_NAME,
+            RHOAI_PARAMS_37_GROUP_SLUG,
+        ),
+    )
+    for description, package_pattern, group_name, group_slug in group_rules:
+        group_rule = _package_rule_by_description(package_rules, description)
+        if group_rule is None:
+            errors.append(f"missing packageRule: {description!r}")
+            continue
+        if group_rule.get("pinDigests") is not True:
+            errors.append(f"{description} must set pinDigests: true")
+        if group_rule.get("matchPackageNames") != [package_pattern]:
+            errors.append(f"{description} must match {package_pattern!r}, got {group_rule.get('matchPackageNames')!r}")
+        if group_rule.get("groupName") != group_name:
+            errors.append(f"{description} groupName must be {group_name!r}, got {group_rule.get('groupName')!r}")
+        if group_rule.get("groupSlug") != group_slug:
+            errors.append(f"{description} groupSlug must be {group_slug!r}, got {group_rule.get('groupSlug')!r}")
 
     allowed_rules = (
         (RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION, RHOAI_PARAMS_36_PACKAGE_PATTERN, RHOAI_PARAMS_36_ALLOWED_VERSIONS),

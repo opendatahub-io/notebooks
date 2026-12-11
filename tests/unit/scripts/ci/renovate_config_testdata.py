@@ -25,17 +25,21 @@ from scripts.ci.validate_renovate_config import (
     REQUIRED_ENABLED_MANAGERS,
     RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION,
     RHOAI_PARAMS_36_ALLOWED_VERSIONS,
+    RHOAI_PARAMS_36_GROUP_NAME,
+    RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+    RHOAI_PARAMS_36_GROUP_SLUG,
     RHOAI_PARAMS_36_PACKAGE_PATTERN,
     RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION,
     RHOAI_PARAMS_37_ALLOWED_VERSIONS,
+    RHOAI_PARAMS_37_GROUP_NAME,
+    RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+    RHOAI_PARAMS_37_GROUP_SLUG,
     RHOAI_PARAMS_37_PACKAGE_PATTERN,
     RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION,
-    RHOAI_PARAMS_GROUP_RULE_DESCRIPTION,
     RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION,
     RHOAI_PARAMS_MANAGER_DESCRIPTION,
     RHOAI_PARAMS_MANAGER_FILE_PATTERN,
     RHOAI_PARAMS_MATCH_STRING_RENOVATE,
-    RHOAI_PARAMS_PACKAGE_PATTERN,
     RHOAI_PARAMS_VERSIONING_TEMPLATE,
     MintMakerRepoPolicy,
 )
@@ -101,12 +105,19 @@ def rhoai_params_env_custom_manager() -> dict[str, Any]:
     }
 
 
-def rhoai_params_env_group_rule() -> dict[str, Any]:
+def rhoai_params_env_group_rule(
+    description: str,
+    package_pattern: str,
+    group_name: str,
+    group_slug: str,
+) -> dict[str, Any]:
     return {
-        "description": RHOAI_PARAMS_GROUP_RULE_DESCRIPTION,
+        "description": description,
         "matchManagers": ["custom.regex"],
         "matchDatasources": ["docker"],
-        "matchPackageNames": [RHOAI_PARAMS_PACKAGE_PATTERN],
+        "matchPackageNames": [package_pattern],
+        "groupName": group_name,
+        "groupSlug": group_slug,
         "pinDigests": True,
     }
 
@@ -201,7 +212,22 @@ def minimal_valid_config(*extra_rules: dict[str, Any]) -> dict[str, Any]:
     package_rules.append(odh_base_image_disable_rule())
     package_rules.append(odh_base_image_enable_rule())
     package_rules.append(odh_base_image_tag_bump_block_rule())
-    package_rules.append(rhoai_params_env_group_rule())
+    package_rules.append(
+        rhoai_params_env_group_rule(
+            RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_36_PACKAGE_PATTERN,
+            RHOAI_PARAMS_36_GROUP_NAME,
+            RHOAI_PARAMS_36_GROUP_SLUG,
+        )
+    )
+    package_rules.append(
+        rhoai_params_env_group_rule(
+            RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_37_PACKAGE_PATTERN,
+            RHOAI_PARAMS_37_GROUP_NAME,
+            RHOAI_PARAMS_37_GROUP_SLUG,
+        )
+    )
     package_rules.append(
         rhoai_params_env_allowed_rule(
             RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION,
