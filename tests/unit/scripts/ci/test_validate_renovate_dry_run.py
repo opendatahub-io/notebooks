@@ -56,6 +56,20 @@ def test_validate_scenario_titles_detects_missing_prefix() -> None:
     assert "expected at least one PR title" in errors[0], f"Unexpected validation error message: {errors[0]}"
 
 
+def test_validate_scenario_titles_other_branches_use_prefix_rule() -> None:
+    scenario = dry_run.SCENARIOS[1]
+    records = dry_run.parse_json_log_lines(
+        """
+{"prTitle":"[rhoai-2.25] Update github-actions (rhoai-2.25)"}
+{"prTitle":"[rhoai-3.5] Update github-actions (rhoai-3.5)"}
+{"msg":"Combined config","config":{"packageRules":[{"description":"Prefix PR titles with branch name for non-main branches","matchBaseBranches":["!/^main$/"],"commitMessagePrefix":"[{{{baseBranch}}}]"}]}}
+"""
+    )
+    titles = dry_run.extract_pr_titles(records)
+    errors = dry_run.validate_scenario_titles(scenario, titles, records=records)
+    assert errors == [], f"Expected other-branch titles to fall back to the prefix rule, got: {errors}"
+
+
 def test_validate_scenario_titles_empty_falls_back_to_combined_config() -> None:
     scenario = dry_run.SCENARIOS[1]
     records = dry_run.parse_json_log_lines(
@@ -95,8 +109,8 @@ def test_build_dry_run_env_sets_scenario_fields() -> None:
     assert env["RENOVATE_REPOSITORIES"] == "opendatahub-io/notebooks", (
         f"Expected repository from scenario, got {env['RENOVATE_REPOSITORIES']!r}"
     )
-    assert env["RENOVATE_BASE_BRANCHES"] == "main", (
-        f"Expected base branch from scenario, got {env['RENOVATE_BASE_BRANCHES']!r}"
+    assert env["RENOVATE_BASE_BRANCHES"] == '["main"]', (
+        f"Expected JSON baseBranches array, got {env['RENOVATE_BASE_BRANCHES']!r}"
     )
     assert env["LOG_FORMAT"] == "json", f"Expected JSON log format, got {env['LOG_FORMAT']!r}"
     assert env["LOG_LEVEL"] == "debug", f"Expected debug log level for prTitle extraction, got {env['LOG_LEVEL']!r}"

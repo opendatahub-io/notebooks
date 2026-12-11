@@ -37,6 +37,9 @@ Usage (run from the repo root):
 
   # Both variants at once:
   uv run scripts/update-commit-latest-env.py --variant both
+
+  # Released 3.6 and 3.7 pins only — merge vcs-ref[:7] into commit.env:
+  uv run scripts/update-commit-latest-env.py --variant rhoai-released
 """
 
 from __future__ import annotations
@@ -60,6 +63,12 @@ PROJECT_ROOT = pathlib.Path(__file__).parent.parent
 ODH_PARAMS_LATEST = PROJECT_ROOT / "manifests/odh/base/params-latest.env"
 ODH_COMMIT_LATEST = PROJECT_ROOT / "manifests/odh/base/commit-latest.env"
 RHOAI_COMMIT_LATEST = PROJECT_ROOT / "manifests/rhoai/base/commit-latest.env"
+RHOAI_PARAMS = PROJECT_ROOT / "manifests/rhoai/base/params.env"
+RHOAI_COMMIT = PROJECT_ROOT / "manifests/rhoai/base/commit.env"
+_RELEASED_STREAM_RE = re.compile(r"-ubi9-3-(?P<stream>6|7)$")
+_RELEASED_IMAGE_RE = re.compile(
+    r"^registry\.redhat\.io/rhoai/(?P<repo>[^:@\s]+)(?::[^@\s]+)?@(?P<digest>sha256:[a-f0-9]{64})$"
+)
 
 # Probe image used to discover the latest rhoai-X.Y tag
 RHOAI_PROBE_IMAGE = "quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9"
@@ -189,6 +198,53 @@ def vcs_ref_from_config(cfg: dict) -> str | None:
 
 def commit_env_key(variable: str) -> str:
     return re.sub(r"-n$", "-commit-n", variable)
+
+
+def released_commit_key(variable: str) -> str | None:
+    """Map ``…-ubi9-3-6`` / ``…-ubi9-3-7`` to the matching ``commit.env`` key."""
+    match = _RELEASED_STREAM_RE.search(variable)
+    if match is None:
+        return None
+    return f"{variable[: match.start()]}-ubi9-commit-3-{match.group('stream')}"
+
+
+def digest_inspect_refs(image_url: str) -> tuple[str, str] | None:
+    """Return digest-only ``(registry.redhat.io, quay.io)`` refs for a RHOAI pin.
+
+    Accepts digest-only and ``tag@digest`` values. The tag is dropped because
+    skopeo rejects ``repo:tag@digest``.
+    """
+    match = _RELEASED_IMAGE_RE.fullmatch(image_url)
+    if match is None:
+        return None
+    repo = match.group("repo")
+    digest = match.group("digest")
+    return (f"registry.redhat.io/rhoai/{repo}@{digest}", f"quay.io/rhoai/{repo}@{digest}")
+
+
+def merge_released_commit_env(path: pathlib.Path, updates: dict[str, str]) -> None:
+    """Replace 3.6 and 3.7 commit keys in place. Append keys that are missing."""
+    original = path.read_text(encoding="utf-8") if path.is_file() else ""
+    seen: set[str] = set()
+    out_lines: list[str] = []
+    for line in original.splitlines():
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#") and "=" in stripped:
+            key = stripped.partition("=")[0].strip()
+            if key in updates:
+                out_lines.append(f"{key}={updates[key]}")
+                seen.add(key)
+                continue
+        out_lines.append(line)
+    for key in sorted(updates):
+        if key not in seen:
+            out_lines.append(f"{key}={updates[key]}")
+    new_text = "\n".join(out_lines)
+    if original.endswith("\n") or original == "":
+        new_text += "\n"
+    if new_text != original:
+        path.write_text(new_text, encoding="utf-8")
+    log.info("merged released commit.env", path=str(path), updated=len(updates))
 
 
 def write_commit_env(entries: list[tuple[str, str]], dest: pathlib.Path) -> None:
@@ -500,16 +556,58 @@ async def collect_rhoai_entries(
     return entries
 
 
+async def resolve_released_vcs_ref(image_url: str, semaphore: asyncio.Semaphore) -> str | None:
+    """Inspect a 3.6/3.7 pin by digest and return ``vcs-ref[:7]``."""
+    refs = digest_inspect_refs(image_url)
+    if refs is None:
+        log.error("RHOAI released: unsupported image reference", image=image_url)
+        return None
+    primary, fallback = refs
+    _, cfg = await skopeo_inspect_config(primary, semaphore, log_failure=False)
+    if cfg is None:
+        log.info("RHOAI released: registry lookup failed, retrying on quay", image=fallback)
+        _, cfg = await skopeo_inspect_config(fallback, semaphore)
+    if cfg is None:
+        log.error("RHOAI released: inspect failed", image=image_url)
+        return None
+    vcs_ref = vcs_ref_from_config(cfg)
+    if not isinstance(vcs_ref, str) or len(vcs_ref) < 7:
+        log.error("RHOAI released: vcs-ref label missing", image=image_url)
+        return None
+    return vcs_ref[:7]
+
+
+async def collect_released_entries(semaphore: asyncio.Semaphore) -> list[tuple[str, str]] | None:
+    """Build ``commit.env`` updates for 3.6 and 3.7 pins only."""
+    managed = [
+        (commit_key, image_url)
+        for variable, image_url in load_workbench_images(RHOAI_PARAMS)
+        if (commit_key := released_commit_key(variable)) is not None
+    ]
+
+    async def process_one(commit_key: str, image_url: str) -> tuple[str, str] | None:
+        short_ref = await resolve_released_vcs_ref(image_url, semaphore)
+        if short_ref is None:
+            return None
+        return commit_key, short_ref
+
+    results = await asyncio.gather(*[process_one(commit_key, image_url) for commit_key, image_url in managed])
+    if any(result is None for result in results):
+        return None
+    return [entry for entry in results if entry is not None]
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--variant",
-        choices=["odh", "rhoai", "both"],
+        choices=["odh", "rhoai", "both", "rhoai-released"],
         default="odh",
         help=(
             "'odh' (default): update ODH commit-latest.env only; "
             "'rhoai': update RHOAI commit-latest.env only; "
-            "'both': update both"
+            "'both': update both; "
+            "'rhoai-released': merge vcs-ref prefixes for 3.6 and 3.7 into commit.env"
         ),
     )
     parser.add_argument(
@@ -522,6 +620,15 @@ async def main() -> None:
         ),
     )
     args = parser.parse_args()
+
+    if args.variant == "rhoai-released":
+        semaphore = asyncio.Semaphore(SKOPEO_CONCURRENCY)
+        released_entries = await collect_released_entries(semaphore)
+        if released_entries is None:
+            log.error("RHOAI released: one or more 3.6 or 3.7 images could not be processed")
+            sys.exit(1)
+        merge_released_commit_env(RHOAI_COMMIT, dict(released_entries))
+        return
 
     workbench_images = load_workbench_images(ODH_PARAMS_LATEST)
     if not workbench_images:

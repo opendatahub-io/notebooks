@@ -33,7 +33,7 @@ Please read workbench-naming for the name convention to follow in params.env.
 [Workbench Naming](../../docs/workbenches-naming.md)
 
 - params-latest.env: This file contains references to latest versions of workbench images that are updated by konflux nudges.
-- params.env: This file contains references to older versions of workbench images.
+- params.env: This file contains references to older versions of workbench images. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` are stored as `tag@digest`. `rollout_tag_on_imagestreams.py` keeps an existing in-stream tag when the digest is unchanged, and looks up a tag when the digest changes. Older keys stay digest-only.
 
 Image names follow the established IDE format:
 `odh-<image type>-<image-feature>-<image-scope>-<accelerator>-<python-version>-<os-version>`

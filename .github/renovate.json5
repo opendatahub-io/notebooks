@@ -157,6 +157,25 @@
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker",
     },
+    {
+      // RHOAI 3.6 and 3.7 workbench pins in manifests/rhoai/base/params.env.
+      // Requires tag@digest (see manifests/tools/backfill_rhoai_params_tags.py).
+      // 3.5 and older keys stay digest-only and are not selected.
+      "customType": "regex",
+      "description": "Update RHOAI 3.6 and 3.7 streams in manifests/rhoai/base/params.env",
+      "managerFilePatterns": [
+        "/manifests\\/rhoai\\/base\\/params\\.env$/",
+      ],
+      // (?m): the regex manager matches the whole file, so ^ and $ are line
+      // anchors only with that flag. packageName is the registry lookup.
+      // depName is the params.env key, so 3.6 and 3.7 can be grouped apart.
+      "matchStrings": [
+        "(?m)^(?<depName>odh-workbench-[^=]+-ubi9-3-(?:6|7))=(?<packageName>registry\\.redhat\\.io/rhoai/[^:]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})$",
+      ],
+      "autoReplaceStringTemplate": "{{{depName}}}={{{packageName}}}:{{{newValue}}}@{{{newDigest}}}",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$",
+    },
   ],
 
   "packageRules": [
@@ -336,6 +355,71 @@
       "matchPackageNames": ["quay.io/centos/centos"],
       "allowedVersions": "/^stream9$/",
       "pinDigests": true,
+    },
+    {
+      // Independent of the 3.7 group below: one PR for every 3.6 pin.
+      "description": "Group RHOAI params.env 3.6 image updates",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-6$/"],
+      "matchPackageNames": ["/^registry\\.redhat\\.io\\/rhoai\\//"],
+      "groupName": "rhoai params.env 3.6",
+      "groupSlug": "rhoai-params-env-3-6",
+      "pinDigests": true,
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
+      "recreateWhen": "always",
+      "semanticCommits": "enabled",
+    },
+    {
+      // Independent of the 3.6 group above: one PR for every 3.7 pin.
+      "description": "Group RHOAI params.env 3.7 image updates",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-7$/"],
+      "matchPackageNames": ["/^registry\\.redhat\\.io\\/rhoai\\//"],
+      "groupName": "rhoai params.env 3.7",
+      "groupSlug": "rhoai-params-env-3-7",
+      "pinDigests": true,
+      "separateMajorMinor": false,
+      "separateMinorPatch": false,
+      "recreateWhen": "always",
+      "semanticCommits": "enabled",
+    },
+    {
+      "description": "RHOAI params.env 3.6 stream: cap tags to v3.6.x-z",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-6$/"],
+      "allowedVersions": "/^v?3\\.6\\.\\d+-\\d+$/",
+    },
+    {
+      "description": "RHOAI params.env 3.7 stream: cap tags to v3.7.x-z",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-7$/"],
+      "allowedVersions": "/^v?3\\.7\\.\\d+-\\d+$/",
+    },
+    {
+      "description": "RHOAI params.env 3.6 and 3.7: digest-only (require tag promotion)",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-(?:6|7)$/"],
+      "matchPackageNames": ["/^registry\\.redhat\\.io\\/rhoai\\//"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false,
+    },
+    {
+      // After the upstream-main major/minor exception above. allowedVersions
+      // already caps each key to its own stream; this keeps that exception
+      // from re-enabling a 3.6 -> 3.7 jump on main.
+      "description": "RHOAI params.env 3.6 and 3.7: block major/minor jumps",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["docker"],
+      "matchDepNames": ["/^odh-workbench-.*-ubi9-3-(?:6|7)$/"],
+      "matchPackageNames": ["/^registry\\.redhat\\.io\\/rhoai\\//"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false,
     },
     {
       "description": "Track registry.redhat.io base images",

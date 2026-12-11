@@ -13,7 +13,7 @@ If both `.github/renovate.json` and `.github/renovate.json5` exist, Renovate ign
 |---------|---------|----------|
 | `tekton` | Updates task digests in `.tekton/` pipeline definitions | After 5am on Saturday |
 | `dockerfile` | Updates `FROM` statements in Dockerfiles | Before 5am |
-| `custom.regex` | Tracks `BASE_IMAGE=` references in Konflux and ODH build-args files | Default |
+| `custom.regex` | Tracks `BASE_IMAGE=` references in Konflux and ODH build-args files, and RHOAI 3.6/3.7 `params.env` pins | Default |
 | `github-actions` | Updates and pins GitHub Actions references | Default |
 
 ### Custom regex manager: BASE_IMAGE tracking
@@ -36,6 +36,29 @@ Legacy RHAI semver tags remain supported in the same manager until all branches 
 ODH build-args use Docker versioning for tags such as `latest`, `v12.9`, or `v7.14`, but Renovate is configured for **digest-only** updates on `quay.io/opendatahub/` pins (one grouped PR on `main`). Changing the image tag is done via `versions_config.yml` and `gmake sync-build-args-from-versions`, not Renovate.
 
 Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSIONING_TEMPLATE` in `scripts/ci/validate_renovate_config.py` and its tag fixture tests.
+
+### Custom regex manager: RHOAI `params.env` (3.6 and 3.7)
+
+[manifests/rhoai/base/params.env](../manifests/rhoai/base/params.env) pins released workbench images for operator ImageStreams. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` use **`tag@digest`** (for example `registry.redhat.io/rhoai/…:v3.6.0-1793421266@sha256:…`) so MintMaker can track z-stream rebuilds. The regex uses `(?m)` because Renovate matches the whole file. `packageName` is `registry.redhat.io/rhoai/…` (the registry lookup) and `depName` is the params key (the 3.6 / 3.7 group). Older keys (`-ubi9-3-5`, `-3-4`, `-2025-*`) stay digest-only and are not selected by this manager.
+
+| Policy | Behavior |
+|--------|----------|
+| Versioning | `v3.x.y-<unix-build-id>` (optional leading `v`). The build segment classifies as patch-like |
+| Stream caps | `3-6` keys accept only `v3.6.*-*`; `3-7` keys accept only `v3.7.*-*` |
+| Blocked updates | Major/minor jumps, including on upstream `main`; digest-only drift when the tag is unchanged |
+| Grouping | Two PRs per branch: **rhoai params.env 3.6** and **rhoai params.env 3.7** |
+
+Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. This manager does not rewrite `commit.env`.
+
+Refresh the matching `commit.env` keys (`…-ubi9-commit-3-6` and `…-ubi9-commit-3-7`) from those pins:
+
+```bash
+uv run scripts/update-commit-latest-env.py --variant rhoai-released
+```
+
+The command reads `manifests/rhoai/base/params.env`, inspects each 3.6 and 3.7 image by digest, and writes the first 7 characters of `vcs-ref`. If `registry.redhat.io` cannot be read, it retries the same digest on `quay.io/rhoai`. Other `commit.env` lines, including 3.5 and older, stay as they are. `commit-latest.env` is unchanged.
+
+`.github/workflows/update-commit-latest-env.yaml` runs this command on an RHDS `rhoai-X.Y` dispatch, after the `commit-latest.env` refresh, and opens one pull request when either file changes.
 
 ### Base image upgrade policy
 

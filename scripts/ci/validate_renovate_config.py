@@ -61,27 +61,76 @@ KONFLUX_BASE_IMAGE_MATCH_STRING = re.sub(
     KONFLUX_BASE_IMAGE_MATCH_STRING_RENOVATE,
 )
 ODH_BASE_IMAGE_SAMPLE_REFS = (
-    "quay.io/opendatahub/odh-base-image-cpu-py312-c9s:latest@sha256:"
-    "9526c7bd09e878d7c08c9de0f96f932435b68858ad9b56493d2cc5c741098ea7",
-    "quay.io/opendatahub/odh-base-image-cuda-py312-c9s:v13.0@sha256:"
-    "6f8fcdd89279fd7217a53a76b912ff5a563600aff0d16faba15caa8f14600cd7",
-    "quay.io/opendatahub/odh-base-image-cuda-py312-c9s:v12.9@sha256:"
-    "d474e17631608f1fe52a6137dec87e19878ebdd8541271a85d309736ed4eb59f",
-    "quay.io/opendatahub/odh-base-image-rocm-py312-c9s:v7.14@sha256:"
-    "b0a89ae435184213d1b01e9c933fddca3da71ac49c577f89d23c7f8d4d4b2b2b",
+    ("quay.io/opendatahub/odh-base-image-cpu-py312-c9s:latest@sha256:"
+    "9526c7bd09e878d7c08c9de0f96f932435b68858ad9b56493d2cc5c741098ea7"),
+    ("quay.io/opendatahub/odh-base-image-cuda-py312-c9s:v13.0@sha256:"
+    "6f8fcdd89279fd7217a53a76b912ff5a563600aff0d16faba15caa8f14600cd7"),
+    ("quay.io/opendatahub/odh-base-image-cuda-py312-c9s:v12.9@sha256:"
+    "d474e17631608f1fe52a6137dec87e19878ebdd8541271a85d309736ed4eb59f"),
+    ("quay.io/opendatahub/odh-base-image-rocm-py312-c9s:v7.14@sha256:"
+    "b0a89ae435184213d1b01e9c933fddca3da71ac49c577f89d23c7f8d4d4b2b2b"),
 )
+RHOAI_PARAMS_MANAGER_DESCRIPTION = "Update RHOAI 3.6 and 3.7 streams in manifests/rhoai/base/params.env"
+RHOAI_PARAMS_MANAGER_FILE_PATTERN = "/manifests\\/rhoai\\/base\\/params\\.env$/"
+RHOAI_PARAMS_MATCH_STRING_RENOVATE = (
+    r"(?m)^(?<depName>odh-workbench-[^=]+-ubi9-3-(?:6|7))="
+    r"(?<packageName>registry\.redhat\.io/rhoai/[^:]+):"
+    r"(?<currentValue>[^@\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})$"
+)
+RHOAI_PARAMS_MATCH_STRING = re.sub(
+    r"\(\?<([a-zA-Z][a-zA-Z0-9]*)>",
+    r"(?P<\1>",
+    RHOAI_PARAMS_MATCH_STRING_RENOVATE,
+)
+RHOAI_PARAMS_VERSIONING_TEMPLATE = r"regex:^v?(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)$"
+RHOAI_PARAMS_VERSIONING_SAMPLE_TAGS = (
+    "v3.6.0-1793421266",
+    "v3.7.0-1800000000",
+)
+RHOAI_PARAMS_36_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-6$/"
+RHOAI_PARAMS_37_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-7$/"
+RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN = r"/^registry\.redhat\.io\/rhoai\//"
+RHOAI_PARAMS_36_ALLOWED_VERSIONS = r"/^v?3\.6\.\d+-\d+$/"
+RHOAI_PARAMS_37_ALLOWED_VERSIONS = r"/^v?3\.7\.\d+-\d+$/"
+RHOAI_PARAMS_SAMPLE_REFS = (
+    (
+        "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-6="
+        "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:"
+        "v3.6.0-1793421266@sha256:11007a43ea33ab646e5a0be9bd63dafb2f0ac81d464b808d021305dc8acd38d9"
+    ),
+    (
+        "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-7="
+        "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:"
+        "v3.7.0-1800000000@sha256:11007a43ea33ab646e5a0be9bd63dafb2f0ac81d464b808d021305dc8acd38d9"
+    ),
+)
+RHOAI_PARAMS_UNMANAGED_SAMPLE = (
+    "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-5="
+    "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:"
+    "v3.5.0-1786514915@sha256:4e0c3457dc3d9fd552a367f0d17f838e7021f0b479a0a1f4bfeacb7fda6375e0"
+)
+RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION = "Group RHOAI params.env 3.6 image updates"
+RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION = "Group RHOAI params.env 3.7 image updates"
+RHOAI_PARAMS_36_GROUP_NAME = "rhoai params.env 3.6"
+RHOAI_PARAMS_37_GROUP_NAME = "rhoai params.env 3.7"
+RHOAI_PARAMS_36_GROUP_SLUG = "rhoai-params-env-3-6"
+RHOAI_PARAMS_37_GROUP_SLUG = "rhoai-params-env-3-7"
+RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION = "RHOAI params.env 3.6 stream: cap tags to v3.6.x-z"
+RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION = "RHOAI params.env 3.7 stream: cap tags to v3.7.x-z"
+RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION = "RHOAI params.env 3.6 and 3.7: digest-only (require tag promotion)"
+RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION = "RHOAI params.env 3.6 and 3.7: block major/minor jumps"
 KONFLUX_AIPCC_BASE_IMAGE_SAMPLE_REFS = (
     # Legacy RHAI-style tag on older release branches (e.g. cuda-13.0-el9.8).
-    "quay.io/aipcc/base-images/cuda-13.0-el9.8:3.6.0-1791476877@sha256:"
-    "47f60de824ea125e16ff3135a78e6f6a3380a9c06648d9b77c8f8cb90335dcac",
-    "quay.io/aipcc/base-images/cpu-torch2.13-el9.8:1791476146@sha256:"
-    "a494828d82444d3873bf0540bed2ad3f69f1c05e078c76dd418c8574618f3eec",
-    "quay.io/aipcc/base-images/cuda13.0-torch2.13-el9.8:1791476595@sha256:"
-    "c4b7da6cd0b49ce7a62be010986c6cf745983e68cd408ec054edc74b11b26045",
-    "quay.io/aipcc/base-images/cuda12.9-torch2.13-el9.8:1791477182@sha256:"
-    "8831a83a1c0360d25fb2e11fc7549ce8ad690a57224b7f998938452bac7b243c",
-    "quay.io/aipcc/base-images/rocm7.14-torch2.12-el9.8:1791395349@sha256:"
-    "f4d5e421ed54e4f1d1edd4b451387e720620119bdf9e52d74361decb7f25ef8a",
+    ("quay.io/aipcc/base-images/cuda-13.0-el9.8:3.6.0-1791476877@sha256:"
+    "47f60de824ea125e16ff3135a78e6f6a3380a9c06648d9b77c8f8cb90335dcac"),
+    ("quay.io/aipcc/base-images/cpu-torch2.13-el9.8:1791476146@sha256:"
+    "a494828d82444d3873bf0540bed2ad3f69f1c05e078c76dd418c8574618f3eec"),
+    ("quay.io/aipcc/base-images/cuda13.0-torch2.13-el9.8:1791476595@sha256:"
+    "c4b7da6cd0b49ce7a62be010986c6cf745983e68cd408ec054edc74b11b26045"),
+    ("quay.io/aipcc/base-images/cuda12.9-torch2.13-el9.8:1791477182@sha256:"
+    "8831a83a1c0360d25fb2e11fc7549ce8ad690a57224b7f998938452bac7b243c"),
+    ("quay.io/aipcc/base-images/rocm7.14-torch2.12-el9.8:1791395349@sha256:"
+    "f4d5e421ed54e4f1d1edd4b451387e720620119bdf9e52d74361decb7f25ef8a"),
 )
 RENOVATE_JSON_MAX_LINES = 10
 RENOVATE_JSON_SHAPE_ERROR = "renovate.json should include renovate.json5, and nothing else"
@@ -305,6 +354,7 @@ def validate_config(config: dict[str, Any], *, config_dir: Path = ROOT / ".githu
     custom_managers = config.get("customManagers")
     errors.extend(validate_konflux_base_image_policy(custom_managers))
     errors.extend(validate_odh_base_image_policy(custom_managers, package_rules))
+    errors.extend(validate_rhoai_params_env_policy(custom_managers, package_rules))
 
     return errors
 
@@ -332,6 +382,207 @@ def _konflux_aipcc_tag_matches_versioning(tag: str) -> bool:
         r"(?:-ea\.(?P<prerelease>\d+-\d+)|-))?(?P<build>\d+)?$"
     )
     return re.compile(py_pattern).fullmatch(tag) is not None
+
+
+def _rhoai_params_match_string_groups(line: str) -> dict[str, str] | None:
+    match = re.fullmatch(RHOAI_PARAMS_MATCH_STRING, line)
+    if not match:
+        return None
+    return match.groupdict()
+
+
+def _rhoai_params_tag_matches_versioning(tag: str) -> bool:
+    return re.fullmatch(r"v?\d+\.\d+\.\d+-\d+", tag) is not None
+
+
+def _rhoai_params_file_matches() -> list[str]:
+    """Confirm the regex selects every tag@digest 3.6/3.7 line in the real file."""
+    params_text = (ROOT / "manifests/rhoai/base/params.env").read_text(encoding="utf-8")
+    managed_keys: list[str] = []
+    for line in params_text.splitlines():
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        if not re.search(r"-ubi9-3-[67]$", key):
+            continue
+        repo, _, _digest = value.partition("@")
+        if "@sha256:" in value and ":" in repo:
+            managed_keys.append(key)
+    matches = list(re.finditer(RHOAI_PARAMS_MATCH_STRING, params_text))
+    if len(matches) != len(managed_keys):
+        return [
+            (
+                "RHOAI params.env matchStrings must select each tag@digest 3.6/3.7 line, "
+                f"got {len(matches)} matches for {len(managed_keys)} pins"
+            )
+        ]
+    errors: list[str] = []
+    for match in matches:
+        package_name = match.group("packageName")
+        dep_name = match.group("depName")
+        if not package_name.startswith("registry.redhat.io/rhoai/"):
+            errors.append(f"RHOAI params.env packageName must be the image repository, got {package_name!r}")
+        if not dep_name.endswith(("-ubi9-3-6", "-ubi9-3-7")):
+            errors.append(f"RHOAI params.env depName must be the params key, got {dep_name!r}")
+    return errors
+
+
+def _package_rule_by_description(package_rules: list[Any], description: str) -> dict[str, Any] | None:
+    return next(
+        (
+            rule
+            for rule in package_rules
+            if isinstance(rule, dict) and str(rule.get("description", "")).startswith(description)
+        ),
+        None,
+    )
+
+
+def _reject_rhoai_35_package_rules(package_rules: list[Any]) -> list[str]:
+    errors: list[str] = []
+    for rule in package_rules:
+        if not isinstance(rule, dict):
+            continue
+        allowed = rule.get("allowedVersions")
+        if isinstance(allowed, str) and "3\\.5" in allowed:
+            errors.append("RHOAI params.env must not set allowedVersions for the 3.5 stream")
+        names = rule.get("matchPackageNames")
+        dep_names = rule.get("matchDepNames")
+        selected = []
+        if isinstance(names, list):
+            selected.extend(str(name) for name in names)
+        if isinstance(dep_names, list):
+            selected.extend(str(name) for name in dep_names)
+        if any("ubi9-3-5" in name or "3-(?:5|" in name for name in selected):
+            errors.append(f"RHOAI params.env packageRule must not select 3.5 keys: {rule.get('description')!r}")
+    return errors
+
+
+def validate_rhoai_params_env_policy(
+    custom_managers: object,
+    package_rules: list[Any],
+) -> list[str]:
+    errors: list[str] = []
+
+    if not isinstance(custom_managers, list):
+        errors.append("customManagers must be a list")
+        return errors
+
+    rhoai_manager = next(
+        (
+            manager
+            for manager in custom_managers
+            if isinstance(manager, dict) and manager.get("description", "").startswith(RHOAI_PARAMS_MANAGER_DESCRIPTION)
+        ),
+        None,
+    )
+    if rhoai_manager is None:
+        errors.append(f"missing customManager: {RHOAI_PARAMS_MANAGER_DESCRIPTION!r}")
+    else:
+        patterns = rhoai_manager.get("managerFilePatterns")
+        if patterns != [RHOAI_PARAMS_MANAGER_FILE_PATTERN]:
+            errors.append(
+                "RHOAI params.env customManager managerFilePatterns must be "
+                f"{[RHOAI_PARAMS_MANAGER_FILE_PATTERN]!r}, got {patterns!r}"
+            )
+        if rhoai_manager.get("versioningTemplate") != RHOAI_PARAMS_VERSIONING_TEMPLATE:
+            errors.append(
+                "RHOAI params.env customManager must use versioningTemplate "
+                f"{RHOAI_PARAMS_VERSIONING_TEMPLATE!r}, got {rhoai_manager.get('versioningTemplate')!r}"
+            )
+        for tag in RHOAI_PARAMS_VERSIONING_SAMPLE_TAGS:
+            if not _rhoai_params_tag_matches_versioning(tag):
+                errors.append(f"RHOAI params.env versioning must accept sample tag {tag!r}")
+
+        match_strings = rhoai_manager.get("matchStrings")
+        if match_strings != [RHOAI_PARAMS_MATCH_STRING_RENOVATE]:
+            errors.append(
+                "RHOAI params.env customManager matchStrings must select only 3.6 and 3.7 tag@digest pins, "
+                f"got {match_strings!r}"
+            )
+        else:
+            for sample in RHOAI_PARAMS_SAMPLE_REFS:
+                groups = _rhoai_params_match_string_groups(sample)
+                if groups is None:
+                    errors.append(f"RHOAI params.env matchStrings must parse sample ref {sample!r}")
+                    continue
+                tag = groups.get("currentValue")
+                if not isinstance(tag, str) or not _rhoai_params_tag_matches_versioning(tag):
+                    errors.append(f"RHOAI params.env tag {tag!r} from {sample!r} must match versioningTemplate")
+            if _rhoai_params_match_string_groups(RHOAI_PARAMS_UNMANAGED_SAMPLE) is not None:
+                errors.append("RHOAI params.env matchStrings must not select 3.5 pins")
+            errors.extend(_rhoai_params_file_matches())
+
+    group_rules = (
+        (
+            RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_36_PACKAGE_PATTERN,
+            RHOAI_PARAMS_36_GROUP_NAME,
+            RHOAI_PARAMS_36_GROUP_SLUG,
+        ),
+        (
+            RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_37_PACKAGE_PATTERN,
+            RHOAI_PARAMS_37_GROUP_NAME,
+            RHOAI_PARAMS_37_GROUP_SLUG,
+        ),
+    )
+    for description, package_pattern, group_name, group_slug in group_rules:
+        group_rule = _package_rule_by_description(package_rules, description)
+        if group_rule is None:
+            errors.append(f"missing packageRule: {description!r}")
+            continue
+        if group_rule.get("pinDigests") is not True:
+            errors.append(f"{description} must set pinDigests: true")
+        if group_rule.get("matchDepNames") != [package_pattern]:
+            errors.append(
+                f"{description} matchDepNames must be {[package_pattern]!r}, got {group_rule.get('matchDepNames')!r}"
+            )
+        if group_rule.get("matchPackageNames") != [RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN]:
+            errors.append(
+                f"{description} matchPackageNames must be {[RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN]!r}, "
+                f"got {group_rule.get('matchPackageNames')!r}"
+            )
+        if group_rule.get("groupName") != group_name:
+            errors.append(f"{description} groupName must be {group_name!r}, got {group_rule.get('groupName')!r}")
+        if group_rule.get("groupSlug") != group_slug:
+            errors.append(f"{description} groupSlug must be {group_slug!r}, got {group_rule.get('groupSlug')!r}")
+
+    allowed_rules = (
+        (RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION, RHOAI_PARAMS_36_PACKAGE_PATTERN, RHOAI_PARAMS_36_ALLOWED_VERSIONS),
+        (RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION, RHOAI_PARAMS_37_PACKAGE_PATTERN, RHOAI_PARAMS_37_ALLOWED_VERSIONS),
+    )
+    for description, package_pattern, allowed_versions in allowed_rules:
+        rule = _package_rule_by_description(package_rules, description)
+        if rule is None:
+            errors.append(f"missing packageRule: {description!r}")
+            continue
+        if rule.get("matchDepNames") != [package_pattern]:
+            errors.append(
+                f"{description} matchDepNames must be {[package_pattern]!r}, got {rule.get('matchDepNames')!r}"
+            )
+        if rule.get("allowedVersions") != allowed_versions:
+            errors.append(
+                f"{description} allowedVersions must be {allowed_versions!r}, got {rule.get('allowedVersions')!r}"
+            )
+
+    digest_block = _package_rule_by_description(package_rules, RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION)
+    if digest_block is None:
+        errors.append(f"missing packageRule: {RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION!r}")
+    elif digest_block.get("enabled") is not False or digest_block.get("matchUpdateTypes") != ["digest"]:
+        errors.append("RHOAI params.env digest-only block rule must disable digest updates")
+
+    major_minor_block = _package_rule_by_description(package_rules, RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION)
+    if major_minor_block is None:
+        errors.append(f"missing packageRule: {RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION!r}")
+    elif major_minor_block.get("enabled") is not False or major_minor_block.get("matchUpdateTypes") != [
+        "major",
+        "minor",
+    ]:
+        errors.append("RHOAI params.env major/minor block rule must disable major and minor updates")
+
+    errors.extend(_reject_rhoai_35_package_rules(package_rules))
+    return errors
 
 
 def _base_image_match_string_groups(image_ref: str) -> dict[str, str] | None:
@@ -397,15 +648,11 @@ def validate_konflux_base_image_policy(custom_managers: object) -> list[str]:
             for image_ref in KONFLUX_AIPCC_BASE_IMAGE_SAMPLE_REFS:
                 groups = _base_image_match_string_groups(image_ref)
                 if groups is None:
-                    errors.append(
-                        f"Konflux BASE_IMAGE matchStrings must parse sample ref {image_ref!r}"
-                    )
+                    errors.append(f"Konflux BASE_IMAGE matchStrings must parse sample ref {image_ref!r}")
                     continue
                 tag = groups.get("currentValue")
                 if not isinstance(tag, str) or not _konflux_aipcc_tag_matches_versioning(tag):
-                    errors.append(
-                        f"Konflux BASE_IMAGE tag {tag!r} from {image_ref!r} must match versioningTemplate"
-                    )
+                    errors.append(f"Konflux BASE_IMAGE tag {tag!r} from {image_ref!r} must match versioningTemplate")
 
     return errors
 
@@ -446,9 +693,7 @@ def validate_odh_base_image_policy(
         elif isinstance(match_strings[0], str):
             for image_ref in ODH_BASE_IMAGE_SAMPLE_REFS:
                 if _base_image_match_string_groups(image_ref) is None:
-                    errors.append(
-                        f"ODH BASE_IMAGE matchStrings must parse sample ref {image_ref!r}"
-                    )
+                    errors.append(f"ODH BASE_IMAGE matchStrings must parse sample ref {image_ref!r}")
 
     disable_rule = next(
         (
@@ -562,8 +807,7 @@ def validate_odh_base_image_policy(
         names = upstream_major_minor.get("matchPackageNames")
         if names != ["!/^quay\\.io\\/opendatahub\\//"]:
             errors.append(
-                "upstream main major/minor rule must exclude quay.io/opendatahub "
-                f"(matchPackageNames), got {names!r}"
+                f"upstream main major/minor rule must exclude quay.io/opendatahub (matchPackageNames), got {names!r}"
             )
 
     return errors

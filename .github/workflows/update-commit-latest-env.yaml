@@ -6,8 +6,9 @@ name: Update commit-latest.env on params-latest.env change
     inputs:
       target_branch:
         description: |
-          Branch to refresh commit-latest.env on.
-          RHDS (red-hat-data-services/notebooks): specify a rhoai-X.Y release branch (e.g. rhoai-2.25).
+          Branch to refresh commit files on.
+          RHDS (red-hat-data-services/notebooks): specify a rhoai-X.Y release branch (e.g. rhoai-3.6).
+          That run refreshes commit-latest.env and the 3.6/3.7 keys in commit.env.
           ODH (opendatahub-io/notebooks): use main only.
         required: true
         default: main
@@ -57,11 +58,13 @@ jobs:
           if [[ "${BASE_BRANCH}" == "main" ]]; then
             echo "variant=both" >> "${GITHUB_OUTPUT}"
             echo "rhoai_tag=" >> "${GITHUB_OUTPUT}"
+            echo "update_released_commit=false" >> "${GITHUB_OUTPUT}"
             echo "target_scope=ODH+RHOAI" >> "${GITHUB_OUTPUT}"
           elif [[ "${BASE_BRANCH}" =~ ^rhoai-[0-9]+\.[0-9]+$ ]]; then
             echo "variant=rhoai" >> "${GITHUB_OUTPUT}"
             echo "rhoai_tag=${BASE_BRANCH}" >> "${GITHUB_OUTPUT}"
-            echo "target_scope=RHOAI only" >> "${GITHUB_OUTPUT}"
+            echo "update_released_commit=true" >> "${GITHUB_OUTPUT}"
+            echo "target_scope=RHOAI commit-latest.env and released commit.env" >> "${GITHUB_OUTPUT}"
           else
             echo "Unsupported branch for this workflow: ${BASE_BRANCH}"
             echo "Allowed branches: main (ODH) or rhoai-X.Y (RHDS on-demand)"
@@ -103,6 +106,12 @@ jobs:
           echo "Running update scope: ${{ steps.mode.outputs.target_scope }}"
           "${cmd[@]}"
 
+      - name: Update released RHOAI commit.env
+        if: steps.mode.outputs.update_released_commit == 'true'
+        run: |
+          set -euo pipefail
+          uv run scripts/update-commit-latest-env.py --variant rhoai-released
+
       - name: Commit, push branch, and open or refresh pull request
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -116,14 +125,24 @@ jobs:
           if [[ "${{ steps.mode.outputs.variant }}" == "both" ]]; then
             git add manifests/odh/base/commit-latest.env
           fi
+          if [[ "${{ steps.mode.outputs.update_released_commit }}" == "true" ]]; then
+            git add manifests/rhoai/base/commit.env
+          fi
 
           if git diff --cached --quiet; then
-            echo "No effective changes in commit-latest.env files, skipping PR update."
+            echo "No effective changes in commit env files, skipping PR update."
             exit 0
           fi
 
+          commit_message="ci: update commit SHAs in commit-latest.env"
+          pr_body="Automated refresh of ${{ steps.mode.outputs.target_scope }} commit-latest.env from Quay image vcs-ref labels. Created by .github/workflows/update-commit-latest-env.yaml."
+          if [[ "${{ steps.mode.outputs.update_released_commit }}" == "true" ]]; then
+            commit_message="ci: update commit SHAs in commit-latest.env and commit.env"
+            pr_body="Automated refresh of RHOAI commit-latest.env and the 3.6/3.7 keys in manifests/rhoai/base/commit.env. Created by .github/workflows/update-commit-latest-env.yaml."
+          fi
+
           git checkout -B "${{ steps.mode.outputs.update_branch }}"
-          git commit -m "ci: update commit SHAs in commit-latest.env"
+          git commit -m "${commit_message}"
           git fetch origin "${{ steps.mode.outputs.update_branch }}" || true
           git push --force-with-lease -u origin "${{ steps.mode.outputs.update_branch }}"
 
@@ -142,7 +161,7 @@ jobs:
 
           gh pr create \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "ci: update commit SHAs in commit-latest.env" \
+            --title "${commit_message}" \
             --head "${{ steps.mode.outputs.update_branch }}" \
             --base "${BASE_BRANCH}" \
-            --body "Automated refresh of ${{ steps.mode.outputs.target_scope }} commit-latest.env from Quay image vcs-ref labels. Created by .github/workflows/update-commit-latest-env.yaml."
+            --body "${pr_body}"

@@ -6,8 +6,10 @@ Runtime ImageStreams are skipped. For ODH, the tool also synchronizes released
 ``params.env`` / ``commit.env`` entries and regenerates ``kustomization.yaml``.
 ODH keeps exactly two tags (``N`` and ``N-1``). RHOAI prepends a new ``N`` tag,
 preserves existing ImageStream history, and synchronizes ``params.env`` /
-``commit.env`` for the new ``N-1`` tag using digest refs from
-``red-hat-data-services/RHOAI-Build-Config``.
+``commit.env`` for the new ``N-1`` tag using refs from
+``red-hat-data-services/RHOAI-Build-Config``. ``params.env`` keys ending in
+``-ubi9-3-6`` and ``-ubi9-3-7`` are written as ``tag@digest``. Older keys stay
+digest-only.
 
 Pass ``--tag-override`` after editing ``manifests/odh/base/params-latest.env``.
 A pinned tag that is not an ODH GA tag (``N.M-vX.Y``) is used as published for
@@ -34,10 +36,19 @@ from typing import Any, Callable, Iterator
 
 import yaml
 from rich.console import Console
-from manifests.tools.commit_env_refs import commit_field_key, parse_env_file
-from manifests.tools.generate_kustomization import generate as generate_kustomization
 from ruamel.yaml import YAML
 from ruamel.yaml.scalarstring import DoubleQuotedScalarString, SingleQuotedScalarString
+
+from manifests.tools.backfill_rhoai_params_tags import (
+    format_rhoai_params_value,
+    is_managed_param_key,
+    parse_rhoai_params_value,
+    resolve_pinned_tag,
+    stream_prefix_from_param_key,
+    tag_matches_stream,
+)
+from manifests.tools.commit_env_refs import commit_field_key, parse_env_file
+from manifests.tools.generate_kustomization import generate as generate_kustomization
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPT_DIR.parents[1]
@@ -692,12 +703,49 @@ def sync_odh_commit_env(base_dir: Path, released_images: list[ReleasedImage], *,
     )
 
 
+def rhoai_params_pin(key: str, digest_ref: str, current_value: str | None) -> str:
+    """Return the ``params.env`` value for one released image.
+
+    3.6 and 3.7 keys are ``tag@digest``. An existing in-stream tag is kept when
+    it already points at the same digest. Older keys stay digest-only.
+    """
+    if not is_managed_param_key(key):
+        return digest_ref
+
+    repo_path, _ignored_tag, digest = parse_rhoai_params_value(digest_ref)
+    stream = stream_prefix_from_param_key(key)
+    if current_value:
+        current_repo, current_tag, current_digest = parse_rhoai_params_value(current_value)
+        if (
+            current_repo == repo_path
+            and current_digest == digest
+            and current_tag is not None
+            and tag_matches_stream(current_tag, stream)
+        ):
+            return format_rhoai_params_value(repo_path, current_tag, digest)
+
+    chosen = resolve_pinned_tag(repo_path, digest, stream)
+    if chosen is None:
+        msg = f"{key}: no pinned tag for digest {digest}"
+        raise ValueError(msg)
+    return format_rhoai_params_value(repo_path, chosen, digest)
+
+
 def sync_rhoai_params_env(base_dir: Path, released_images: list[ReleasedImage], *, dry_run: bool = False) -> bool:
     if not released_images:
         return False
     release_tag = released_images[0].release_tag
     source_url = released_images[0].source_url
-    desired_entries = {image.released_param_key: image.digest_ref for image in released_images}
+    params_path = base_dir / "params.env"
+    current_entries = parse_env_file(params_path)
+    desired_entries = {
+        image.released_param_key: rhoai_params_pin(
+            image.released_param_key,
+            image.digest_ref,
+            current_entries.get(image.released_param_key),
+        )
+        for image in released_images
+    }
     return sync_rhoai_env_entries(
         base_dir / "params.env",
         desired_entries,

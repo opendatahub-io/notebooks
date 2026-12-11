@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import urllib.parse
 from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, Mock, call
@@ -247,3 +248,98 @@ def test_skopeo_inspect_config_honors_failure_logging(
 
     assert result == ("quay.io/example/image:tag", None)
     assert (log.error.called or log.exception.called) is should_log
+
+
+_DIGEST = "sha256:" + "ab" * 32
+_REPO = "odh-workbench-jupyter-minimal-cpu-py312-rhel9"
+_KEY_36 = "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-6"
+_KEY_35 = "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-5"
+_COMMIT_36 = "odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-6"
+
+
+@pytest.mark.parametrize(
+    ("variable", "expected"),
+    [
+        (_KEY_36, _COMMIT_36),
+        (
+            "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-7",
+            "odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-7",
+        ),
+        (_KEY_35, None),
+        ("odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-4", None),
+        ("odh-workbench-jupyter-minimal-cpu-py312-ubi9-2025-2", None),
+    ],
+)
+def test_released_commit_key_maps_only_3_6_and_3_7(variable: str, expected: str | None) -> None:
+    assert update_env.released_commit_key(variable) == expected
+
+
+def test_digest_inspect_refs_accepts_tag_and_digest_only() -> None:
+    tagged = f"registry.redhat.io/rhoai/{_REPO}:v3.6.0-1@{_DIGEST}"
+    digest_only = f"registry.redhat.io/rhoai/{_REPO}@{_DIGEST}"
+    expected = (
+        f"registry.redhat.io/rhoai/{_REPO}@{_DIGEST}",
+        f"quay.io/rhoai/{_REPO}@{_DIGEST}",
+    )
+
+    assert update_env.digest_inspect_refs(tagged) == expected
+    assert update_env.digest_inspect_refs(digest_only) == expected
+    assert update_env.digest_inspect_refs(f"quay.io/rhoai/{_REPO}@{_DIGEST}") is None
+
+
+def test_merge_released_commit_env_updates_managed_keys_in_place(tmp_path: Path) -> None:
+    commit = tmp_path / "commit.env"
+    original = (
+        "# header\n"
+        f"{_COMMIT_36}=aaaaaaa\n"
+        "odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-5=bbbbbbb\n"
+        "odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-4=ccccccc\n"
+    )
+    commit.write_text(original, encoding="utf-8")
+
+    update_env.merge_released_commit_env(
+        commit,
+        {
+            _COMMIT_36: "1111111",
+            "odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-7": "2222222",
+        },
+    )
+
+    text = commit.read_text(encoding="utf-8")
+    assert text.startswith("# header\n")
+    assert f"{_COMMIT_36}=1111111\n" in text
+    assert "ubi9-commit-3-5=bbbbbbb\n" in text
+    assert "ubi9-commit-3-4=ccccccc\n" in text
+    assert text.endswith("ubi9-commit-3-7=2222222\n")
+
+
+def test_collect_released_entries_inspects_only_3_6_and_3_7(tmp_path: Path, monkeypatch: MonkeyPatch) -> None:
+    params = tmp_path / "params.env"
+    params.write_text(
+        f"{_KEY_36}=registry.redhat.io/rhoai/{_REPO}:v3.6.0-1@{_DIGEST}\n"
+        f"{_KEY_35}=registry.redhat.io/rhoai/{_REPO}@{_DIGEST}\n",
+        encoding="utf-8",
+    )
+    inspected: list[str] = []
+
+    async def inspect(
+        image_url: str, semaphore: asyncio.Semaphore, *, log_failure: bool = True
+    ) -> tuple[str, dict | None]:
+        del semaphore, log_failure
+        await asyncio.sleep(0)
+        inspected.append(image_url)
+        host = urllib.parse.urlparse(f"//{image_url}").hostname
+        if host == "registry.redhat.io":
+            return image_url, None
+        return image_url, {"config": {"Labels": {"vcs-ref": "abcdef1234567890"}}}
+
+    monkeypatch.setattr(update_env, "RHOAI_PARAMS", params)
+    monkeypatch.setattr(update_env, "skopeo_inspect_config", inspect)
+
+    entries = asyncio.run(update_env.collect_released_entries(asyncio.Semaphore(1)))
+
+    assert entries == [(_COMMIT_36, "abcdef1")]
+    assert inspected == [
+        f"registry.redhat.io/rhoai/{_REPO}@{_DIGEST}",
+        f"quay.io/rhoai/{_REPO}@{_DIGEST}",
+    ]

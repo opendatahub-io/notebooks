@@ -16,13 +16,32 @@ from scripts.ci.validate_renovate_config import (
     ODH_BASE_ENABLE_RULE_DESCRIPTION,
     ODH_BASE_GROUP_NAME,
     ODH_BASE_GROUP_SLUG,
-    ODH_BASE_TAG_BUMP_BLOCK_RULE_DESCRIPTION,
     ODH_BASE_MANAGER_DESCRIPTION,
     ODH_BASE_MANAGER_FILE_PATTERN,
     ODH_BASE_PACKAGE_PATTERN,
+    ODH_BASE_TAG_BUMP_BLOCK_RULE_DESCRIPTION,
     ODH_REPO,
     PREFIX_RULE_DESCRIPTION,
     REQUIRED_ENABLED_MANAGERS,
+    RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION,
+    RHOAI_PARAMS_36_ALLOWED_VERSIONS,
+    RHOAI_PARAMS_36_GROUP_NAME,
+    RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+    RHOAI_PARAMS_36_GROUP_SLUG,
+    RHOAI_PARAMS_36_PACKAGE_PATTERN,
+    RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION,
+    RHOAI_PARAMS_37_ALLOWED_VERSIONS,
+    RHOAI_PARAMS_37_GROUP_NAME,
+    RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+    RHOAI_PARAMS_37_GROUP_SLUG,
+    RHOAI_PARAMS_37_PACKAGE_PATTERN,
+    RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION,
+    RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN,
+    RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION,
+    RHOAI_PARAMS_MANAGER_DESCRIPTION,
+    RHOAI_PARAMS_MANAGER_FILE_PATTERN,
+    RHOAI_PARAMS_MATCH_STRING_RENOVATE,
+    RHOAI_PARAMS_VERSIONING_TEMPLATE,
     MintMakerRepoPolicy,
 )
 
@@ -74,6 +93,65 @@ def konflux_base_image_custom_manager() -> dict[str, Any]:
         "managerFilePatterns": [KONFLUX_BASE_MANAGER_FILE_PATTERN],
         "matchStrings": [KONFLUX_BASE_IMAGE_MATCH_STRING_RENOVATE],
         "versioningTemplate": KONFLUX_AIPCC_VERSIONING_TEMPLATE,
+    }
+
+
+def rhoai_params_env_custom_manager() -> dict[str, Any]:
+    return {
+        "customType": "regex",
+        "description": RHOAI_PARAMS_MANAGER_DESCRIPTION,
+        "managerFilePatterns": [RHOAI_PARAMS_MANAGER_FILE_PATTERN],
+        "matchStrings": [RHOAI_PARAMS_MATCH_STRING_RENOVATE],
+        "versioningTemplate": RHOAI_PARAMS_VERSIONING_TEMPLATE,
+    }
+
+
+def rhoai_params_env_group_rule(
+    description: str,
+    package_pattern: str,
+    group_name: str,
+    group_slug: str,
+) -> dict[str, Any]:
+    return {
+        "description": description,
+        "matchManagers": ["custom.regex"],
+        "matchDatasources": ["docker"],
+        "matchDepNames": [package_pattern],
+        "matchPackageNames": [RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN],
+        "groupName": group_name,
+        "groupSlug": group_slug,
+        "pinDigests": True,
+    }
+
+
+def rhoai_params_env_allowed_rule(
+    description: str,
+    package_pattern: str,
+    allowed_versions: str,
+) -> dict[str, Any]:
+    return {
+        "description": description,
+        "matchManagers": ["custom.regex"],
+        "matchDepNames": [package_pattern],
+        "allowedVersions": allowed_versions,
+    }
+
+
+def rhoai_params_env_digest_block_rule() -> dict[str, Any]:
+    return {
+        "description": RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION,
+        "matchManagers": ["custom.regex"],
+        "matchUpdateTypes": ["digest"],
+        "enabled": False,
+    }
+
+
+def rhoai_params_env_major_minor_block_rule() -> dict[str, Any]:
+    return {
+        "description": RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION,
+        "matchManagers": ["custom.regex"],
+        "matchUpdateTypes": ["major", "minor"],
+        "enabled": False,
     }
 
 
@@ -136,10 +214,46 @@ def minimal_valid_config(*extra_rules: dict[str, Any]) -> dict[str, Any]:
     package_rules.append(odh_base_image_disable_rule())
     package_rules.append(odh_base_image_enable_rule())
     package_rules.append(odh_base_image_tag_bump_block_rule())
+    package_rules.append(
+        rhoai_params_env_group_rule(
+            RHOAI_PARAMS_36_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_36_PACKAGE_PATTERN,
+            RHOAI_PARAMS_36_GROUP_NAME,
+            RHOAI_PARAMS_36_GROUP_SLUG,
+        )
+    )
+    package_rules.append(
+        rhoai_params_env_group_rule(
+            RHOAI_PARAMS_37_GROUP_RULE_DESCRIPTION,
+            RHOAI_PARAMS_37_PACKAGE_PATTERN,
+            RHOAI_PARAMS_37_GROUP_NAME,
+            RHOAI_PARAMS_37_GROUP_SLUG,
+        )
+    )
+    package_rules.append(
+        rhoai_params_env_allowed_rule(
+            RHOAI_PARAMS_36_ALLOWED_RULE_DESCRIPTION,
+            RHOAI_PARAMS_36_PACKAGE_PATTERN,
+            RHOAI_PARAMS_36_ALLOWED_VERSIONS,
+        )
+    )
+    package_rules.append(
+        rhoai_params_env_allowed_rule(
+            RHOAI_PARAMS_37_ALLOWED_RULE_DESCRIPTION,
+            RHOAI_PARAMS_37_PACKAGE_PATTERN,
+            RHOAI_PARAMS_37_ALLOWED_VERSIONS,
+        )
+    )
+    package_rules.append(rhoai_params_env_digest_block_rule())
+    package_rules.append(rhoai_params_env_major_minor_block_rule())
     package_rules.extend(extra_rules)
     return {
         "enabledManagers": list(REQUIRED_ENABLED_MANAGERS),
-        "customManagers": [konflux_base_image_custom_manager(), odh_base_image_custom_manager()],
+        "customManagers": [
+            konflux_base_image_custom_manager(),
+            odh_base_image_custom_manager(),
+            rhoai_params_env_custom_manager(),
+        ],
         "packageRules": package_rules,
     }
 

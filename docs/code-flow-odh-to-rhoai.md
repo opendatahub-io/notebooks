@@ -321,7 +321,7 @@ This is the part unique to the `notebooks` component:
     ODH-oriented / partly legacy downstream (consistent with the "skipped-images" logs and RHAIENG-3124).
 - **`check-image-availability.yaml`** — verifies every image in `params*.env` exists in its registry;
   alerts (issue + Slack) when a Konflux build failed or a tag vanished (e.g. `#2330`/`#3445`).
-- **`update-commit-latest-env.yaml`** — separate nightly GHA that extracts `vcs-ref` labels for `commit-latest.env`
+- **`update-commit-latest-env.yaml`** — GHA that extracts `vcs-ref` labels for `commit-latest.env`. An RHDS `rhoai-X.Y` dispatch also refreshes the 3.6 and 3.7 keys in `manifests/rhoai/base/commit.env`.
   (currently broken post-`registry.redhat.io` migration — **RHAIENG-3124**; fix path = use the Pyxis Catalog API
   as in `manifests/tools/generate_envs.py`).
 - **`versions_config.yml`** (downstream-only) = "primary release command" file:

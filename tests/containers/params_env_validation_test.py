@@ -70,8 +70,19 @@ def _resolve_expected(entry: dict, variant: str, field: str):
     return val
 
 
+def _strip_tag_if_digest(image_url: str) -> str:
+    """Drop :tag from repo:tag@sha256:digest. skopeo rejects that form."""
+    if "@" not in image_url:
+        return image_url
+    base, digest = image_url.rsplit("@", 1)
+    if ":" in base.rsplit("/", 1)[-1]:
+        base = base.rsplit(":", 1)[0]
+    return f"{base}@{digest}"
+
+
 def _skopeo_inspect_config(image_url: str) -> dict | None:
     """Run skopeo inspect --config and return parsed JSON."""
+    image_ref = _strip_tag_if_digest(image_url)
     try:
         result = subprocess.run(
             [
@@ -84,7 +95,7 @@ def _skopeo_inspect_config(image_url: str) -> dict | None:
                 "--override-os",
                 "linux",
                 "--config",
-                f"docker://{image_url}",
+                f"docker://{image_ref}",
             ],
             capture_output=True,
             text=True,
@@ -99,6 +110,7 @@ def _skopeo_inspect_config(image_url: str) -> dict | None:
 
 def _skopeo_inspect_raw(image_url: str) -> dict | None:
     """Run skopeo inspect --raw and return parsed JSON."""
+    image_ref = _strip_tag_if_digest(image_url)
     try:
         result = subprocess.run(
             [
@@ -111,7 +123,7 @@ def _skopeo_inspect_raw(image_url: str) -> dict | None:
                 "--override-os",
                 "linux",
                 "--raw",
-                f"docker://{image_url}",
+                f"docker://{image_ref}",
             ],
             capture_output=True,
             text=True,
@@ -205,6 +217,19 @@ def _find_commit_value(variable: str, commit_entries: dict[str, str]) -> str | N
 # ---------------------------------------------------------------------------
 # Tests
 # ---------------------------------------------------------------------------
+
+
+def test_strip_tag_if_digest_keeps_digest_only_refs():
+    tagged = "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:v3.6.0-1793421266@sha256:abc"
+    assert _strip_tag_if_digest(tagged) == (
+        "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9@sha256:abc"
+    )
+    digest_only = "registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9@sha256:abc"
+    assert _strip_tag_if_digest(digest_only) == digest_only
+    tag_only = "quay.io/opendatahub/workbench:latest"
+    assert _strip_tag_if_digest(tag_only) == tag_only
+    with_port = "registry.example:5000/repo:tag@sha256:abc"
+    assert _strip_tag_if_digest(with_port) == "registry.example:5000/repo@sha256:abc"
 
 
 @pytest.mark.manifest_validation
