@@ -130,53 +130,54 @@ def fatal_config_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def _prefix_rule_errors(scenario: DryRunScenario, records: list[dict] | None) -> list[str]:
+    """Confirm the prefix packageRule when this base branch has no pending updates."""
+    if records is None:
+        return [f"{scenario.name}: no prTitle values found in Renovate dry-run output"]
+    prefix_rule = extract_combined_prefix_rule(records)
+    if prefix_rule is None:
+        return [f"{scenario.name}: no prTitle values and Combined config is missing the PR-title prefix packageRule"]
+    errors: list[str] = []
+    if prefix_rule.get("commitMessagePrefix") != "[{{{baseBranch}}}]":
+        errors.append(
+            f"{scenario.name}: Combined config prefix rule commitMessagePrefix must be "
+            f"'[{{{{baseBranch}}}}]', got {prefix_rule.get('commitMessagePrefix')!r}"
+        )
+    if prefix_rule.get("matchBaseBranches") != ["!/^main$/"]:
+        errors.append(
+            f"{scenario.name}: Combined config prefix rule matchBaseBranches must be "
+            f'["!/^main$/"], got {prefix_rule.get("matchBaseBranches")!r}'
+        )
+    return errors
+
+
 def validate_scenario_titles(
     scenario: DryRunScenario,
     titles: list[str],
     *,
     records: list[dict] | None = None,
 ) -> list[str]:
-    errors: list[str] = []
-    if not titles:
-        # No pending updates on this branch — cannot assert on live PR titles.
-        # Fall back to confirming Renovate loaded the prefix packageRule.
-        if records is None:
-            errors.append(f"{scenario.name}: no prTitle values found in Renovate dry-run output")
-            return errors
-        prefix_rule = extract_combined_prefix_rule(records)
-        if prefix_rule is None:
-            errors.append(
-                f"{scenario.name}: no prTitle values and Combined config is missing the PR-title prefix packageRule"
-            )
-            return errors
-        if prefix_rule.get("commitMessagePrefix") != "[{{{baseBranch}}}]":
-            errors.append(
-                f"{scenario.name}: Combined config prefix rule commitMessagePrefix must be "
-                f"'[{{{{baseBranch}}}}]', got {prefix_rule.get('commitMessagePrefix')!r}"
-            )
-        if prefix_rule.get("matchBaseBranches") != ["!/^main$/"]:
-            errors.append(
-                f"{scenario.name}: Combined config prefix rule matchBaseBranches must be "
-                f'["!/^main$/"], got {prefix_rule.get("matchBaseBranches")!r}'
-            )
-        return errors
-
     if scenario.require_prefix is None:
+        if not titles:
+            return _prefix_rule_errors(scenario, records)
         prefixed = [title for title in titles if title.startswith("[")]
         if prefixed:
-            errors.append(
-                f"{scenario.name}: expected unprefixed PR titles on {scenario.base_branch}, "
-                f"got prefixed examples: {prefixed[:3]}"
-            )
-        return errors
+            return [
+                f"{scenario.name}: expected unprefixed PR titles on {scenario.base_branch}, got prefixed examples: {prefixed[:3]}"
+            ]
+        return []
 
     matching = [title for title in titles if title.startswith(scenario.require_prefix)]
-    if not matching:
-        errors.append(
-            f"{scenario.name}: expected at least one PR title starting with "
-            f"{scenario.require_prefix!r}, got: {titles[:5]}"
-        )
-    return errors
+    if matching:
+        return []
+    # A bare RENOVATE_BASE_BRANCHES value is ignored, so the dry run can log PRs
+    # for other enabled RHDS branches while this branch has nothing pending.
+    other_branch_only = bool(titles) and all(title.startswith("[") for title in titles)
+    if not titles or other_branch_only:
+        return _prefix_rule_errors(scenario, records)
+    return [
+        f"{scenario.name}: expected at least one PR title starting with {scenario.require_prefix!r}, got: {titles[:5]}"
+    ]
 
 
 def build_dry_run_env(scenario: DryRunScenario, base_env: Mapping[str, str]) -> dict[str, str]:
@@ -186,7 +187,9 @@ def build_dry_run_env(scenario: DryRunScenario, base_env: Mapping[str, str]) -> 
     env.setdefault("RENOVATE_DRY_RUN", "full")
     env.setdefault("RENOVATE_ENABLED_MANAGERS", "github-actions")
     env["RENOVATE_REPOSITORIES"] = scenario.repository
-    env["RENOVATE_BASE_BRANCHES"] = scenario.base_branch
+    # Array options must be JSON. A bare branch name is not applied, and the
+    # dry run then follows the preset across every enabled RHDS branch.
+    env["RENOVATE_BASE_BRANCHES"] = json.dumps([scenario.base_branch])
     return env
 
 

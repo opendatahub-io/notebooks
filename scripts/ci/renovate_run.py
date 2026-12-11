@@ -15,7 +15,7 @@ found on PATH, else docker. Override with CONTAINER_ENGINE=podman|docker.
   python3 scripts/ci/renovate_run.py lookup    # remote + --dry-run=lookup (preferred for RHDS allowlist)
   python3 scripts/ci/renovate_run.py local-lookup  # unsupported when renovate.json5 uses matchRepositories
 
-  RENOVATE_REPOSITORIES=opendatahub-io/notebooks RENOVATE_BASE_BRANCHES=main \\
+  RENOVATE_REPOSITORIES=opendatahub-io/notebooks RENOVATE_BASE_BRANCHES='["main"]' \\
     python3 scripts/ci/renovate_run.py lookup
 
 Registry auth: DOCKER_CONFIG (default ~/.docker); sets RENOVATE_HOST_RULES from
@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "Use remote lookup instead:\n"
             "  export RENOVATE_TOKEN=$(gh auth token)\n"
-            "  RENOVATE_REPOSITORIES=opendatahub-io/notebooks RENOVATE_BASE_BRANCHES=main \\\n"
+            "  RENOVATE_REPOSITORIES=opendatahub-io/notebooks RENOVATE_BASE_BRANCHES='[\"main\"]' \\\n"
             "    ./uv run python scripts/ci/renovate_run.py lookup",
             file=sys.stderr,
         )
