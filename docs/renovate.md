@@ -58,6 +58,8 @@ uv run scripts/update-commit-latest-env.py --variant rhoai-released
 
 The command reads `manifests/rhoai/base/params.env`, inspects each 3.6 and 3.7 image by digest, and writes the first 7 characters of `vcs-ref`. If `registry.redhat.io` cannot be read, it retries the same digest on `quay.io/rhoai`. Other `commit.env` lines, including 3.5 and older, stay as they are. `commit-latest.env` is unchanged.
 
+`.github/workflows/update-commit-latest-env.yaml` runs this command on an RHDS `rhoai-X.Y` dispatch, after the `commit-latest.env` refresh, and opens one pull request when either file changes.
+
 ### Base image upgrade policy
 
 | Branch / Repo | Major/minor upgrades | Patch/build upgrades |
