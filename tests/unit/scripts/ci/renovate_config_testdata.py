@@ -36,6 +36,7 @@ from scripts.ci.validate_renovate_config import (
     RHOAI_PARAMS_37_GROUP_SLUG,
     RHOAI_PARAMS_37_PACKAGE_PATTERN,
     RHOAI_PARAMS_DIGEST_BLOCK_RULE_DESCRIPTION,
+    RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN,
     RHOAI_PARAMS_MAJOR_MINOR_BLOCK_RULE_DESCRIPTION,
     RHOAI_PARAMS_MANAGER_DESCRIPTION,
     RHOAI_PARAMS_MANAGER_FILE_PATTERN,
@@ -115,7 +116,8 @@ def rhoai_params_env_group_rule(
         "description": description,
         "matchManagers": ["custom.regex"],
         "matchDatasources": ["docker"],
-        "matchPackageNames": [package_pattern],
+        "matchDepNames": [package_pattern],
+        "matchPackageNames": [RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN],
         "groupName": group_name,
         "groupSlug": group_slug,
         "pinDigests": True,
@@ -130,7 +132,7 @@ def rhoai_params_env_allowed_rule(
     return {
         "description": description,
         "matchManagers": ["custom.regex"],
-        "matchPackageNames": [package_pattern],
+        "matchDepNames": [package_pattern],
         "allowedVersions": allowed_versions,
     }
 

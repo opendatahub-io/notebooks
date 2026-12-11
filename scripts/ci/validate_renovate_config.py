@@ -73,8 +73,8 @@ ODH_BASE_IMAGE_SAMPLE_REFS = (
 RHOAI_PARAMS_MANAGER_DESCRIPTION = "Update RHOAI 3.6 and 3.7 streams in manifests/rhoai/base/params.env"
 RHOAI_PARAMS_MANAGER_FILE_PATTERN = "/manifests\\/rhoai\\/base\\/params\\.env$/"
 RHOAI_PARAMS_MATCH_STRING_RENOVATE = (
-    r"^(?<packageName>odh-workbench-[^=]+-ubi9-3-(?:6|7))="
-    r"(?<depName>registry\.redhat\.io/rhoai/[^:]+):"
+    r"(?m)^(?<depName>odh-workbench-[^=]+-ubi9-3-(?:6|7))="
+    r"(?<packageName>registry\.redhat\.io/rhoai/[^:]+):"
     r"(?<currentValue>[^@\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})$"
 )
 RHOAI_PARAMS_MATCH_STRING = re.sub(
@@ -89,6 +89,7 @@ RHOAI_PARAMS_VERSIONING_SAMPLE_TAGS = (
 )
 RHOAI_PARAMS_36_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-6$/"
 RHOAI_PARAMS_37_PACKAGE_PATTERN = "/^odh-workbench-.*-ubi9-3-7$/"
+RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN = r"/^registry\.redhat\.io\/rhoai\//"
 RHOAI_PARAMS_36_ALLOWED_VERSIONS = r"/^v?3\.6\.\d+-\d+$/"
 RHOAI_PARAMS_37_ALLOWED_VERSIONS = r"/^v?3\.7\.\d+-\d+$/"
 RHOAI_PARAMS_SAMPLE_REFS = (
@@ -394,6 +395,38 @@ def _rhoai_params_tag_matches_versioning(tag: str) -> bool:
     return re.fullmatch(r"v?\d+\.\d+\.\d+-\d+", tag) is not None
 
 
+def _rhoai_params_file_matches() -> list[str]:
+    """Confirm the regex selects every tag@digest 3.6/3.7 line in the real file."""
+    params_text = (ROOT / "manifests/rhoai/base/params.env").read_text(encoding="utf-8")
+    managed_keys: list[str] = []
+    for line in params_text.splitlines():
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        if not re.search(r"-ubi9-3-[67]$", key):
+            continue
+        repo, _, _digest = value.partition("@")
+        if "@sha256:" in value and ":" in repo:
+            managed_keys.append(key)
+    matches = list(re.finditer(RHOAI_PARAMS_MATCH_STRING, params_text))
+    if len(matches) != len(managed_keys):
+        return [
+            (
+                "RHOAI params.env matchStrings must select each tag@digest 3.6/3.7 line, "
+                f"got {len(matches)} matches for {len(managed_keys)} pins"
+            )
+        ]
+    errors: list[str] = []
+    for match in matches:
+        package_name = match.group("packageName")
+        dep_name = match.group("depName")
+        if not package_name.startswith("registry.redhat.io/rhoai/"):
+            errors.append(f"RHOAI params.env packageName must be the image repository, got {package_name!r}")
+        if not dep_name.endswith(("-ubi9-3-6", "-ubi9-3-7")):
+            errors.append(f"RHOAI params.env depName must be the params key, got {dep_name!r}")
+    return errors
+
+
 def _package_rule_by_description(package_rules: list[Any], description: str) -> dict[str, Any] | None:
     return next(
         (
@@ -414,7 +447,13 @@ def _reject_rhoai_35_package_rules(package_rules: list[Any]) -> list[str]:
         if isinstance(allowed, str) and "3\\.5" in allowed:
             errors.append("RHOAI params.env must not set allowedVersions for the 3.5 stream")
         names = rule.get("matchPackageNames")
-        if isinstance(names, list) and any("ubi9-3-5" in str(name) or "3-(?:5|" in str(name) for name in names):
+        dep_names = rule.get("matchDepNames")
+        selected = []
+        if isinstance(names, list):
+            selected.extend(str(name) for name in names)
+        if isinstance(dep_names, list):
+            selected.extend(str(name) for name in dep_names)
+        if any("ubi9-3-5" in name or "3-(?:5|" in name for name in selected):
             errors.append(f"RHOAI params.env packageRule must not select 3.5 keys: {rule.get('description')!r}")
     return errors
 
@@ -472,6 +511,7 @@ def validate_rhoai_params_env_policy(
                     errors.append(f"RHOAI params.env tag {tag!r} from {sample!r} must match versioningTemplate")
             if _rhoai_params_match_string_groups(RHOAI_PARAMS_UNMANAGED_SAMPLE) is not None:
                 errors.append("RHOAI params.env matchStrings must not select 3.5 pins")
+            errors.extend(_rhoai_params_file_matches())
 
     group_rules = (
         (
@@ -494,8 +534,15 @@ def validate_rhoai_params_env_policy(
             continue
         if group_rule.get("pinDigests") is not True:
             errors.append(f"{description} must set pinDigests: true")
-        if group_rule.get("matchPackageNames") != [package_pattern]:
-            errors.append(f"{description} must match {package_pattern!r}, got {group_rule.get('matchPackageNames')!r}")
+        if group_rule.get("matchDepNames") != [package_pattern]:
+            errors.append(
+                f"{description} matchDepNames must be {[package_pattern]!r}, got {group_rule.get('matchDepNames')!r}"
+            )
+        if group_rule.get("matchPackageNames") != [RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN]:
+            errors.append(
+                f"{description} matchPackageNames must be {[RHOAI_PARAMS_IMAGE_PACKAGE_PATTERN]!r}, "
+                f"got {group_rule.get('matchPackageNames')!r}"
+            )
         if group_rule.get("groupName") != group_name:
             errors.append(f"{description} groupName must be {group_name!r}, got {group_rule.get('groupName')!r}")
         if group_rule.get("groupSlug") != group_slug:
@@ -510,8 +557,10 @@ def validate_rhoai_params_env_policy(
         if rule is None:
             errors.append(f"missing packageRule: {description!r}")
             continue
-        if rule.get("matchPackageNames") != [package_pattern]:
-            errors.append(f"{description} must match {package_pattern!r}, got {rule.get('matchPackageNames')!r}")
+        if rule.get("matchDepNames") != [package_pattern]:
+            errors.append(
+                f"{description} matchDepNames must be {[package_pattern]!r}, got {rule.get('matchDepNames')!r}"
+            )
         if rule.get("allowedVersions") != allowed_versions:
             errors.append(
                 f"{description} allowedVersions must be {allowed_versions!r}, got {rule.get('allowedVersions')!r}"

@@ -39,7 +39,7 @@ Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSI
 
 ### Custom regex manager: RHOAI `params.env` (3.6 and 3.7)
 
-[manifests/rhoai/base/params.env](../manifests/rhoai/base/params.env) pins released workbench images for operator ImageStreams. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` use **`tag@digest`** (for example `registry.redhat.io/rhoai/…:v3.6.0-1793421266@sha256:…`) so MintMaker can track z-stream rebuilds. Older keys (`-ubi9-3-5`, `-3-4`, `-2025-*`) stay digest-only and are not selected by this manager.
+[manifests/rhoai/base/params.env](../manifests/rhoai/base/params.env) pins released workbench images for operator ImageStreams. Keys ending in `-ubi9-3-6` and `-ubi9-3-7` use **`tag@digest`** (for example `registry.redhat.io/rhoai/…:v3.6.0-1793421266@sha256:…`) so MintMaker can track z-stream rebuilds. The regex uses `(?m)` because Renovate matches the whole file. `packageName` is `registry.redhat.io/rhoai/…` (the registry lookup) and `depName` is the params key (the 3.6 / 3.7 group). Older keys (`-ubi9-3-5`, `-3-4`, `-2025-*`) stay digest-only and are not selected by this manager.
 
 | Policy | Behavior |
 |--------|----------|
