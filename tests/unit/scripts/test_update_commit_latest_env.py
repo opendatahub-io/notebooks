@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import urllib.parse
 from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest.mock import AsyncMock, Mock, call
@@ -327,7 +328,8 @@ def test_collect_released_entries_inspects_only_3_6_and_3_7(tmp_path: Path, monk
         del semaphore, log_failure
         await asyncio.sleep(0)
         inspected.append(image_url)
-        if image_url.startswith("registry.redhat.io"):
+        host = urllib.parse.urlparse(f"//{image_url}").hostname
+        if host == "registry.redhat.io":
             return image_url, None
         return image_url, {"config": {"Labels": {"vcs-ref": "abcdef1234567890"}}}
 
