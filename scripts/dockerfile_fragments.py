@@ -140,7 +140,7 @@ def main():
             EOF"""),
         "Subscribe with subscription manager": textwrap.dedent(subscription_manager_register_refresh),
         "upgrade first to avoid fixable vulnerabilities": textwrap.dedent(
-            ntb.process_template_with_indents(rt"""
+            ntb.process_template_with_indents(t"""
             {subscription_manager_register_refresh}
             RUN --mount=type=bind,source=base-images/utils,target=/utils,ro \
                 /utils/dnf-helper.sh upgrade
@@ -164,7 +164,7 @@ def main():
             ######################################################
             # mongocli-builder (build stage only, not published) #
             ######################################################
-            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.7-1789040808 AS mongocli-builder
+            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.7-1789040808@sha256:685ccca486cc2c82b0818d835abecb1aed7a396e76ba416cfc47c28067f5d365 AS mongocli-builder
 
             ARG MONGOCLI_VERSION=2.0.4
 
@@ -181,7 +181,7 @@ def main():
             ######################################################
             # mongocli-builder (build stage only, not published) #
             ######################################################
-            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.7-1789040808 AS mongocli-builder
+            FROM registry.access.redhat.com/ubi9/go-toolset:1.26.7-1789040808@sha256:685ccca486cc2c82b0818d835abecb1aed7a396e76ba416cfc47c28067f5d365 AS mongocli-builder
 
             ARG MONGOCLI_VERSION=2.0.4
 
