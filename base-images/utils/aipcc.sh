@@ -72,9 +72,10 @@ function install_packages() {
     # PyArrow
     PKGS+=(
         "utf8proc"
-        # EPEL 9 thrift-0.15.0 is too old for current AIPCC pyarrow wheels;
-        # the Copr rebuild provides libthrift-0.24.0.so instead.
-        "re2" "thrift"
+        # EPEL 9 thrift-0.15.0 is too old for current AIPCC pyarrow wheels.
+        # Pin the Copr rebuild because the AIPCC index also provides thrift0.25,
+        # while the current PyArrow 26 wheels require libthrift-0.24.0.so.
+        "re2" "thrift = 0.24.0-1.el9"
     )
 
     # PyTorch threading building blocks
