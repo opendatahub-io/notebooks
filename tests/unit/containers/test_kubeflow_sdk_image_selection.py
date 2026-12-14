@@ -8,7 +8,7 @@ def test_kubeflow_sdk_runs_on_the_three_core_images() -> None:
         "jupyter-universal-ubi9-python-3.12-main_d5a23cc_odh_linux_amd64"
     )
     assert ships_kubeflow_sdk("cuda-jupyter-universal-ubi9-python-3.12")
-    assert ships_kubeflow_sdk("quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312-ubi9")
+    assert ships_kubeflow_sdk("quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312")
     assert ships_kubeflow_sdk("codeserver-minimal-ubi9-python-3.12")
     assert ships_kubeflow_sdk("quay.io/opendatahub/odh-workbench-codeserver-minimal-cpu-py312-rhel9")
 
