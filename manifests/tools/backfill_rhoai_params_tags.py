@@ -161,12 +161,43 @@ def lookup_tag_for_digest(repo_path: str, digest: str) -> list[str]:
     return tags
 
 
+def tag_digest_problem(repo_path: str, tag: str, digest: str) -> str | None:
+    """Return why ``tag`` cannot be pinned, or None if it resolves to ``digest`` in the pull registry."""
+    image_ref = f"{PULL_PREFIX}{repo_path}:{tag}"
+    try:
+        resolved = skopeo_inspect.inspect_digest(image_ref)
+    except ValueError as exc:
+        return f"candidate tag {image_ref} is not resolvable: {exc}"
+    if resolved != digest:
+        return f"candidate tag {image_ref} resolves to {resolved}, not {digest}"
+    return None
+
+
 def resolve_pinned_tag(repo_path: str, digest: str, stream_prefix: str) -> str | None:
-    """Resolve the GA ``vX.Y.Z-<build>`` tag that points at ``digest`` for this stream."""
-    chosen = choose_pinned_tag(lookup_tag_for_digest(repo_path, digest), stream_prefix)
-    if chosen is None:
-        chosen = tag_from_skopeo_labels(repo_path, digest, stream_prefix)
-    return chosen
+    """Resolve the GA ``vX.Y.Z-<build>`` tag that points at ``digest`` for this stream.
+
+    Catalog and label-derived candidates are written only after the exact tag is
+    confirmed to resolve to ``digest`` in the pull registry. Returns None when no
+    candidate is found; raises ``ValueError`` when every candidate was rejected.
+    """
+    rejected: list[str] = []
+    catalog_tag = choose_pinned_tag(lookup_tag_for_digest(repo_path, digest), stream_prefix)
+    if catalog_tag is not None:
+        problem = tag_digest_problem(repo_path, catalog_tag, digest)
+        if problem is None:
+            return catalog_tag
+        rejected.append(problem)
+
+    label_tag = tag_from_skopeo_labels(repo_path, digest, stream_prefix)
+    if label_tag is not None and label_tag != catalog_tag:
+        problem = tag_digest_problem(repo_path, label_tag, digest)
+        if problem is None:
+            return label_tag
+        rejected.append(problem)
+
+    if rejected:
+        raise ValueError("; ".join(rejected))
+    return None
 
 
 def backfill_line(key: str, value: str) -> tuple[str, str | None]:
@@ -179,7 +210,10 @@ def backfill_line(key: str, value: str) -> tuple[str, str | None]:
     if tag_matches_stream(existing_tag, stream):
         return value, None
 
-    chosen = resolve_pinned_tag(repo_path, digest, stream)
+    try:
+        chosen = resolve_pinned_tag(repo_path, digest, stream)
+    except ValueError as exc:
+        return value, f"{key}: no verified pinned tag for digest {digest}: {exc}"
     if chosen is None:
         return value, f"{key}: no pinned tag for digest {digest}"
     return format_rhoai_params_value(repo_path, chosen, digest), None
