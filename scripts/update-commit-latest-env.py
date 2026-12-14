@@ -130,20 +130,41 @@ def _odh_image_base_from_variable(variable: str) -> str:
     return f"quay.io/opendatahub/{image_name}"
 
 
+# The universal CUDA workbench is onboarded to Konflux without the -ubi9 suffix
+# (component odh-workbench-jupyter-universal-cuda-py312), so its ODH params key
+# and quay repository are non-suffixed. The RHOAI manifests keep the
+# -ubi9/-rhel9 naming until the RHOAI component is onboarded, so the RHOAI pass
+# must map this entry back to the suffixed conventions.
+RHOAI_VARIABLE_OVERRIDES = {
+    "odh-workbench-jupyter-universal-cuda-py312-n": "odh-workbench-jupyter-universal-cuda-py312-ubi9-n",
+}
+
+
+def _rhoai_variable(variable: str) -> str:
+    """Return the RHOAI params/commit variable for an ODH params entry."""
+    return RHOAI_VARIABLE_OVERRIDES.get(variable, variable)
+
+
 def rhoai_image_base(variable: str, odh_url: str) -> str:
     """Derive the quay.io/rhoai image base (no tag) from workbench metadata.
 
     quay.io/opendatahub/odh-workbench-jupyter-minimal-cpu-py312-ubi9:<tag>
     → quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9
 
-    If the source URL is missing or a placeholder (e.g. ``dummy``), derive the
-    ODH image base from the variable name to keep RHOAI updates working.
+    Entries in RHOAI_VARIABLE_OVERRIDES, and sources that are missing or a
+    placeholder (e.g. ``dummy``), derive the ODH image base from the variable
+    name to keep RHOAI updates working.
     """
-    if _is_placeholder_image_url(odh_url) or not odh_url.startswith("quay.io/opendatahub/"):
-        base = _odh_image_base_from_variable(variable)
+    rhoai_variable = _rhoai_variable(variable)
+    if (
+        rhoai_variable != variable
+        or _is_placeholder_image_url(odh_url)
+        or not odh_url.startswith("quay.io/opendatahub/")
+    ):
+        base = _odh_image_base_from_variable(rhoai_variable)
         log.warning(
             "RHOAI: using ODH-derived image base fallback",
-            variable=variable,
+            variable=rhoai_variable,
             source_image=odh_url,
             derived_base=base,
         )
@@ -544,7 +565,7 @@ async def collect_rhoai_entries(
         if not vcs_ref:
             log.warning("RHOAI: vcs-ref label missing", image=image_url)
             return None
-        return commit_env_key(variable), vcs_ref[:7]
+        return commit_env_key(_rhoai_variable(variable)), vcs_ref[:7]
 
     results = await asyncio.gather(*[process_one(variable, odh_url) for variable, odh_url in workbench_images])
     if any(result is None for result in results):
