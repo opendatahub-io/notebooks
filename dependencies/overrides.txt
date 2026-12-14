@@ -13,3 +13,10 @@ pandas==2.2.3
 # requires jupyterlab>=4.6.6,<4.7. This replaces elyra's pin. Remove it when
 # odh-elyra allows JupyterLab 4.6.
 jupyterlab>=4.6.6,<4.7
+
+# skl2onnx 1.20.0 is the newest wheel on the AIPCC index, and it imports
+# sklearn.linear_model.PassiveAggressiveClassifier at import time. scikit-learn
+# 1.10 removed that estimator (deprecated in 1.8), so the datascience notebook
+# tests fail on `import skl2onnx`. Drop this pin once skl2onnx>=1.21.0 is
+# published on the index.
+scikit-learn==1.9.1
