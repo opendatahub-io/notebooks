@@ -111,9 +111,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "async-lru"
-version = "2.4.0"
+version = "2.5.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/async_lru-2.4.0-1-py3-none-any.whl", upload-time = 2026-10-19T23:38:45Z, size = 11698, hashes = { sha256 = "fbcc197f388d0cdfa20c04f55791e732d99b38de8578f4d1bac6fbf987f97e0d" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/async_lru-2.5.0-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 12023, hashes = { sha256 = "cb4da84b598326422bc8f6fb62d72779f3fa2cac509dd09624ea117d7dc724f0" } }]
 
 [[packages]]
 name = "attrs"
@@ -168,15 +168,15 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "boto3"
-version = "1.44.18"
+version = "1.44.22"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/boto3-1.44.18-1-py3-none-any.whl", upload-time = 2026-12-06T10:34:06Z, size = 142486, hashes = { sha256 = "78a0ec64b650023f70833f339d9aec8939b79ea7137c969aaaa78aa0d54f8374" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/boto3-1.44.22-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 142479, hashes = { sha256 = "a2c0aa53f08ae0fc324b2549539d73ad012f30dd6d7143906542e41813480feb" } }]
 
 [[packages]]
 name = "botocore"
-version = "1.44.18"
+version = "1.44.22"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/botocore-1.44.18-1-py3-none-any.whl", upload-time = 2026-12-06T10:34:06Z, size = 17328934, hashes = { sha256 = "7d0a09b5921e2532a0448d45b71583fabd797e36245b4ccf5a4f561d106efac4" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/botocore-1.44.22-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 17403962, hashes = { sha256 = "2357fd834db5b56486e752411f2bb496b354cbdf9b6c0639bd34d92755395989" } }]
 
 [[packages]]
 name = "cachetools"
@@ -279,9 +279,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "databricks-sdk"
-version = "0.172.0"
+version = "0.175.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/databricks_sdk-0.172.0-1-py3-none-any.whl", upload-time = 2026-12-06T10:34:06Z, size = 1325297, hashes = { sha256 = "5f851391607d502cf830ed829ee1be80fd779e69a88a88a9a4b5ecf3ab91943a" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/databricks_sdk-0.175.0-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 1349845, hashes = { sha256 = "c5e2326660c0a43397c49c146db6bbde63d2c2edf764db01c3d0c1f4ce3979d7" } }]
 
 [[packages]]
 name = "debugpy"
@@ -348,9 +348,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "fastapi"
-version = "0.165.0"
+version = "0.166.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/fastapi-0.165.0-1-py3-none-any.whl", upload-time = 2026-11-22T18:36:32Z, size = 161314, hashes = { sha256 = "0c7200682783fcc4720f3625b272fa00fc5964e8a4e01cf36ed4b7b4f5e10ddd" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/fastapi-0.166.0-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 163374, hashes = { sha256 = "919191bca62105200c110e015af1ed9c58a1bcfdd89690784cf238294ed03677" } }]
 
 [[packages]]
 name = "fastjsonschema"
@@ -360,19 +360,15 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "feast"
-version = "0.67.0+rhaiv.1"
+version = "0.69.0+rhaiv.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/feast-0.67.0+rhaiv.1-2-py3-none-any.whl", upload-time = 2026-10-23T19:04:12Z, size = 8432566, hashes = { sha256 = "cfbb8c996679968dd53bdf2ea3855f6265167adade702a875ff698d5f06fc830" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/feast-0.67.0+rhaiv.1-3-py3-none-any.whl", upload-time = 2026-11-10T19:45:13Z, size = 8468803, hashes = { sha256 = "b9d819da1cd05ba8018ae14a6c4ddc2b43d6153746a679ae7264fdfa85aee7e4" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/feast-0.67.0+rhaiv.1-4-py3-none-any.whl", upload-time = 2026-12-01T15:27:05Z, size = 8469065, hashes = { sha256 = "b3e1a97c731400485fcf4d0734fde5da4699ae670ab632a2c31c2b2bade5a976" } },
-]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/feast-0.69.0+rhaiv.1-2-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 8949784, hashes = { sha256 = "9fdcd7cd347b45be53801c81904814fccf074075929b64935c67758cf305a55d" } }]
 
 [[packages]]
 name = "filelock"
-version = "4.3.2"
+version = "4.4.2"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/filelock-4.3.2-1-py3-none-any.whl", upload-time = 2026-12-01T15:27:05Z, size = 249534, hashes = { sha256 = "09c6dab5220dce349e6dae21c95924781459328d6230c7049d491bdd26d3c98c" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/filelock-4.4.2-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 253027, hashes = { sha256 = "8983074eb1f09091f5fb9263401025d0013f0d8015b7f1d94ec8d8d407bddbf9" } }]
 
 [[packages]]
 name = "flask"
@@ -439,33 +435,33 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "google-api-core"
-version = "2.45.0"
+version = "2.46.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_api_core-2.45.0-1-py3-none-any.whl", upload-time = 2026-12-06T10:34:06Z, size = 237538, hashes = { sha256 = "406d115a394f6bb9744d97ef9a62d206f0f9355afa229ea606f02f3023cd9f9e" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_api_core-2.46.0-1-py3-none-any.whl", upload-time = 2026-12-11T19:22:57Z, size = 235807, hashes = { sha256 = "6b33ac266b9cba7a52f6652a17aab084d038e62931055bb2750c9065812c1417" } }]
 
 [[packages]]
 name = "google-auth"
-version = "2.63.2"
+version = "2.63.4"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_auth-2.63.2-1-py3-none-any.whl", upload-time = 2026-12-06T10:34:06Z, size = 274900, hashes = { sha256 = "a602eed3b750c9da334f26c771256ee37ee4e4815b3bc31e4a072cc45342212d" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_auth-2.63.4-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 282567, hashes = { sha256 = "487e5ba6ea2ecdcf838290e8ef5f475985fa52f5b0d06b02091ea0e93438849b" } }]
 
 [[packages]]
 name = "google-cloud-core"
-version = "2.8.0"
+version = "2.9.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_cloud_core-2.8.0-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 32810, hashes = { sha256 = "a51cc168f6b373f86efef302284a32f94be7a364401c2db4c2764e17422dcebc" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_cloud_core-2.9.0-1-py3-none-any.whl", upload-time = 2026-12-11T19:22:57Z, size = 38288, hashes = { sha256 = "db9d60fe3d6d3f50a7555850578cfd1ee9a8b7fe37da6377fbb6160817dfa090" } }]
 
 [[packages]]
 name = "google-cloud-storage"
-version = "3.17.2"
+version = "3.18.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_cloud_storage-3.17.2-1-py3-none-any.whl", upload-time = 2026-11-27T17:59:56Z, size = 348714, hashes = { sha256 = "42a7d981d9f592cf8a5f46df2badaa752708fd5d6b5f9c21573ce7d2469b0951" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_cloud_storage-3.18.0-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 351665, hashes = { sha256 = "fdad0c65f2c15bca1c0f51b0731dac6719ba717d121f4d7e9bbfbaf812aa0d1b" } }]
 
 [[packages]]
 name = "google-crc32c"
-version = "1.9.0"
+version = "1.9.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_crc32c-1.9.0-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 15984, hashes = { sha256 = "a8b7e6b8a244e5c9d9f81672f290283752a492aa46d12b6bc4f5617e56b0b766" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/google_crc32c-1.9.1-1-py3-none-any.whl", upload-time = 2026-12-07T15:08:02Z, size = 16807, hashes = { sha256 = "00334689cfe17a38f8622091cc01146c66da3a48a590b84382ef370c1ce8823d" } }]
 
 [[packages]]
 name = "google-pasta"
@@ -562,9 +558,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "idna"
-version = "3.20"
+version = "3.21"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/idna-3.20-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 71168, hashes = { sha256 = "7869f36915308d614380b2a1f350ff3294daf32be1f7e28f9932f691a286468b" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/idna-3.21-1-py3-none-any.whl", upload-time = 2026-12-07T15:08:02Z, size = 71525, hashes = { sha256 = "cb784b93077fa8457ebbb14efeb92057cfa0311b553c61fbd726ec5e67060e26" } }]
 
 [[packages]]
 name = "importlib-metadata"
@@ -598,9 +594,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "ipython-pygments-lexers"
-version = "1.1.1"
+version = "1.2.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/ipython_pygments_lexers-1.1.1-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 9951, hashes = { sha256 = "7d627131a5e546826c2431a1a502414b3d697bb6d647f23a208f8e815942cef3" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/ipython_pygments_lexers-1.2.0-1-py3-none-any.whl", upload-time = 2026-12-07T15:08:02Z, size = 10737, hashes = { sha256 = "7b5503b7fa82d63b4867f45fc0fb94be2b625dba321fd6eacc2fc66be431652a" } }]
 
 [[packages]]
 name = "ipywidgets"
@@ -622,9 +618,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "jedi"
-version = "0.20.1"
+version = "0.20.2"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jedi-0.20.1-1-py2.py3-none-any.whl", upload-time = 2026-10-19T23:38:45Z, size = 4887702, hashes = { sha256 = "2566059111d57ce5ae0c445c8c409f876acd8c7b7217656355ae545a373f4a86" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jedi-0.20.2-1-py2.py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 4888709, hashes = { sha256 = "baeb98354364cc22104e37e08c5237c847326a62fa8948d7b7bc7e24b566377c" } }]
 
 [[packages]]
 name = "jinja2"
@@ -700,9 +696,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "jupyter-server"
-version = "2.21.1"
+version = "2.21.2"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyter_server-2.21.1-1-py3-none-any.whl", upload-time = 2026-10-20T02:57:58Z, size = 396451, hashes = { sha256 = "1e64e2337a3ba9961ec0b3758ccbbd6edb6a266a65159777d05e5c1d4b63cfae" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyter_server-2.21.2-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 398141, hashes = { sha256 = "915835988008384f0b019d99e59aaf52c16f42258d84bee20541b7e9f34b7cff" } }]
 
 [[packages]]
 name = "jupyter-server-terminals"
@@ -712,9 +708,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "jupyterlab"
-version = "4.6.6"
+version = "4.6.7"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyterlab-4.6.6-1-py3-none-any.whl", upload-time = 2026-11-10T19:45:13Z, size = 17336755, hashes = { sha256 = "dc275d5213859dbc49df82b7b8537aecbfed17dfd78f7e6e6f5a54715f387370" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyterlab-4.6.7-1-py3-none-any.whl", upload-time = 2026-12-07T15:08:02Z, size = 17351027, hashes = { sha256 = "727b19543b6c039036dcf41a678d5b1e92ad546377cb8a650f706bce6d7ece0b" } }]
 
 [[packages]]
 name = "jupyterlab-pygments"
@@ -724,9 +720,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "jupyterlab-server"
-version = "2.28.1"
+version = "2.29.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyterlab_server-2.28.1-1-py3-none-any.whl", upload-time = 2026-10-20T02:57:58Z, size = 61944, hashes = { sha256 = "509c2fa8965513244ee3e089e7a66fbbfc5d6b9cd680d89e8044113dc3e414f6" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/jupyterlab_server-2.29.0-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 63043, hashes = { sha256 = "77cfe9739fb7d2446dfda61e379a3aea76720c82d7bf1957389e518dfe08caa9" } }]
 
 [[packages]]
 name = "jupyterlab-widgets"
@@ -742,9 +738,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "keras"
-version = "3.15.1"
+version = "3.16.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/keras-3.15.1-1-py3-none-any.whl", upload-time = 2026-10-20T02:57:58Z, size = 2400212, hashes = { sha256 = "20e6162effe18abeed00f6d7f4d6daf719e5ac8f6175cf1da93bfd2b66910d6c" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/keras-3.16.0-1-py3-none-any.whl", upload-time = 2026-12-07T15:08:02Z, size = 1732448, hashes = { sha256 = "225a088b22ee052d3072da4bf25cfa528e0a3d2028d29f355638dec395a13c3d" } }]
 
 [[packages]]
 name = "kfp"
@@ -901,29 +897,29 @@ wheels = [
 
 [[packages]]
 name = "mlflow"
-version = "3.18.0"
+version = "3.18.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow-3.18.0-1-py3-none-any.whl", upload-time = 2026-11-10T00:57:38Z, size = 12616522, hashes = { sha256 = "b708beceabf0c1e9b59233bf09221f681efa3336e01fb9dd88f2893692c0d957" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow-3.18.1-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 12638130, hashes = { sha256 = "e7624f2594b112b134c30d7351728899da850f88109540b50535ee69beb0c029" } }]
 
 [[packages]]
 name = "mlflow-skinny"
-version = "3.18.0"
+version = "3.18.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow_skinny-3.18.0-1-py3-none-any.whl", upload-time = 2026-11-10T00:57:38Z, size = 4423359, hashes = { sha256 = "82406bf615d886c3fbec4affe504c2e8af3d015b2e539f3cbab770d5579a55bd" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow_skinny-3.18.1-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 4444680, hashes = { sha256 = "5fc5ae12739fd5c8e43e269a3a0a0766cf6a2c56d6ce841d0eba984d712cbcaf" } }]
 
 [[packages]]
 name = "mlflow-tracing"
-version = "3.18.0"
+version = "3.18.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow_tracing-3.18.0-1-py3-none-any.whl", upload-time = 2026-11-10T00:57:38Z, size = 2067858, hashes = { sha256 = "9b6220c6837d18a0b906bc9208ea38025da4447db328b46937218bc1786b41ae" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mlflow_tracing-3.18.1-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 2079533, hashes = { sha256 = "f15bc338f954d4c0bb267786813ce889b0ca37a2f6d6bb163a5a59b87f16931a" } }]
 
 [[packages]]
 name = "mmh3"
-version = "5.3.1"
+version = "5.3.2"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mmh3-5.3.1-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-10-08T23:11:09Z, size = 95267, hashes = { sha256 = "9fdc970d5c5e8f307d6abb3cf2c0164eec019d0ca495f0d9a7ddf48b02bfbe43" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mmh3-5.3.1-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-10-08T23:11:09Z, size = 98341, hashes = { sha256 = "e89f9b1521754a1406109b93f6e8d9e06eb795411a0ed6578eed19cdec74e570" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mmh3-5.3.2-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-12-07T15:08:02Z, size = 96566, hashes = { sha256 = "4b4916cbfd3279ab40aba6128e64109c565e5d812b84cefbab6cfb2c525dcd16" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/mmh3-5.3.2-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-07T15:08:02Z, size = 99237, hashes = { sha256 = "180d9ec156c6e00bcf8a797c33e12290120fb460133dabd0dc732f40e8506313" } },
 ]
 
 [[packages]]
@@ -973,9 +969,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "narwhals"
-version = "2.30.0"
+version = "2.31.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/narwhals-2.30.0-1-py3-none-any.whl", upload-time = 2026-12-04T17:47:46Z, size = 510763, hashes = { sha256 = "5ed14e33ddb8b83f2acbfb9d3178652cb0e57f82c1ccf423ca5661520c8828d1" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/narwhals-2.31.0-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 511088, hashes = { sha256 = "03bc9e071627d3412816f5dac27007720b35e7649284ef0080fdf8496dd16ded" } }]
 
 [[packages]]
 name = "nbclient"
@@ -1009,9 +1005,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "notebook"
-version = "7.6.5"
+version = "7.6.6"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/notebook-7.6.5-1-py3-none-any.whl", upload-time = 2026-11-10T19:45:13Z, size = 5631708, hashes = { sha256 = "5af879f07f84b1376b1d9ab5627fcee565b41d5ec65ae196377903dc917d922a" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/notebook-7.6.6-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 5637726, hashes = { sha256 = "334b5b4394dc441b1358941f20d5a4f26ae246f4a4e9c5201637deb20fa4dbc0" } }]
 
 [[packages]]
 name = "notebook-shim"
@@ -1077,33 +1073,33 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "opentelemetry-api"
-version = "1.45.3"
+version = "1.46.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_api-1.45.3-1-py3-none-any.whl", upload-time = 2026-12-05T10:45:37Z, size = 62260, hashes = { sha256 = "f64c11360bc3714975f966f967a20320392a8b97b8f2821584426b0296de327d" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_api-1.46.1-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 67300, hashes = { sha256 = "bc116f1935d2177578a4da8e1f7289551bb1aed89746ee89a865eb594ff65354" } }]
 
 [[packages]]
 name = "opentelemetry-exporter-prometheus"
-version = "0.66b3"
+version = "0.67b1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_exporter_prometheus-0.66b3-1-py3-none-any.whl", upload-time = 2026-12-05T10:45:37Z, size = 15469, hashes = { sha256 = "9fe70cde50f76ab981143f473d9460c44b7b49c9656dc7afa80b41b67fc93ed5" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_exporter_prometheus-0.67b1-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 15832, hashes = { sha256 = "d70f0a8599a778f1ed9e0d6a330519b78d1995d8a175354fa7dbaf9f912bb615" } }]
 
 [[packages]]
 name = "opentelemetry-proto"
-version = "1.45.3"
+version = "1.46.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_proto-1.45.3-1-py3-none-any.whl", upload-time = 2026-12-05T10:45:37Z, size = 74431, hashes = { sha256 = "41c91361473f8f53433489523acca020a9d85dfe392d23471d3c2476f3638991" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_proto-1.46.1-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 74439, hashes = { sha256 = "2d03ec76cf42c3745f53b96a27bf12d09ef4a2c82a0497e27b2ccaedb2d73bbc" } }]
 
 [[packages]]
 name = "opentelemetry-sdk"
-version = "1.45.3"
+version = "1.46.1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_sdk-1.45.3-1-py3-none-any.whl", upload-time = 2026-12-05T10:45:37Z, size = 143681, hashes = { sha256 = "c8556e838e3adc656d61302d7af99abb8be59828a8059dd02d3206331f0c8ed7" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_sdk-1.46.1-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 145472, hashes = { sha256 = "3fa16824e429974f8477c9cf050435c76dc3583103827b31d098725550a33741" } }]
 
 [[packages]]
 name = "opentelemetry-semantic-conventions"
-version = "0.66b3"
+version = "0.67b1"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_semantic_conventions-0.66b3-1-py3-none-any.whl", upload-time = 2026-12-05T10:45:37Z, size = 208400, hashes = { sha256 = "1c2439563c6f24ffd77517a48e18df9ec7e2e2557d33c23079418214d04e4572" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/opentelemetry_semantic_conventions-0.67b1-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 225186, hashes = { sha256 = "79c8d5b48b8564bbb90c15bf666559696f17d5e052e76c5139c7088751ca6a43" } }]
 
 [[packages]]
 name = "opt-einsum"
@@ -1155,9 +1151,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "parso"
-version = "0.8.7"
+version = "0.8.8"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/parso-0.8.7-1-py2.py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 108761, hashes = { sha256 = "20fa4be0c6c75d151f74b10c5730510e486ad202a492b0d2feb3bdee7b86b00d" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/parso-0.8.8-1-py2.py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 109149, hashes = { sha256 = "8d31a2f0a33401dc315f5e0d9f53fff135733c54df7557be8287551f2d35840f" } }]
 
 [[packages]]
 name = "partd"
@@ -1194,9 +1190,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "platformdirs"
-version = "4.14.9"
+version = "4.14.10"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/platformdirs-4.14.9-1-py3-none-any.whl", upload-time = 2026-12-01T15:27:05Z, size = 98958, hashes = { sha256 = "ced8e4867b3e21add36df4340fb022be0dd1a15d2fba8d377e9cdd9070ca8d6c" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/platformdirs-4.14.10-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 99148, hashes = { sha256 = "464586b5175c4f951f936529fe57e458793ccbcb69dfec736dff75e739c52779" } }]
 
 [[packages]]
 name = "plotly"
@@ -1245,11 +1241,11 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "protobuf"
-version = "7.36.2"
+version = "7.37.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/protobuf-7.36.2-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-10-08T23:11:09Z, size = 1344600, hashes = { sha256 = "484351ba7eabd2d8be65bdc0a35fa8652356cb628e2e148ed26ed8b4227c5643" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/protobuf-7.36.2-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-10-08T23:11:09Z, size = 1356876, hashes = { sha256 = "ad49151799651f5678c50d2daa220e4f20ea21fddb653c5c5b4b851a04adb748" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/protobuf-7.37.0-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-12-13T11:55:50Z, size = 1514777, hashes = { sha256 = "5f4fb695d723a6d4ed8e5280fdebd9823041af755bdc39f64551fde14a527a95" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/protobuf-7.37.0-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-13T11:55:50Z, size = 1525717, hashes = { sha256 = "a5fe469c086c7c2f915ab9100574c4eb2865fe524f866b748d8f0a3efbf69b3e" } },
 ]
 
 [[packages]]
@@ -1263,9 +1259,9 @@ wheels = [
 
 [[packages]]
 name = "psycopg"
-version = "3.3.9"
+version = "3.3.10"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/psycopg-3.3.9-1-py3-none-any.whl", upload-time = 2026-11-18T18:51:59Z, size = 220728, hashes = { sha256 = "d59d9aad0bb246eb1c11c4759d55aa0ed8d180672a3e3e89219fc3b04ae9b226" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/psycopg-3.3.10-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 230113, hashes = { sha256 = "4ad7dbb4e85c5d4a0817399e57db27a04df9989d589ae0c17355d2321512abb8" } }]
 
 [[packages]]
 name = "ptyprocess"
@@ -1395,9 +1391,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "python-discovery"
-version = "1.9.9"
+version = "1.9.11"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/python_discovery-1.9.9-1-py3-none-any.whl", upload-time = 2026-12-04T17:47:46Z, size = 105253, hashes = { sha256 = "11504e1da78e8826ad8663dcc4ab10c93fd5cdacc6ef4c3aa708dcfc10ba0ef6" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/python_discovery-1.9.11-1-py3-none-any.whl", upload-time = 2026-12-12T12:56:45Z, size = 105638, hashes = { sha256 = "10d4d9d9738e880f3f8fd0f14f25ae020abb586f77dc55a9d32837b29f69e1ef" } }]
 
 [[packages]]
 name = "python-dotenv"
@@ -1515,11 +1511,11 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "scikit-learn"
-version = "1.9.1"
+version = "1.10.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/scikit_learn-1.9.1-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-10-08T23:11:09Z, size = 8738593, hashes = { sha256 = "3667bef2009ca754863812621b6b74d1df90560970f6c117e85c7dde1a8319da" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/scikit_learn-1.9.1-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-10-08T23:11:09Z, size = 9037825, hashes = { sha256 = "b0d5e48e55ab34bce1aada315779d7e913cb3d7a1263cd5bc3a03d4f570bc2ce" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/scikit_learn-1.10.0-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-12-13T11:55:50Z, size = 9113991, hashes = { sha256 = "801d276f5d87a3c389efddc38e12dfec89d2dc68151901d1e0b403bdff9022dd" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/scikit_learn-1.10.0-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-13T11:55:50Z, size = 9435632, hashes = { sha256 = "5b0c110207614fa9056fef0eeecebeefde9cbbe22f194ebe0b64c22e8e789f48" } },
 ]
 
 [[packages]]
@@ -1563,9 +1559,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "smart-open"
-version = "10.0.1"
+version = "10.0.3"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/smart_open-10.0.1-1-py3-none-any.whl", upload-time = 2026-12-01T15:27:05Z, size = 78934, hashes = { sha256 = "b42c8a26d8f2d16150205ae8d24a78e8c88cecd38c02149654c2a403cd6906e3" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/smart_open-10.0.3-1-py3-none-any.whl", upload-time = 2026-12-08T16:08:16Z, size = 79029, hashes = { sha256 = "dec0d5c6856d596f941c5d26716fcd4facdb9de7df814bbc54891148fb57621f" } }]
 
 [[packages]]
 name = "smmap"
@@ -1581,11 +1577,11 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "sqlalchemy"
-version = "2.1.9"
+version = "2.1.10"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/sqlalchemy-2.1.9-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-11-21T13:51:35Z, size = 4359097, hashes = { sha256 = "45314a1b8175ef03ba7c1ec3e87c9b66c57269a64c98f529a4efc46b53cfcbc8" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/sqlalchemy-2.1.9-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-11-21T13:51:35Z, size = 4390745, hashes = { sha256 = "7b18ca6ceb04c7cb754236066fd756424713888bf18f0e1a4f24b6a7954ff7ea" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/sqlalchemy-2.1.10-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-12-08T16:08:16Z, size = 4365803, hashes = { sha256 = "92c3be0dbb6c854b9a857f685d8041f0e29ca0d6e7a658958cd065c7722fe9d5" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/sqlalchemy-2.1.10-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-08T16:08:16Z, size = 4398710, hashes = { sha256 = "3280b2f5277b417c3a5568d31f89677914060556143290ffdd0ccedaeda26acc" } },
 ]
 
 [[packages]]
@@ -1622,7 +1618,10 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 name = "tensorboard"
 version = "2.21.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/tensorboard-2.21.0-2-py3-none-any.whl", upload-time = 2026-12-02T21:59:01Z, size = 5518515, hashes = { sha256 = "1f8826b0c8c103ed2d5ad242ac9e0d674d87b73e6b4742cf123ac48e0e258a17" } }]
+wheels = [
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/tensorboard-2.21.0-2-py3-none-any.whl", upload-time = 2026-12-02T21:59:01Z, size = 5518515, hashes = { sha256 = "1f8826b0c8c103ed2d5ad242ac9e0d674d87b73e6b4742cf123ac48e0e258a17" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/tensorboard-2.21.0-3-py3-none-any.whl", upload-time = 2026-12-09T16:34:06Z, size = 5518566, hashes = { sha256 = "0857a5f72e6f11e5b10a190300fc279fccda68081e0d2aeb516e91ce222e5e9c" } },
+]
 
 [[packages]]
 name = "tensorboard-data-server"
@@ -1646,15 +1645,15 @@ wheels = [
 
 [[packages]]
 name = "termcolor"
-version = "3.3.0"
+version = "3.4.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/termcolor-3.3.0-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 9395, hashes = { sha256 = "9454c80c70791c084cec42051bcd375f7ede9d5f5011f51b87eff83177d5ec5c" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/termcolor-3.4.0-1-py3-none-any.whl", upload-time = 2026-12-11T02:17:41Z, size = 13462, hashes = { sha256 = "70b66b122103b468ece950d21920639c168bbb759fb2bd7feb1f3caecdf1f135" } }]
 
 [[packages]]
 name = "terminado"
-version = "0.18.1"
+version = "0.19.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/terminado-0.18.1-1-py3-none-any.whl", upload-time = 2026-10-08T23:11:09Z, size = 15816, hashes = { sha256 = "267524174492e1d65b641b970a0e2fa572099873aef267c4b97f1522967f4332" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/terminado-0.19.0-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 24247, hashes = { sha256 = "c4bd11dbdc8cf126698aa4e2bcc40ca9a504f2f32e6e97fe5e2c5685898d9c58" } }]
 
 [[packages]]
 name = "threadpoolctl"
@@ -1703,9 +1702,9 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "typeguard"
-version = "4.6.1"
+version = "4.7.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/typeguard-4.6.1-1-py3-none-any.whl", upload-time = 2026-11-23T18:09:44Z, size = 38944, hashes = { sha256 = "f8384224dde4854587157c8ce38fdb6e927b324d0d98a164000a9270068092f3" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/typeguard-4.7.0-1-py3-none-any.whl", upload-time = 2026-12-11T02:17:41Z, size = 39872, hashes = { sha256 = "b2ef9701883d4c1c4789dd71942329449dbb7248d0de70b8417ea07495cc5d1b" } }]
 
 [[packages]]
 name = "types-greenlet"
@@ -1745,18 +1744,18 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "uv"
-version = "0.13.12"
+version = "0.13.13"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uv-0.13.12-1-py3-none-linux_aarch64.whl", upload-time = 2026-12-05T10:45:37Z, size = 17691620, hashes = { sha256 = "a6d2ba5167fb30c5b1edf3addb5798e6438f10f430c2225ecf1cfbab887e116f" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uv-0.13.12-1-py3-none-linux_x86_64.whl", upload-time = 2026-12-05T10:45:37Z, size = 18905930, hashes = { sha256 = "731071a1968eeb07edbb71b50346d5d4fb82176219f47f79d5d1020164b9cf68" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uv-0.13.13-1-py3-none-linux_aarch64.whl", upload-time = 2026-12-08T16:08:16Z, size = 17601620, hashes = { sha256 = "0c7aaa2313c59ae1cbe9baacc986ebdbba311316f2fbaf97477bbc38fb4a58be" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uv-0.13.13-1-py3-none-linux_x86_64.whl", upload-time = 2026-12-08T16:08:16Z, size = 18814917, hashes = { sha256 = "bbb053f932c04987a0efc499eeb2bd67a0d732de9d9be4dd834cdfb0bbe69484" } },
 ]
 
 [[packages]]
 name = "uvicorn"
-version = "0.55.0"
+version = "0.56.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvicorn-0.55.0-1-py3-none-any.whl", upload-time = 2026-12-02T21:59:01Z, size = 89297, hashes = { sha256 = "047c63d08d76222456d696d5dcac6a3df7c07f74211f41f29074b2c91b7fe1c6" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvicorn-0.56.0-1-py3-none-any.whl", upload-time = 2026-12-11T02:17:41Z, size = 90435, hashes = { sha256 = "d25f9e9bcf1696a44b14bbd15ae83b26adf471767c4c3059f13a9527d7f0e089" } }]
 
 [[packages]]
 name = "uvicorn-worker"
@@ -1766,18 +1765,18 @@ wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda
 
 [[packages]]
 name = "uvloop"
-version = "0.23.0"
+version = "0.24.0"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_python_implementation != 'PyPy' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvloop-0.23.0-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-10-08T23:11:09Z, size = 4266827, hashes = { sha256 = "17f16b1b495e6762d4a24978046dafcd518c69416a51defa33e25a10bea75fc3" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvloop-0.23.0-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-10-08T23:11:09Z, size = 4435896, hashes = { sha256 = "f9820aedef51fe65d2717085b5bcfc9fd3aebb500d2dd24973976695d67aafd0" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvloop-0.24.0-1-cp312-cp312-linux_aarch64.whl", upload-time = 2026-12-12T12:56:45Z, size = 4286524, hashes = { sha256 = "c80b00b36fc8854ba8f21f328182a71526cca33255fe4ad8cd28a56ffdabd357" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/uvloop-0.24.0-1-cp312-cp312-linux_x86_64.whl", upload-time = 2026-12-12T12:56:45Z, size = 4452850, hashes = { sha256 = "a21d3ca9d917556b681bc71fada07c36ae86803e0c928ea5fcd8a2f59f4f61a7" } },
 ]
 
 [[packages]]
 name = "virtualenv"
-version = "21.15.14"
+version = "21.17.2"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and platform_machine != 'ppc64le' and platform_machine != 's390x' and sys_platform == 'linux'"
-wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/virtualenv-21.15.14-1-py3-none-any.whl", upload-time = 2026-12-01T15:27:05Z, size = 5852164, hashes = { sha256 = "bb6c4bcfbb6409e48c6a2978e178da28c8e7cb62ba19aefa4bb0eb978d646abd" } }]
+wheels = [{ url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/virtualenv-21.17.2-1-py3-none-any.whl", upload-time = 2026-12-13T11:55:50Z, size = 3083536, hashes = { sha256 = "6254a6a4ec4d4a15d8b7347394fb50bd2009d61a1df1424d01f0dd6fd6a4e336" } }]
 
 [[packages]]
 name = "watchfiles"
@@ -1790,11 +1789,11 @@ wheels = [
 
 [[packages]]
 name = "wcwidth"
-version = "0.9.5"
+version = "0.9.6"
 marker = "python_full_version == '3.12.*' and implementation_name == 'cpython' and sys_platform == 'linux'"
 wheels = [
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/wcwidth-0.9.5-1-cp310-abi3-linux_aarch64.whl", upload-time = 2026-11-25T21:59:12Z, size = 814197, hashes = { sha256 = "6cd5df4df5f41caee42aaae427d1687edf85a630f3de22cda7b4f0880e36fcdf" } },
-    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/wcwidth-0.9.5-1-cp310-abi3-linux_x86_64.whl", upload-time = 2026-11-25T21:59:12Z, size = 814048, hashes = { sha256 = "257a72b664d69ec39851d9cfa9c132d5446266ec3499329969001f3cac031e1c" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/wcwidth-0.9.6-1-cp310-abi3-linux_aarch64.whl", upload-time = 2026-12-07T15:08:02Z, size = 816420, hashes = { sha256 = "ade0b3b28785e42ba82e6f35e3d5e7e0b850794096b4aa746a91a662f3249ae0" } },
+    { url = "https://packages.redhat.com/api/pulp-content/public-rhai/cuda12.9-torch2.13-el9.8/wcwidth-0.9.6-1-cp310-abi3-linux_x86_64.whl", upload-time = 2026-12-07T15:08:02Z, size = 816874, hashes = { sha256 = "af0153429220bcd75c0da82fd220e79fd9b54c4f70965c3284152ff53bca9f05" } },
 ]
 
 [[packages]]
