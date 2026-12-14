@@ -11,6 +11,9 @@ preserves existing ImageStream history, and synchronizes ``params.env`` /
 ``-ubi9-3-6`` and ``-ubi9-3-7`` are written as ``tag@digest``. Older keys stay
 digest-only.
 
+If any step fails (for example, a pinned tag lookup), files written so far are
+restored, so an ordinary rerun repeats the whole rollout.
+
 Pass ``--tag-override`` after editing ``manifests/odh/base/params-latest.env``.
 A pinned tag that is not an ODH GA tag (``N.M-vX.Y``) is used as published for
 that image and skips GA selection. Every other image still uses the latest
@@ -1013,6 +1016,34 @@ def variant_needs_rollout(root: Path, variant: str, target_tag_name: str) -> boo
     return False
 
 
+def rollout_file_paths(root: Path, variants: tuple[str, ...]) -> list[Path]:
+    """Return every file a rollout of ``variants`` may write."""
+    paths: list[Path] = []
+    for variant in variants:
+        base_dir = root / "manifests" / variant / "base"
+        paths.extend(iter_workbench_imagestream_paths(base_dir))
+        paths.extend(base_dir / name for name in ("params.env", "commit.env", "kustomization.yaml"))
+    return paths
+
+
+@contextmanager
+def restore_on_failure(paths: list[Path]) -> Iterator[None]:
+    """Restore ``paths`` to their original contents if the block raises.
+
+    ImageStreams are written before the env files are synchronized. Without a
+    restore, a failure in a later step (for example, a pinned tag lookup) leaves
+    ImageStreams already rolled forward, and an ordinary retry would report the
+    rollout as done without synchronizing ``params.env`` / ``commit.env``.
+    """
+    originals = {path: path.read_bytes() for path in paths if path.is_file()}
+    try:
+        yield
+    except BaseException:
+        for path, content in originals.items():
+            path.write_bytes(content)
+        raise
+
+
 def rollout_step_total(variants: tuple[str, ...]) -> int:
     return 1 + (2 if "odh" in variants else 0) + (2 if "rhoai" in variants else 0)
 
@@ -1034,62 +1065,63 @@ def main(argv: list[str] | None = None) -> int:
     step_total = rollout_step_total(variants)
     step_index = 1
 
-    imagestream_changed_paths = run_imagestream_rollout_step(
-        root,
-        variants,
-        target_tag_name,
-        dry_run=args.dry_run,
-        reporter=reporter,
-        step_index=step_index,
-        step_total=step_total,
-    )
-    changed_paths.extend(imagestream_changed_paths)
-    step_index += 1
+    with restore_on_failure(rollout_file_paths(root, variants)):
+        imagestream_changed_paths = run_imagestream_rollout_step(
+            root,
+            variants,
+            target_tag_name,
+            dry_run=args.dry_run,
+            reporter=reporter,
+            step_index=step_index,
+            step_total=step_total,
+        )
+        changed_paths.extend(imagestream_changed_paths)
+        step_index += 1
 
-    if imagestream_changed_paths or args.tag_override:
-        if "odh" in variants:
-            params_changed_paths, released_images = run_odh_params_step(
-                root / "manifests" / "odh" / "base",
-                dry_run=args.dry_run,
-                reporter=reporter,
-                step_index=step_index,
-                step_total=step_total,
-                use_params_latest_tag_overrides=args.tag_override,
-            )
-            changed_paths.extend(params_changed_paths)
-            step_index += 1
-            changed_paths.extend(
-                run_odh_commit_step(
+        if imagestream_changed_paths or args.tag_override:
+            if "odh" in variants:
+                params_changed_paths, released_images = run_odh_params_step(
                     root / "manifests" / "odh" / "base",
-                    released_images,
                     dry_run=args.dry_run,
                     reporter=reporter,
                     step_index=step_index,
                     step_total=step_total,
+                    use_params_latest_tag_overrides=args.tag_override,
                 )
-            )
-            step_index += 1
+                changed_paths.extend(params_changed_paths)
+                step_index += 1
+                changed_paths.extend(
+                    run_odh_commit_step(
+                        root / "manifests" / "odh" / "base",
+                        released_images,
+                        dry_run=args.dry_run,
+                        reporter=reporter,
+                        step_index=step_index,
+                        step_total=step_total,
+                    )
+                )
+                step_index += 1
 
-        if "rhoai" in variants:
-            params_changed_paths, released_images = run_rhoai_params_step(
-                root / "manifests" / "rhoai" / "base",
-                dry_run=args.dry_run,
-                reporter=reporter,
-                step_index=step_index,
-                step_total=step_total,
-            )
-            changed_paths.extend(params_changed_paths)
-            step_index += 1
-            changed_paths.extend(
-                run_rhoai_commit_step(
+            if "rhoai" in variants:
+                params_changed_paths, released_images = run_rhoai_params_step(
                     root / "manifests" / "rhoai" / "base",
-                    released_images,
                     dry_run=args.dry_run,
                     reporter=reporter,
                     step_index=step_index,
                     step_total=step_total,
                 )
-            )
+                changed_paths.extend(params_changed_paths)
+                step_index += 1
+                changed_paths.extend(
+                    run_rhoai_commit_step(
+                        root / "manifests" / "rhoai" / "base",
+                        released_images,
+                        dry_run=args.dry_run,
+                        reporter=reporter,
+                        step_index=step_index,
+                        step_total=step_total,
+                    )
+                )
 
     if not changed_paths:
         if not args.dry_run:
