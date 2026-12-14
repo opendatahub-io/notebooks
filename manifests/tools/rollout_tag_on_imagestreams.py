@@ -31,7 +31,7 @@ import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
@@ -1040,7 +1040,8 @@ def restore_on_failure(paths: list[Path]) -> Iterator[None]:
         yield
     except BaseException:
         for path, content in originals.items():
-            path.write_bytes(content)
+            if not path.is_file() or path.read_bytes() != content:
+                path.write_bytes(content)
         raise
 
 
@@ -1065,7 +1066,9 @@ def main(argv: list[str] | None = None) -> int:
     step_total = rollout_step_total(variants)
     step_index = 1
 
-    with restore_on_failure(rollout_file_paths(root, variants)):
+    # A dry run writes nothing, so there is nothing to restore.
+    guard = nullcontext() if args.dry_run else restore_on_failure(rollout_file_paths(root, variants))
+    with guard:
         imagestream_changed_paths = run_imagestream_rollout_step(
             root,
             variants,

@@ -78,6 +78,19 @@ def test_sync_rhoai_params_env_raises_when_tag_lookup_fails(tmp_path: Path, monk
     assert params.read_text(encoding="utf-8") == original
 
 
+def _released_37_image(digest: str) -> rollout.ReleasedImage:
+    return rollout.ReleasedImage(
+        base_key="odh-workbench-jupyter-minimal-cpu-py312-ubi9",
+        released_suffix="-3-7",
+        released_param_key="odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-7",
+        released_commit_key="odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-7",
+        digest_ref=_digest_ref(digest),
+        commit_sha="1234567",
+        release_tag="3.7",
+        source_url=_SOURCE,
+    )
+
+
 def test_main_rhoai_tag_lookup_failure_leaves_tree_untouched_and_retry_completes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -89,16 +102,7 @@ def test_main_rhoai_tag_lookup_failure_leaves_tree_untouched_and_retry_completes
 
     key_37 = "odh-workbench-jupyter-minimal-cpu-py312-ubi9-3-7"
     digest_37 = "sha256:" + "33" * 32
-    image = rollout.ReleasedImage(
-        base_key="odh-workbench-jupyter-minimal-cpu-py312-ubi9",
-        released_suffix="-3-7",
-        released_param_key=key_37,
-        released_commit_key="odh-workbench-jupyter-minimal-cpu-py312-ubi9-commit-3-7",
-        digest_ref=_digest_ref(digest_37),
-        commit_sha="1234567",
-        release_tag="3.7",
-        source_url=_SOURCE,
-    )
+    image = _released_37_image(digest_37)
     monkeypatch.setattr(rollout, "resolve_rhoai_released_images", lambda *_args, **_kwargs: [image])
     calls: list[tuple[str, str, str]] = []
     pinned_tag: str | None = None
@@ -133,3 +137,29 @@ def test_main_rhoai_tag_lookup_failure_leaves_tree_untouched_and_retry_completes
     assert "already match" in capsys.readouterr().out
     assert len(calls) == 2
     assert {path: path.read_bytes() for path in base_dir.iterdir()} == rolled_out
+
+
+def test_main_rhoai_dry_run_failure_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    base_dir = tmp_path / "manifests" / "rhoai" / "base"
+    shutil.copytree(rollout.ROOT_DIR / "manifests" / "rhoai" / "base", base_dir)
+    config = tmp_path / "versions_config.yml"
+    config.write_text('release:\n  full_version: "3.8.0"\n', encoding="utf-8")
+    original = {path: path.read_bytes() for path in base_dir.iterdir()}
+
+    image = _released_37_image("sha256:" + "33" * 32)
+    monkeypatch.setattr(rollout, "resolve_rhoai_released_images", lambda *_args, **_kwargs: [image])
+    monkeypatch.setattr(rollout, "resolve_pinned_tag", lambda *_args: None)
+    writes: list[Path] = []
+
+    def record_write(self: Path, *_args: object, **_kwargs: object) -> int:
+        writes.append(self)
+        return 0
+
+    monkeypatch.setattr(type(base_dir), "write_bytes", record_write)
+    monkeypatch.setattr(type(base_dir), "write_text", record_write)
+    argv = ["--root", str(tmp_path), "--config", str(config), "--target", "rhoai", "--dry-run"]
+
+    with pytest.raises(ValueError, match="no pinned tag"):
+        rollout.main(argv)
+    assert writes == []
+    assert {path: path.read_bytes() for path in base_dir.iterdir()} == original
