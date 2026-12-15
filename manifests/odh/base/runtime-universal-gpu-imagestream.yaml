@@ -31,10 +31,10 @@ spec:
             }
           ]
         # Same digest as jupyter-universal-gpu-notebook (dual-mode entrypoint).
-        openshift.io/imported-from: quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312-ubi9
+        openshift.io/imported-from: quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312
       from:
         kind: DockerImage
-        name: odh-workbench-jupyter-universal-cuda-py312-ubi9-n_PLACEHOLDER
+        name: odh-workbench-jupyter-universal-cuda-py312-n_PLACEHOLDER
       name: "universal-cuda"
       referencePolicy:
         type: Source

@@ -33,12 +33,12 @@ spec:
             {"name": "Numpy", "version": "2.5"},
             {"name": "Odh-Elyra", "version": "5.0"}
           ]
-        openshift.io/imported-from: quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312-ubi9
+        openshift.io/imported-from: quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312
         opendatahub.io/workbench-image-recommended: 'true'
-        opendatahub.io/notebook-build-commit: odh-workbench-jupyter-universal-cuda-py312-ubi9-commit-n_PLACEHOLDER
+        opendatahub.io/notebook-build-commit: odh-workbench-jupyter-universal-cuda-py312-commit-n_PLACEHOLDER
       from:
         kind: DockerImage
-        name: odh-workbench-jupyter-universal-cuda-py312-ubi9-n_PLACEHOLDER
+        name: odh-workbench-jupyter-universal-cuda-py312-n_PLACEHOLDER
       name: "3.7"
       referencePolicy:
         type: Source

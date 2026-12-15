@@ -274,6 +274,54 @@ def test_released_commit_key_maps_only_3_6_and_3_7(variable: str, expected: str 
     assert update_env.released_commit_key(variable) == expected
 
 
+def test_rhoai_image_base_rewrites_ubi9_suffix_from_url() -> None:
+    base = update_env.rhoai_image_base(
+        "odh-workbench-jupyter-minimal-cpu-py312-ubi9-n",
+        "quay.io/opendatahub/odh-workbench-jupyter-minimal-cpu-py312-ubi9:odh-stable",
+    )
+
+    assert base == "quay.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9"
+
+
+def test_rhoai_image_base_maps_universal_cuda_entry_to_rhel9_repo() -> None:
+    base = update_env.rhoai_image_base(
+        "odh-workbench-jupyter-universal-cuda-py312-n",
+        "quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312:odh-stable",
+    )
+
+    assert base == "quay.io/rhoai/odh-workbench-jupyter-universal-cuda-py312-rhel9"
+
+
+def test_collect_rhoai_entries_uses_rhoai_commit_key_for_universal_cuda(monkeypatch: MonkeyPatch) -> None:
+    inspected: list[str] = []
+
+    async def inspect(
+        image_url: str, semaphore: asyncio.Semaphore, *, log_failure: bool = True
+    ) -> tuple[str, dict | None]:
+        del semaphore, log_failure
+        await asyncio.sleep(0)
+        inspected.append(image_url)
+        return image_url, {"config": {"Labels": {"vcs-ref": "abcdef1234567890"}}}
+
+    monkeypatch.setattr(update_env, "skopeo_inspect_config", inspect)
+
+    entries = asyncio.run(
+        update_env.collect_rhoai_entries(
+            [
+                (
+                    "odh-workbench-jupyter-universal-cuda-py312-n",
+                    "quay.io/opendatahub/odh-workbench-jupyter-universal-cuda-py312:odh-stable",
+                )
+            ],
+            "rhoai-3.7",
+            asyncio.Semaphore(1),
+        )
+    )
+
+    assert entries == [("odh-workbench-jupyter-universal-cuda-py312-ubi9-commit-n", "abcdef1")]
+    assert inspected == ["quay.io/rhoai/odh-workbench-jupyter-universal-cuda-py312-rhel9:rhoai-3.7"]
+
+
 def test_digest_inspect_refs_accepts_tag_and_digest_only() -> None:
     tagged = f"registry.redhat.io/rhoai/{_REPO}:v3.6.0-1@{_DIGEST}"
     digest_only = f"registry.redhat.io/rhoai/{_REPO}@{_DIGEST}"

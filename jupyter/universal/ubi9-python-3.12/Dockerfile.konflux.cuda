@@ -162,6 +162,12 @@ fi
 bash /utils/dnf-helper.sh install "${PKGS[@]}"
 EOF
 
+# Explicit post-quantum crypto policy (RHAI-22559). Required in the runtime
+# stage by RHOAI onboarding validation even though the base image already
+# ships the DEFAULT:PQ profile; --no-reload skips the live reload, which is
+# meaningless during a container build.
+RUN update-crypto-policies --set DEFAULT:PQ --no-reload
+
 COPY --from=mongocli-builder /tmp/mongocli /opt/app-root/bin/
 
 # hadolint ignore=DL3002
