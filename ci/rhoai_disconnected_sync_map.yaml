@@ -2,7 +2,6 @@
 # Branches where a params.env change may update rhoai-disconnected-images.yaml.
 # The additional-images branch name is the same as the notebooks branch.
 # Only 3.6 and 3.7 workbench sections are editable. rhoai-3.6 and older are not listed.
-# rhoai-3.8EA1 is the live spelling of the 3.8 EA1 branch.
 
 additional_images:
   repository: red-hat-data-services/rhoai-additional-images
@@ -15,7 +14,6 @@ branches:
   - rhoai-3.8
   - rhoai-3.8-ea.1
   - rhoai-3.8-ea.2
-  - rhoai-3.8EA1
 
 # Only sync odh-workbench* keys. Pipeline, training, and Ray keys stay put.
 param_key_prefix: odh-workbench-

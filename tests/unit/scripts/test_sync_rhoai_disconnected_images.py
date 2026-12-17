@@ -56,7 +56,6 @@ _EXPECTED_BRANCHES = {
     "rhoai-3.8": "rhoai-3.8",
     "rhoai-3.8-ea.1": "rhoai-3.8-ea.1",
     "rhoai-3.8-ea.2": "rhoai-3.8-ea.2",
-    "rhoai-3.8EA1": "rhoai-3.8EA1",
 }
 
 
