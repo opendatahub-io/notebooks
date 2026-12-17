@@ -11,7 +11,7 @@ Example for `rhoai-3.7-ea.1`:
 4. Those pull specs are written to `rhoai-disconnected-images.yaml` on `red-hat-data-services/rhoai-additional-images` `rhoai-3.7-ea.1`, under the 3.6 and 3.7 sections.
 5. A pull request is opened when those lines changed. A `params.env` edit that does not change a 3.6 or 3.7 workbench pin does not open one.
 
-The same steps apply to `rhoai-3.7`, `rhoai-3.7-ea.2`, `rhoai-3.8`, `rhoai-3.8-ea.1`, `rhoai-3.8-ea.2`, and `rhoai-3.8EA1`. The branch list is [`ci/rhoai_disconnected_sync_map.yaml`](../ci/rhoai_disconnected_sync_map.yaml). `rhoai-3.6` and older branches are not in it.
+The same steps apply to `rhoai-3.7`, `rhoai-3.7-ea.2`, `rhoai-3.8`, `rhoai-3.8-ea.1`, and `rhoai-3.8-ea.2`. The branch list is [`ci/rhoai_disconnected_sync_map.yaml`](../ci/rhoai_disconnected_sync_map.yaml). `rhoai-3.6` and older branches are not in it.
 
 A list line is edited only when the nearest preceding comment is a 3.6 or 3.7 section. Training, Ray, pipeline, 3.5, 3.4, and 2025 lines stay as they are. A missing section is inserted before the 3.5 section. If the yaml file does not exist yet, the sync creates it with the 3.6 and 3.7 sections.
 
