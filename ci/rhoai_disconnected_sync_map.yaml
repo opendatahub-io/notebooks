@@ -1,0 +1,30 @@
+---
+# Branches where a params.env change may update rhoai-disconnected-images.yaml.
+# The additional-images branch name is the same as the notebooks branch.
+# Only 3.6 and 3.7 workbench sections are editable. rhoai-3.6 and older are not listed.
+
+additional_images:
+  repository: red-hat-data-services/rhoai-additional-images
+  disconnected_file: rhoai-disconnected-images.yaml
+
+branches:
+  - rhoai-3.7
+  - rhoai-3.7-ea.1
+  - rhoai-3.7-ea.2
+  - rhoai-3.8
+  - rhoai-3.8-ea.1
+  - rhoai-3.8-ea.2
+
+# Only sync odh-workbench* keys. Pipeline, training, and Ray keys stay put.
+param_key_prefix: odh-workbench-
+
+# A missing section is inserted before the first # 3.5: line, 3.6 then 3.7.
+stream_sections:
+  "3-6":
+    section_marker: "# 3.6:"
+    header_if_missing: "# 3.6: images"
+    insert_before_marker: "# 3.5:"
+  "3-7":
+    section_marker: "# 3.7:"
+    header_if_missing: "# 3.7: images"
+    insert_before_marker: "# 3.5:"
