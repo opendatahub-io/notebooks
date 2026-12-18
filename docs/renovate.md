@@ -48,7 +48,7 @@ Changing the Konflux `versioningTemplate` requires updating `KONFLUX_AIPCC_VERSI
 | Blocked updates | Major/minor jumps, including on upstream `main`; digest-only drift when the tag is unchanged |
 | Grouping | Two PRs per branch: **rhoai params.env 3.6** and **rhoai params.env 3.7** |
 
-Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. This manager does not rewrite `commit.env`.
+Backfill tags with `uv run python manifests/tools/backfill_rhoai_params_tags.py`. Before it writes a tag, it uses `skopeo inspect` to confirm that the exact tag exists on `registry.redhat.io` and resolves to the pinned digest. You therefore need registry credentials. If no tag can be confirmed, the line is left unchanged and the tool reports an error. This manager does not rewrite `commit.env`.
 
 Refresh the matching `commit.env` keys (`…-ubi9-commit-3-6` and `…-ubi9-commit-3-7`) from those pins:
 
