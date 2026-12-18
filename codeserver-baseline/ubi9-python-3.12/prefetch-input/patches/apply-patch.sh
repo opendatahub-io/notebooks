@@ -83,12 +83,12 @@ if [[ "$ARCH" == "amd64" || "$ARCH" == "arm64" || "$ARCH" == "ppc64le" || "$ARCH
         # Neutralize vsce-sign meta tarballs only (vscode-vsce-sign-2.*.tgz), not
         # platform optionalDeps (*-linux-x64-*.tgz). 1.122 also vendors vsce-sign
         # via extensions/copilot (multiple 2.0.x versions).
-        mapfile -t VSCE_TGZS < <(find /cachi2/output/deps/npm -maxdepth 1 -type f \
+        mapfile -t VSCE_TGZS < <(find /prefetch/output/deps/npm -maxdepth 1 -type f \
             -name 'vscode-vsce-sign-2.*.tgz' 2>/dev/null | sort)
         if [[ ${#VSCE_TGZS[@]} -eq 0 ]]; then
-            echo "WARNING: vsce-sign tarball not found in /cachi2/output/deps/npm/"
+            echo "WARNING: vsce-sign tarball not found in /prefetch/output/deps/npm/"
             echo "  Searched: vscode-vsce-sign-[0-9]*.tgz"
-            find /cachi2/output/deps/npm -name "*vsce*" -type f 2>/dev/null || true
+            find /prefetch/output/deps/npm -name "*vsce*" -type f 2>/dev/null || true
         fi
         for VSCE_TGZ in "${VSCE_TGZS[@]}"; do
             echo "Patching vsce-sign: removing postinstall for ${ARCH} (${VSCE_TGZ})"

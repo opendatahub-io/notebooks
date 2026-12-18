@@ -234,7 +234,7 @@ internally. Option 6 (Git submodule) is a manual setup.
 | `helpers/hermeto-fetch-rpm.sh`                  | RPM              | Download RPMs from `rpms.lock.yaml` using [Hermeto](https://github.com/hermetoproject/hermeto) in a container. Handles RHEL entitlement cert extraction for `cdn.redhat.com` auth. Called by `create-rpm-lockfile.sh --download`.        |
 | `helpers/hermeto-fetch-npm.sh`                  | npm              | Alternative npm fetcher using [Hermeto](https://github.com/hermetoproject/hermeto) in a container.                                                                                                                                       |
 | `helpers/hermeto-fetch-gomod.sh`                | Go modules       | Fetches Go dependencies from a directory with `go.mod`/`go.sum` using [Hermeto](https://github.com/hermetoproject/hermeto) in a container. Output: `cachi2/output/deps/gomod/`. Called by `create-go-lockfile.sh`.                       |
-| `rewrite-npm-urls.sh`                           | npm (Dockerfile) | Rewrites `resolved` URLs in `package-lock.json` / `package.json` to `file:///cachi2/output/deps/npm/`.                                                                                                                                   |
+| `rewrite-npm-urls.sh`                           | npm (Dockerfile) | Rewrites `resolved` URLs in `package-lock.json` / `package.json` to `file:///prefetch/output/deps/npm/`.                                                                                                                                   |
 | `helpers/rpm-lockfile-generate.sh`              | RPM              | Runs `rpm-lockfile-prototype` inside the lockfile container. Not for direct host use.                                                                                                                                                    |
 | `Dockerfile.rpm-lockfile`                       | RPM              | Builds the container image for `create-rpm-lockfile.sh` (includes `rpm-lockfile-prototype` v0.20.0). Applies patches from `patches/` at build time. Does not install internal-only corp repos. |
 | `patches/apply-patches.sh`                      | RPM (build)      | Applies local patches to pip-installed packages inside the `notebook-rpm-lockfile` container during `docker build`.                                                                                                                      |
@@ -338,7 +338,7 @@ the structure and field names.
 ---
 # artifacts.in.yaml - Generic (non-RPM, non-pip) artifacts to prefetch
 #
-# URLs are downloaded to /cachi2/output/deps/generic/<filename>.
+# URLs are downloaded to /prefetch/output/deps/generic/<filename>.
 # The lock file (artifacts.lock.yaml) is auto-generated with sha256 checksums.
 
 input:
@@ -625,7 +625,7 @@ collisions.  Files that already exist are skipped.
 found under them. If the file has **no** `npm`-type entries, the script
 exits 0 (nothing to download) instead of erroring.
 
-Both flags can be combined.  URLs that are already local (`file:///cachi2/...`)
+Both flags can be combined.  URLs that are already local (`file:///prefetch/...`)
 are automatically skipped.
 
 ### Requirements
@@ -665,17 +665,17 @@ script to choose which directories to fetch.
 ### Helper: `rewrite-npm-urls.sh`
 
 Rewrites all `resolved` URLs in `package-lock.json` and `package.json` files
-to point to the local cachi2 offline cache (`file:///cachi2/output/deps/npm/`).
+to point to the local cachi2 offline cache (`file:///prefetch/output/deps/npm/`).
 
 Handles four URL types (in order):
 
 1. **HTTPS registry URLs** — `https://registry.npmjs.org/[@scope/]pkg/-/file.tgz`
-  → `file:///cachi2/output/deps/npm/[scope-]file.tgz`
+  → `file:///prefetch/output/deps/npm/[scope-]file.tgz`
 2. **git+ssh:// URLs** — `git+ssh://git@github.com/owner/repo.git#hash`
-  → `file:///cachi2/output/deps/npm/owner-repo-hash.tgz`
+  → `file:///prefetch/output/deps/npm/owner-repo-hash.tgz`
 3. **git+https:// URLs** — same as above but with https protocol.
 4. **GitHub shortname refs** — `owner/repo#ref` in dependency values
-  → `file:///cachi2/output/deps/npm/owner-repo-ref.tgz`
+  → `file:///prefetch/output/deps/npm/owner-repo-ref.tgz`
 
 Also strips integrity hashes for git-resolved dependencies (tarballs from
 GitHub archives differ from npm-packed tarballs, so the original integrity
@@ -863,7 +863,7 @@ Prefetches Go dependencies for hermetic builds. Go modules are pinned in
 `--prefetch-dir`, then runs [Hermeto](https://github.com/hermetoproject/hermeto)
 `fetch-deps` for each directory that contains `go.mod` and `go.sum`. Output is
 written to `cachi2/output/deps/gomod/` so Dockerfiles can build Go code offline
-(e.g. `GOPROXY=file:///cachi2/output/deps/gomod`).
+(e.g. `GOPROXY=file:///prefetch/output/deps/gomod`).
 
 **Typical use:** Images that build Go binaries (e.g. mongocli) during the
 Docker build. The Tekton file lists the path to the Go module under
@@ -980,7 +980,7 @@ Running `podman build` directly differs from `gmake` in these ways:
 | Aspect            | `gmake codeserver-ubi9-python-3.12 BUILD_ARCH=... PUSH_IMAGES=no`                  | Manual `podman build ...`                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Build context** | Minimal (via `scripts/sandbox.py`: only files needed by the Dockerfile)            | Full repo (`.`).                                                                                     |
-| **Volume**        | `--volume $(ROOT_DIR)cachi2/output:/cachi2/output:Z` (mounts only `cachi2/output`) | Often `-v ./cachi2:/cachi2` (mounts whole dir); equivalent is `-v ./cachi2/output:/cachi2/output:z`. |
+| **Volume**        | `--volume $(ROOT_DIR)cachi2/output:/prefetch/output:Z` (mounts only `cachi2/output`) | Often `-v ./cachi2:/prefetch` (mounts whole dir); equivalent is `-v ./cachi2/output:/prefetch/output:z`. |
 | **Build args**    | From `build-args/cpu.conf` (`PRODUCT=odh`) or `build-args/konflux.cpu.conf` (`PRODUCT=rhoai`) | You must pass these explicitly (see below).                                                          |
 | **Tag**           | `$(IMAGE_REGISTRY):codeserver-ubi9-python-3.12-$(RELEASE)_$(DATE)`                 | Whatever you pass with `-t`.                                                                         |
 | **Label**         | `--label release=$(RELEASE)`                                                       | Omitted unless you add it.                                                                           |
@@ -993,7 +993,7 @@ path as make and pass build-args from the conf file your `PRODUCT` selects
 example below uses `konflux.cpu.conf` values (including a derived `INDEX_URL`)
 to match the RH-index lockfile path and `Dockerfile.konflux.cpu`:
 
-- `-v $(realpath ./cachi2/output):/cachi2/output:z` — prefetched deps (pip, npm, generic, RPMs).
+- `-v $(realpath ./cachi2/output):/prefetch/output:z` — prefetched deps (pip, npm, generic, RPMs).
 - `-v $(realpath ./cachi2/output/deps/rpm/<arch>/repos.d):/etc/yum.repos.d/:z` — hermeto-generated
 RPM repo files (replace `<arch>` with `x86_64`, `aarch64`, etc.).
 - Pass the same `BASE_IMAGE`, `PYLOCK_FLAVOR`, and
@@ -1010,7 +1010,7 @@ podman build \
     --build-arg BASE_IMAGE=quay.io/aipcc/base-images/cpu-el9.8:3.6.0-ea.1-1787158567 \
     --build-arg PYLOCK_FLAVOR=cpu \
     --build-arg INDEX_URL=https://packages.redhat.com/api/pypi/public-rhai/rhoai/3.6-EA1/cpu-ubi9/simple/ \
-    -v "$(realpath ./cachi2/output):/cachi2/output:z" \
+    -v "$(realpath ./cachi2/output):/prefetch/output:z" \
     -v "$(realpath ./cachi2/output/deps/rpm/aarch64/repos.d):/etc/yum.repos.d/:z" \
     .
 ```

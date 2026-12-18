@@ -48,13 +48,13 @@ Benefits:
 ┌──────────────────────────────────────────────────────────────────┐
 │               Container build  (network-isolated)                │
 │                                                                  │
-│  podman build ... -v ./cachi2:/cachi2:z                          │
+│  podman build ... -v ./cachi2:/prefetch:z                          │
 │                                                                  │
 │  Dockerfile.konflux.cpu:                                           │
-│    dnf install … (from /cachi2/output/deps/rpm/)                 │
-│    npm ci --offline (from /cachi2/output/deps/npm/)              │
-│    uv pip install --no-index (from /cachi2/output/deps/pip/)     │
-│    COPY generic artifacts (from /cachi2/output/deps/generic/)    │
+│    dnf install … (from /prefetch/output/deps/rpm/)                 │
+│    npm ci --offline (from /prefetch/output/deps/npm/)              │
+│    uv pip install --no-index (from /prefetch/output/deps/pip/)     │
+│    COPY generic artifacts (from /prefetch/output/deps/generic/)    │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -98,7 +98,7 @@ and the `gmake` target; keep `RELEASE_PYTHON_VERSION=3.12` and matching
 `BUILD_ARCH`.
 
 The Makefile detects `cachi2/output/` and the target's `prefetch-input/`
-directory, then injects two volume mounts: `cachi2/output` at `/cachi2/output`
+directory, then injects two volume mounts: `cachi2/output` at `/prefetch/output`
 (prefetched deps) and `repos.d/` at `/etc/yum.repos.d/` (hermeto-generated RPM
 repos). Non-hermetic targets are unaffected.
 
@@ -169,7 +169,7 @@ one. Key changes in each stage:
 - Node.js is installed from prefetched RPMs (via `dnf install nodejs` from
   the local cachi2 repo) instead of downloading via nvm.
 - `npm ci --offline` replaces `npm install`: all `resolved` URLs in
-  `package-lock.json` are rewritten to `file:///cachi2/output/deps/npm/`.
+  `package-lock.json` are rewritten to `file:///prefetch/output/deps/npm/`.
 - Electron, node-gyp headers, Playwright, and VS Code extensions are copied
   from prefetched generic artifacts; ripgrep is installed from the RHOAI Python
   wheel (deps/pip) and the patched @vscode/ripgrep postinstall copies it.
@@ -184,7 +184,7 @@ one. Key changes in each stage:
 
 **`codeserver` stage**  final image:
 - Python packages are installed with `uv pip install --no-index --find-links
-  /cachi2/output/deps/pip/`.
+  /prefetch/output/deps/pip/`.
 - The code-server RPM is copied from the `rpm-base` stage.
 - **PYTHONPATH** is set to `/opt/app-root/lib/python3.12/site-packages` (not
   the Python binary path) so the app interpreter and runtime-installed
