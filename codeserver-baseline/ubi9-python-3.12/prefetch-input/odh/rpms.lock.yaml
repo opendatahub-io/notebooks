@@ -25,27 +25,6 @@ arches:
     name: automake
     evr: 1.16.2-8.el9
     sourcerpm: automake-1.16.2-8.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/b/boost-program-options-1.75.0-14.el9.aarch64.rpm
-    repoid: ubi-9-for-aarch64-appstream-rpms
-    size: 107439
-    checksum: sha256:9c867bd19303fde82f51cc7c963e14d6c298965bf7b2c9735f4af26c6e68cad3
-    name: boost-program-options
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/b/boost-python3-1.75.0-14.el9.aarch64.rpm
-    repoid: ubi-9-for-aarch64-appstream-rpms
-    size: 91555
-    checksum: sha256:954c095b6e93cfcd114e72ee3b06759e6d9b08e823d87f655aa488a9d9ec0c97
-    name: boost-python3
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/b/boost-regex-1.75.0-14.el9.aarch64.rpm
-    repoid: ubi-9-for-aarch64-appstream-rpms
-    size: 269426
-    checksum: sha256:7b8b5c3b07191654a375d7197af75c8fd85907a489966ce86f2ed1677f9653d1
-    name: boost-regex
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/b/bzip2-devel-1.0.8-11.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-appstream-rpms
     size: 224503
@@ -851,6 +830,48 @@ arches:
     name: mpdecimal
     evr: 2.5.1-3.el9
     sourcerpm: mpdecimal-2.5.1-3.el9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.aarch64.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 2407942
+    checksum: sha256:165308993328a0a576028bdbafbdde39072394637bc70eccf63452bf6ea4386e
+    name: nodejs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nodejs-devel-22.24.0-1.module+el9.9.0+25595+ae26689d.aarch64.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 288442
+    checksum: sha256:a69f6b3225578f12c5a3e10bf2c2d250224d3858272c0d36d878505571b2c77b
+    name: nodejs-devel
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nodejs-docs-22.24.0-1.module+el9.9.0+25595+ae26689d.noarch.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 9727315
+    checksum: sha256:f7cf01665639e2409551b4fc54aa2d25bd1e616dba886adb8b94a887f9511d75
+    name: nodejs-docs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nodejs-full-i18n-22.24.0-1.module+el9.9.0+25595+ae26689d.aarch64.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 9305148
+    checksum: sha256:1e385d5b84f0a7a14300424e6329c99e470ac06c154ebbc762223e92eddbbab0
+    name: nodejs-full-i18n
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nodejs-libs-22.24.0-1.module+el9.9.0+25595+ae26689d.aarch64.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 20768114
+    checksum: sha256:8913aacfa711d23d099a2ba025bd6b36c2d14da0c4109665a393ca31443584e7
+    name: nodejs-libs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/npm-10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d.aarch64.rpm
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 2620016
+    checksum: sha256:7243ead6f8ab9dc5f6d0e357a2d381058173905deecb1bb3349d752b79a50033
+    name: npm
+    evr: 1:10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/Packages/n/nss_wrapper-1.1.13-1.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-appstream-rpms
     size: 17017
@@ -4127,11 +4148,32 @@ arches:
     name: boost-numpy3
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/boost-program-options-1.75.0-14.el9.aarch64.rpm
+    repoid: appstream
+    size: 100931
+    checksum: sha256:c7b5802ae2e4dcbe30ee49de2a329436f26e6f5656cee5755592fa3cdd65c39a
+    name: boost-program-options
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/boost-python3-1.75.0-14.el9.aarch64.rpm
+    repoid: appstream
+    size: 85126
+    checksum: sha256:5feaf46af5037632ca7e25b9808f0048b6f468dd5c49361aeb043768720de126
+    name: boost-python3
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/boost-random-1.75.0-14.el9.aarch64.rpm
     repoid: appstream
     size: 22037
     checksum: sha256:f40b16ad11c7829d5460f66c0158db8ffdbfcc31d6e3be347dbc23cc90b7cf71
     name: boost-random
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/boost-regex-1.75.0-14.el9.aarch64.rpm
+    repoid: appstream
+    size: 262928
+    checksum: sha256:d675e616d459ae750e433f61563c05df91fdf177b13d4df1776b227875c129bb
+    name: boost-regex
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/boost-serialization-1.75.0-14.el9.aarch64.rpm
@@ -4470,41 +4512,6 @@ arches:
     name: nginx-mod-stream
     evr: 2:1.20.1-33.el9
     sourcerpm: nginx-1.20.1-33.el9.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-22.23.5-1.module_el9+1471+325b0652.aarch64.rpm
-    repoid: appstream
-    size: 2401069
-    checksum: sha256:3dfcaa9d32225ff0f2cd1f7f97c60a77aad9f662219dfe7a215d256261b52e01
-    name: nodejs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-devel-22.23.5-1.module_el9+1471+325b0652.aarch64.rpm
-    repoid: appstream
-    size: 281039
-    checksum: sha256:0e909321f1d17b812a235f416edff9cec70140886c3739442a390cccfd313778
-    name: nodejs-devel
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-docs-22.23.5-1.module_el9+1471+325b0652.noarch.rpm
-    repoid: appstream
-    size: 9708666
-    checksum: sha256:cdcf1789632608589febcb60a628d1464d0412fd77657b5f1c51ca1805c79988
-    name: nodejs-docs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-full-i18n-22.23.5-1.module_el9+1471+325b0652.aarch64.rpm
-    repoid: appstream
-    size: 9298487
-    checksum: sha256:fff2579c8383b57a52fb71e73156de96a29f04672b82d0ed649c812a09500264
-    name: nodejs-full-i18n
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-libs-22.23.5-1.module_el9+1471+325b0652.aarch64.rpm
-    repoid: appstream
-    size: 20733689
-    checksum: sha256:451996640b981cca1838a37fc4a1374129e8444bac96888c27ab56e74c67c73e
-    name: nodejs-libs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.noarch.rpm
     repoid: appstream
     size: 19165
@@ -4512,13 +4519,6 @@ arches:
     name: nodejs-packaging
     evr: 2021.06-6.module_el9+1396+0b79c50a
     sourcerpm: nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/npm-10.9.9-1.22.23.5.1.module_el9+1471+325b0652.aarch64.rpm
-    repoid: appstream
-    size: 2612888
-    checksum: sha256:0b1c807dc78acc97a03d3acb8f1d11f82ab169e8ad0789c5e3a16a879d349d45
-    name: npm
-    evr: 1:10.9.9-1.22.23.5.1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/Packages/perl-Archive-Tar-2.38-8.el9.noarch.rpm
     repoid: appstream
     size: 72797
@@ -4948,6 +4948,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/appstream/os/repodata/464fcc3a5f9c888ba9e424a72a98bb9e20ee9b074c1e01001f23b7bc32bf8110-modules.yaml.gz
+    repoid: ubi-9-for-aarch64-appstream-rpms
+    size: 9531
+    checksum: sha256:464fcc3a5f9c888ba9e424a72a98bb9e20ee9b074c1e01001f23b7bc32bf8110
   - url: https://mirror.stream.centos.org/9-stream/AppStream/aarch64/os/repodata/b11bb3de9b5f84485030d47e0a9f0bdac166853361ee60d717b755c7f0d7fc0e-modules.yaml.xz
     repoid: appstream
     size: 20136
@@ -4975,27 +4979,6 @@ arches:
     name: automake
     evr: 1.16.2-8.el9
     sourcerpm: automake-1.16.2-8.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/b/boost-program-options-1.75.0-14.el9.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-appstream-rpms
-    size: 117374
-    checksum: sha256:8757d4d3fa0c7e1bc86026a4cf4e5f7ca844b20919956c1a4e5f380b1f8e2209
-    name: boost-program-options
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/b/boost-python3-1.75.0-14.el9.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-appstream-rpms
-    size: 101612
-    checksum: sha256:52d9cf32066c4a7df3c27b91e32d118685964fcfba146a2210a0b51ce0c03c74
-    name: boost-python3
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/b/boost-regex-1.75.0-14.el9.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-appstream-rpms
-    size: 301396
-    checksum: sha256:27778501b69abe96b17a9dda5f29ea13d09f43556202f95187a06a79f6756d77
-    name: boost-regex
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/b/bzip2-devel-1.0.8-11.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-appstream-rpms
     size: 224522
@@ -5822,6 +5805,48 @@ arches:
     name: mpdecimal
     evr: 2.5.1-3.el9
     sourcerpm: mpdecimal-2.5.1-3.el9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.ppc64le.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 2408590
+    checksum: sha256:cbbe79a6a55af21edcb7633a8978733571bbfff16552921d9d7068aa9a8546f3
+    name: nodejs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nodejs-devel-22.24.0-1.module+el9.9.0+25595+ae26689d.ppc64le.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 288453
+    checksum: sha256:be0e21fef11bdf52fb362ab827c6bf0c3b239cb0825fa998cfc8895064adbba7
+    name: nodejs-devel
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nodejs-docs-22.24.0-1.module+el9.9.0+25595+ae26689d.noarch.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 9727315
+    checksum: sha256:f7cf01665639e2409551b4fc54aa2d25bd1e616dba886adb8b94a887f9511d75
+    name: nodejs-docs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nodejs-full-i18n-22.24.0-1.module+el9.9.0+25595+ae26689d.ppc64le.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 9305168
+    checksum: sha256:7247805f04def12c8d7b1d3b6e28b6ce8a5bce22fc836c42c44c03808a985465
+    name: nodejs-full-i18n
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nodejs-libs-22.24.0-1.module+el9.9.0+25595+ae26689d.ppc64le.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 22772340
+    checksum: sha256:3c4040e2fd44d9d577cc6e281b5e70696e322c7dfc9ee235d703a6dafbe53349
+    name: nodejs-libs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/npm-10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d.ppc64le.rpm
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 2620179
+    checksum: sha256:a58bff4e23e6b98fa0e243d696fe7b51b260560aeb358fb80d6699e40528383f
+    name: npm
+    evr: 1:10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/Packages/n/nss_wrapper-1.1.13-1.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-appstream-rpms
     size: 17042
@@ -9105,11 +9130,32 @@ arches:
     name: boost-numpy3
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/boost-program-options-1.75.0-14.el9.ppc64le.rpm
+    repoid: appstream
+    size: 111336
+    checksum: sha256:c5201bb3971f19e8d44588047ca4fc10cb53961ab83af42d3f4fa6b80ff62086
+    name: boost-program-options
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/boost-python3-1.75.0-14.el9.ppc64le.rpm
+    repoid: appstream
+    size: 95012
+    checksum: sha256:bba9b5b955e313106132d50e59c5aaab2c6c4bc845105244360ca586288d6eee
+    name: boost-python3
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/boost-random-1.75.0-14.el9.ppc64le.rpm
     repoid: appstream
     size: 23070
     checksum: sha256:b4274ac198ecdf84372c26fdc18a10be18cc51be9e484666b06a1a1ccc60bbed
     name: boost-random
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/boost-regex-1.75.0-14.el9.ppc64le.rpm
+    repoid: appstream
+    size: 294929
+    checksum: sha256:c5411079367787078562844e3b0f99882c4d8681664aec8d65dda43e07ac1f97
+    name: boost-regex
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/boost-serialization-1.75.0-14.el9.ppc64le.rpm
@@ -9448,41 +9494,6 @@ arches:
     name: nginx-mod-stream
     evr: 2:1.20.1-33.el9
     sourcerpm: nginx-1.20.1-33.el9.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-22.23.5-1.module_el9+1471+325b0652.ppc64le.rpm
-    repoid: appstream
-    size: 2401418
-    checksum: sha256:c280d3ba79ec2a432303ec731118d4c8a7591603dc251d308dc956f14df81802
-    name: nodejs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-devel-22.23.5-1.module_el9+1471+325b0652.ppc64le.rpm
-    repoid: appstream
-    size: 281055
-    checksum: sha256:d2592f2f14591e76152283fe58937d6bfd27559f4b690045c4b556a2a58c6a34
-    name: nodejs-devel
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-docs-22.23.5-1.module_el9+1471+325b0652.noarch.rpm
-    repoid: appstream
-    size: 9708666
-    checksum: sha256:cdcf1789632608589febcb60a628d1464d0412fd77657b5f1c51ca1805c79988
-    name: nodejs-docs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-full-i18n-22.23.5-1.module_el9+1471+325b0652.ppc64le.rpm
-    repoid: appstream
-    size: 9298519
-    checksum: sha256:1f9276c89f1950755314474bf28ebd9a8b5a70f2bdee8ad2df8bb593d9b7e69c
-    name: nodejs-full-i18n
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-libs-22.23.5-1.module_el9+1471+325b0652.ppc64le.rpm
-    repoid: appstream
-    size: 22724356
-    checksum: sha256:9af7d55b838a2e8cc2619f1b1545293c537ed62fe1f177d1ef231c0a7ba8572a
-    name: nodejs-libs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.noarch.rpm
     repoid: appstream
     size: 19165
@@ -9490,13 +9501,6 @@ arches:
     name: nodejs-packaging
     evr: 2021.06-6.module_el9+1396+0b79c50a
     sourcerpm: nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/npm-10.9.9-1.22.23.5.1.module_el9+1471+325b0652.ppc64le.rpm
-    repoid: appstream
-    size: 2612850
-    checksum: sha256:9e68046bcbe8a0caf1643ae0ec5236f9d69bde165102f920d7232d74b59ea6bf
-    name: npm
-    evr: 1:10.9.9-1.22.23.5.1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/Packages/perl-Archive-Tar-2.38-8.el9.noarch.rpm
     repoid: appstream
     size: 72797
@@ -9919,6 +9923,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/appstream/os/repodata/a3e9777257708cbd2f3e06d7807b1ab0e895213538cb36cb677581a3b4f0b572-modules.yaml.gz
+    repoid: ubi-9-for-ppc64le-appstream-rpms
+    size: 8887
+    checksum: sha256:a3e9777257708cbd2f3e06d7807b1ab0e895213538cb36cb677581a3b4f0b572
   - url: https://mirror.stream.centos.org/9-stream/AppStream/ppc64le/os/repodata/72f8fbdb33d14bb99ec5ae967322cfccc8a0cea58c47f80fbe084776d3d43f5c-modules.yaml.xz
     repoid: appstream
     size: 20140
@@ -9946,27 +9954,6 @@ arches:
     name: automake
     evr: 1.16.2-8.el9
     sourcerpm: automake-1.16.2-8.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/b/boost-program-options-1.75.0-14.el9.s390x.rpm
-    repoid: ubi-9-for-s390x-appstream-rpms
-    size: 106825
-    checksum: sha256:60349d99169da103d7b866a3b0c789ddd87dbbebbef5af4afec8d5519342f5a9
-    name: boost-program-options
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/b/boost-python3-1.75.0-14.el9.s390x.rpm
-    repoid: ubi-9-for-s390x-appstream-rpms
-    size: 92611
-    checksum: sha256:a676667e407904dc227966e1999bfd26a649730e3e4f8d446003d62daf002588
-    name: boost-python3
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/b/boost-regex-1.75.0-14.el9.s390x.rpm
-    repoid: ubi-9-for-s390x-appstream-rpms
-    size: 270592
-    checksum: sha256:ebf167f2a6a16df0653380c724dbdf9ab188262b967e62abaa2d7c96c6e6bbfd
-    name: boost-regex
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/b/bzip2-devel-1.0.8-11.el9.s390x.rpm
     repoid: ubi-9-for-s390x-appstream-rpms
     size: 224506
@@ -10807,6 +10794,48 @@ arches:
     name: mpdecimal
     evr: 2.5.1-3.el9
     sourcerpm: mpdecimal-2.5.1-3.el9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.s390x.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 2408604
+    checksum: sha256:3d6be04874db35ff2ead11de31d21597a4d99b651b649f4ba13566cb50e6857f
+    name: nodejs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nodejs-devel-22.24.0-1.module+el9.9.0+25595+ae26689d.s390x.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 288409
+    checksum: sha256:e9c0e4b18e6c2504cfbbe386a5ad963acbfa4a36730f360ded0dbe3a2d1bf542
+    name: nodejs-devel
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nodejs-docs-22.24.0-1.module+el9.9.0+25595+ae26689d.noarch.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 9727315
+    checksum: sha256:f7cf01665639e2409551b4fc54aa2d25bd1e616dba886adb8b94a887f9511d75
+    name: nodejs-docs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nodejs-full-i18n-22.24.0-1.module+el9.9.0+25595+ae26689d.s390x.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 9284993
+    checksum: sha256:b882c1a07b6a4d4ce52c923e9c837dcc03bc5278c24a9a3f40c430c040bd5175
+    name: nodejs-full-i18n
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nodejs-libs-22.24.0-1.module+el9.9.0+25595+ae26689d.s390x.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 21103854
+    checksum: sha256:25f462acef8d04076f2d3ab8c66b832979f49852059feab87474f52fdc75b774
+    name: nodejs-libs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/npm-10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d.s390x.rpm
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 2620188
+    checksum: sha256:e4ea8e4a832de8be8bd35a26839d341564ae6836631ac64bff97dc1fa48eae9c
+    name: npm
+    evr: 1:10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/Packages/n/nss_wrapper-1.1.13-1.el9.s390x.rpm
     repoid: ubi-9-for-s390x-appstream-rpms
     size: 17031
@@ -14034,11 +14063,32 @@ arches:
     name: boost-numpy3
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/boost-program-options-1.75.0-14.el9.s390x.rpm
+    repoid: appstream
+    size: 100343
+    checksum: sha256:bf02d0206bc2cae3a52bbe683b959a47269e01b68753565eb2bf940c8165fa46
+    name: boost-program-options
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/boost-python3-1.75.0-14.el9.s390x.rpm
+    repoid: appstream
+    size: 86135
+    checksum: sha256:3fb64b75593db1dce11dbd4fc95f20a3f1e8dee84eb9a74d7efb00d584b0ed0a
+    name: boost-python3
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/boost-random-1.75.0-14.el9.s390x.rpm
     repoid: appstream
     size: 21736
     checksum: sha256:14e4df9f14675fa734bf51138efe6588f28ff472b79ca93e59ca4a8e7e68e6e3
     name: boost-random
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/boost-regex-1.75.0-14.el9.s390x.rpm
+    repoid: appstream
+    size: 265043
+    checksum: sha256:7fad918b7ec6c92e3b448a23489a401b3f81723c3c96e549e082257214239ac1
+    name: boost-regex
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/boost-serialization-1.75.0-14.el9.s390x.rpm
@@ -14391,41 +14441,6 @@ arches:
     name: nginx-mod-stream
     evr: 2:1.20.1-33.el9
     sourcerpm: nginx-1.20.1-33.el9.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-22.23.5-1.module_el9+1471+325b0652.s390x.rpm
-    repoid: appstream
-    size: 2401226
-    checksum: sha256:6b87d450f1863bcb9e0d0ca41be7b8ea1fa6ed5523b0e56d95605990cb76c635
-    name: nodejs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-devel-22.23.5-1.module_el9+1471+325b0652.s390x.rpm
-    repoid: appstream
-    size: 280984
-    checksum: sha256:8e9606425de4c802c75e964ea2125405ce90a756baffabaee7980bac7e8ce7ab
-    name: nodejs-devel
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-docs-22.23.5-1.module_el9+1471+325b0652.noarch.rpm
-    repoid: appstream
-    size: 9708666
-    checksum: sha256:cdcf1789632608589febcb60a628d1464d0412fd77657b5f1c51ca1805c79988
-    name: nodejs-docs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-full-i18n-22.23.5-1.module_el9+1471+325b0652.s390x.rpm
-    repoid: appstream
-    size: 9274799
-    checksum: sha256:041d688c60a584ac8bdda8c2d4ba4a24ef17a83425eecbb453dbb74e2e0ea7d4
-    name: nodejs-full-i18n
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-libs-22.23.5-1.module_el9+1471+325b0652.s390x.rpm
-    repoid: appstream
-    size: 21072742
-    checksum: sha256:a3cea440ab03a234dc3f7d2293962b9e84d45bc975b3138d650a205854b4502c
-    name: nodejs-libs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.noarch.rpm
     repoid: appstream
     size: 19165
@@ -14433,13 +14448,6 @@ arches:
     name: nodejs-packaging
     evr: 2021.06-6.module_el9+1396+0b79c50a
     sourcerpm: nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/npm-10.9.9-1.22.23.5.1.module_el9+1471+325b0652.s390x.rpm
-    repoid: appstream
-    size: 2612741
-    checksum: sha256:4ce04d694ede718fd3294d42de7f1850f884cf3adf7d37d9ce6c4c4e74a0ecf7
-    name: npm
-    evr: 1:10.9.9-1.22.23.5.1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/Packages/perl-Archive-Tar-2.38-8.el9.noarch.rpm
     repoid: appstream
     size: 72797
@@ -14855,6 +14863,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/appstream/os/repodata/ffa48286f45eb1e1cd41762014bafb7a380033bcfd562f6a5eb236f582564995-modules.yaml.gz
+    repoid: ubi-9-for-s390x-appstream-rpms
+    size: 9388
+    checksum: sha256:ffa48286f45eb1e1cd41762014bafb7a380033bcfd562f6a5eb236f582564995
   - url: https://mirror.stream.centos.org/9-stream/AppStream/s390x/os/repodata/8a989485c854606e1bda3eeb0efac9399bd4cf1eb31cf68016fe40e53c982c66-modules.yaml.xz
     repoid: appstream
     size: 20024
@@ -14882,27 +14894,6 @@ arches:
     name: automake
     evr: 1.16.2-8.el9
     sourcerpm: automake-1.16.2-8.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/b/boost-program-options-1.75.0-14.el9.x86_64.rpm
-    repoid: ubi-9-for-x86_64-appstream-rpms
-    size: 113006
-    checksum: sha256:cd68256d5fa251c06bcc592a10855b08a1f5515360b30ac560291411615a2abf
-    name: boost-program-options
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/b/boost-python3-1.75.0-14.el9.x86_64.rpm
-    repoid: ubi-9-for-x86_64-appstream-rpms
-    size: 99807
-    checksum: sha256:77acc9d10f2041114f6c7a9ddb58e71be2a44295e723b5602a57fef0db61b36d
-    name: boost-python3
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/b/boost-regex-1.75.0-14.el9.x86_64.rpm
-    repoid: ubi-9-for-x86_64-appstream-rpms
-    size: 289130
-    checksum: sha256:aa5ebffaea8a55cb261520762914d87cba60010f2d22d24a330505e30cc5f19f
-    name: boost-regex
-    evr: 1.75.0-14.el9
-    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/b/bzip2-devel-1.0.8-11.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-appstream-rpms
     size: 224535
@@ -15722,6 +15713,48 @@ arches:
     name: mpdecimal
     evr: 2.5.1-3.el9
     sourcerpm: mpdecimal-2.5.1-3.el9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.x86_64.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 2408946
+    checksum: sha256:ed35be8cf8cd7f80d7bd7cbf7a52117f28ee05b5ae4eeeb2d347cddef6d3b4ab
+    name: nodejs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nodejs-devel-22.24.0-1.module+el9.9.0+25595+ae26689d.x86_64.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 288557
+    checksum: sha256:98922afc65ed12f7b00a0d7a816d852855760cf88cd5e7d08dbf8e4b96928512
+    name: nodejs-devel
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nodejs-docs-22.24.0-1.module+el9.9.0+25595+ae26689d.noarch.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 9727315
+    checksum: sha256:f7cf01665639e2409551b4fc54aa2d25bd1e616dba886adb8b94a887f9511d75
+    name: nodejs-docs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nodejs-full-i18n-22.24.0-1.module+el9.9.0+25595+ae26689d.x86_64.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 9305188
+    checksum: sha256:731abc2420ed36cede52ac3ecb3b511afdc6d137e6a81a1b4d44b3535ddfa5e6
+    name: nodejs-full-i18n
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nodejs-libs-22.24.0-1.module+el9.9.0+25595+ae26689d.x86_64.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 21692479
+    checksum: sha256:a18a133bc5029000bee286b6fa6dabd7cda50da656bd0c9a34c8f5b30dfcda6f
+    name: nodejs-libs
+    evr: 1:22.24.0-1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/npm-10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d.x86_64.rpm
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 2619975
+    checksum: sha256:81563067cd18e613d74bd76e279db2a41777a91de3a2129cda0f01d63a99d591
+    name: npm
+    evr: 1:10.9.9-1.22.24.0.1.module+el9.9.0+25595+ae26689d
+    sourcerpm: nodejs-22.24.0-1.module+el9.9.0+25595+ae26689d.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/Packages/n/nss_wrapper-1.1.13-1.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-appstream-rpms
     size: 17064
@@ -19019,11 +19052,32 @@ arches:
     name: boost-numpy3
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/boost-program-options-1.75.0-14.el9.x86_64.rpm
+    repoid: appstream
+    size: 106514
+    checksum: sha256:7427603cc6bedfc2ec98fda10256cb9c31a3ddefb0db03fc23979d618a51d1e7
+    name: boost-program-options
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/boost-python3-1.75.0-14.el9.x86_64.rpm
+    repoid: appstream
+    size: 93311
+    checksum: sha256:acd3290d92e3604e619bfff7ba1c525f57be1d78dcc936d96ee9669447174c11
+    name: boost-python3
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/boost-random-1.75.0-14.el9.x86_64.rpm
     repoid: appstream
     size: 22469
     checksum: sha256:b9c68319503dde147840173e29295269587dba3f817774b647e9e4836fbf945f
     name: boost-random
+    evr: 1.75.0-14.el9
+    sourcerpm: boost-1.75.0-14.el9.src.rpm
+  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/boost-regex-1.75.0-14.el9.x86_64.rpm
+    repoid: appstream
+    size: 282642
+    checksum: sha256:b552c2d566e5fabcd60502a872bc2632378ebf221420173f1d7d8cfaf20ad43c
+    name: boost-regex
     evr: 1.75.0-14.el9
     sourcerpm: boost-1.75.0-14.el9.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/boost-serialization-1.75.0-14.el9.x86_64.rpm
@@ -19369,41 +19423,6 @@ arches:
     name: nginx-mod-stream
     evr: 2:1.20.1-33.el9
     sourcerpm: nginx-1.20.1-33.el9.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-22.23.5-1.module_el9+1471+325b0652.x86_64.rpm
-    repoid: appstream
-    size: 2401325
-    checksum: sha256:57e624d02f96cb41c5aec75aba662c33c4746aa9eeae729b622eedf176dd3d69
-    name: nodejs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-devel-22.23.5-1.module_el9+1471+325b0652.x86_64.rpm
-    repoid: appstream
-    size: 281210
-    checksum: sha256:9b82fc9df289bd15dbd039175b86b71854b9ab9ceb6f36a12ce1134788b58a42
-    name: nodejs-devel
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-docs-22.23.5-1.module_el9+1471+325b0652.noarch.rpm
-    repoid: appstream
-    size: 9708666
-    checksum: sha256:cdcf1789632608589febcb60a628d1464d0412fd77657b5f1c51ca1805c79988
-    name: nodejs-docs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-full-i18n-22.23.5-1.module_el9+1471+325b0652.x86_64.rpm
-    repoid: appstream
-    size: 9298070
-    checksum: sha256:3836fa8e7db55203dbbadec11677b194e445daef6f7164104ab62661fe97638e
-    name: nodejs-full-i18n
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-libs-22.23.5-1.module_el9+1471+325b0652.x86_64.rpm
-    repoid: appstream
-    size: 21555348
-    checksum: sha256:1eb3a73322be1c12ec35649d312264f675b938ccd2255121a0539a5312104f67
-    name: nodejs-libs
-    evr: 1:22.23.5-1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.noarch.rpm
     repoid: appstream
     size: 19165
@@ -19411,13 +19430,6 @@ arches:
     name: nodejs-packaging
     evr: 2021.06-6.module_el9+1396+0b79c50a
     sourcerpm: nodejs-packaging-2021.06-6.module_el9+1396+0b79c50a.src.rpm
-  - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/npm-10.9.9-1.22.23.5.1.module_el9+1471+325b0652.x86_64.rpm
-    repoid: appstream
-    size: 2612739
-    checksum: sha256:15113db838a584fa98c0a2531af7709ed1748929c4d9c134a35e7d9d7cea7ec6
-    name: npm
-    evr: 1:10.9.9-1.22.23.5.1.module_el9+1471+325b0652
-    sourcerpm: nodejs-22.23.5-1.module_el9+1471+325b0652.src.rpm
   - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/Packages/perl-Archive-Tar-2.38-8.el9.noarch.rpm
     repoid: appstream
     size: 72797
@@ -19847,6 +19859,10 @@ arches:
     sourcerpm: qhull-7.2.1-11.el9.src.rpm
   source: []
   module_metadata:
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/appstream/os/repodata/8f6d9fb7c23b2804c9cb5c4b310200d3e54814de617a0323db40514103119c0b-modules.yaml.gz
+    repoid: ubi-9-for-x86_64-appstream-rpms
+    size: 8347
+    checksum: sha256:8f6d9fb7c23b2804c9cb5c4b310200d3e54814de617a0323db40514103119c0b
   - url: https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/repodata/a2f2077c7ef0829ab112c192876050a2a6ce53030e96e056f737011a915dfddf-modules.yaml.xz
     repoid: appstream
     size: 20100
