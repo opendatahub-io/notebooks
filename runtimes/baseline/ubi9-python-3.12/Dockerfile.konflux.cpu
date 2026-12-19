@@ -3,7 +3,7 @@
 #
 # RPMs and Python packages are installed from Cachi2 prefetch inputs:
 # - RPMs: prefetch-input/odh (see rpms.in.yaml / rpms.lock.yaml)
-# - Python: --no-index --find-links /cachi2/output/deps/pip
+# - Python: --no-index --find-links /prefetch/output/deps/pip
 #
 # Multi-stage layout:
 #   cpu-base         -> installs OS packages + tools (oc client)
@@ -28,7 +28,7 @@ USER 0
 ARG RHEL_VERSION=9.8
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 ### BEGIN PyPI pip and uv index
@@ -115,7 +115,7 @@ ARG UV_VERSION=0.13.12
 
 ### END UV version
 RUN python3 -m pip install --no-cache-dir --no-index \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     "uv==${UV_VERSION}"
 
 ENV ELYRA_INSTALL_PACKAGES="false"
@@ -128,7 +128,7 @@ echo "Installing software and packages"
 UV_NO_CACHE=true UV_LINK_MODE=copy UV_PREVIEW_FEATURES=pylock uv pip install --no-index \
     --strict --no-deps --no-config --no-progress \
     --compile-bytecode --index-strategy=unsafe-best-match \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirements=./requirements.txt
 
 /usr/local/bin/ensure-openshift-site-packages.sh

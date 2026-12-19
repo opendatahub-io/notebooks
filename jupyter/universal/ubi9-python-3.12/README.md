@@ -16,7 +16,7 @@ Tracked by [RHAIENG-7730](https://redhat.atlassian.net/browse/RHAIENG-7730).
   See [Kubeflow Trainer SDK](../../../docs/kubeflow-sdk.md).
 - RPMs and Python packages install from Cachi2 prefetch inputs.
 - Python install uses `requirements.${PYLOCK_FLAVOR}.txt` with
-  `--no-index --find-links /cachi2/output/deps/pip` (no public PyPI at build time).
+  `--no-index --find-links /prefetch/output/deps/pip` (no public PyPI at build time).
 - **Same RH-index lock** for ODH and RHOAI (`uv.lock.d/pylock.cpu.toml`); only the
   base image and RPM prefetch variant differ.
 - **Multi-arch (Path B)**: Konflux builds all four Linux arches; JupyterLab /
@@ -118,7 +118,7 @@ make jupyter-universal-ubi9-python-3.12 PRODUCT=rhoai PUSH_IMAGES=no
 ```
 
 Confirm hermetic Python install: the Dockerfile uses
-`UV_NO_CACHE=true … uv pip install --no-index … --find-links /cachi2/output/deps/pip`.
+`UV_NO_CACHE=true … uv pip install --no-index … --find-links /prefetch/output/deps/pip`.
 Do not point the build at public PyPI. TLS / CDN issues:
 [subscribed-builds.md](../../../docs/subscribed-builds.md).
 

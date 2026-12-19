@@ -152,7 +152,7 @@ $(eval _YUM_REPOS_D_SRC := $(if $(_CACHI2_OUTPUT),$(_CACHI2_OUTPUT)/deps/rpm/$(R
 	    echo "No hermeto .repo files in $(_YUM_REPOS_D_SRC); re-run prefetch-all.sh"; \
 	    exit 1; \
 	  fi; \
-	  CACHI2_VOLUME="--volume $(_CACHI2_OUTPUT):/cachi2/output:Z --volume $${YUM_REPOS_CLEAN}:/etc/yum.repos.d/:ro,Z"; \
+	  CACHI2_VOLUME="--volume $(_CACHI2_OUTPUT):/prefetch/output:Z --volume $${YUM_REPOS_CLEAN}:/etc/yum.repos.d/:ro,Z"; \
 	fi; \
 	$(ROOT_DIR)/scripts/sandbox.py --dockerfile '$(2)' --platform '$(BUILD_ARCH)' -- \
 		$(CONTAINER_ENGINE) build $(CONTAINER_BUILD_SECURITY_ARGS) $(CONTAINER_BUILD_CACHE_ARGS) $${CACHI2_VOLUME} --platform=$(BUILD_ARCH) --label release=$(RELEASE) --tag $(IMAGE_NAME) --file '$(2)' $(BUILD_ARGS) {}\;

@@ -13,12 +13,12 @@ set -euo pipefail
 #   4. VSCode .vsix: copy to VSCODE_OFFLINE_CACHE for patched fetch.js.
 #   5. Node: pre-populate .build/node/ with system /usr/bin/node so gulp skips download.
 #   6. Pre-populate .build/builtInExtensions/<name>/ from extracted .vsix in utils/.
-#   7. Rewrite package-lock.json "resolved" URLs to file:///cachi2/output/deps/npm/...
+#   7. Rewrite package-lock.json "resolved" URLs to file:///prefetch/output/deps/npm/...
 #
 # Root postinstall (ci/dev/postinstall.sh) runs install-deps custom-packages first, then
 # test, lib/vscode; custom-packages populates the npm cache for lockfile resolution.
 #
-# Ripgrep/oc/GPG key are prefetched by cachi2 (artifacts.in.yaml) at /cachi2/output/deps/generic/.
+# Ripgrep/oc/GPG key are prefetched by cachi2 (artifacts.in.yaml) at /prefetch/output/deps/generic/.
 # Built-in .vsix (js-debug, js-debug-companion, vscode-js-profile-table) are in utils/.
 ############################################################################################
 
@@ -134,7 +134,7 @@ populate_vsix "${VSIX_UTILS}/ms-vscode.js-debug.1.117.0.vsix" "ms-vscode.js-debu
 populate_vsix "${VSIX_UTILS}/ms-vscode.vscode-js-profile-table.1.0.10.vsix" "ms-vscode.vscode-js-profile-table"
 
 # Rewrite all package-lock.json "resolved" URLs to point to the cachi2 file cache.
-# https://registry.npmjs.org/foo/-/foo-1.0.0.tgz → file:///cachi2/output/deps/npm/...
+# https://registry.npmjs.org/foo/-/foo-1.0.0.tgz → file:///prefetch/output/deps/npm/...
 . /root/scripts/lockfile-generators/rewrite-npm-urls.sh prefetch-input/code-server
 
 echo "Offline binary setup complete."

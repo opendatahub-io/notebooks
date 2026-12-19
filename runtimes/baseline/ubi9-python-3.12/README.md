@@ -6,7 +6,7 @@ Hermetic baseline Elyra pipeline runtime image with Python 3.12 on UBI 9.
 
 - RPMs and Python packages are installed from Cachi2 prefetch inputs.
 - Installs Python packages from `requirements.${PYLOCK_FLAVOR}.txt` with
-  `--no-index --find-links /cachi2/output/deps/pip`.
+  `--no-index --find-links /prefetch/output/deps/pip`.
 - Keeps Elyra/Kale execution capability with a lean Python footprint (no
   datascience / DB-connector stack).
 
@@ -28,7 +28,7 @@ post-quantum crypto policy from `base-images/`.
 - `requirements.cpu.txt` is generated from that `pylock.toml` (pip/Cachi2 format)
 - `make refresh-lock-files` and `create-requirements-lockfile.sh` detect this
   layout automatically
-- Dockerfiles install with `uv pip install --no-index --find-links /cachi2/output/deps/pip`
+- Dockerfiles install with `uv pip install --no-index --find-links /prefetch/output/deps/pip`
 
 Regenerate after Python dependency changes:
 

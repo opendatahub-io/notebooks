@@ -9,7 +9,7 @@
 # Usage: . prefetch-input/patches/codeserver-offline-env.sh
 #    or: source prefetch-input/patches/codeserver-offline-env.sh
 ############################################################################################
-HERMETO_OUTPUT="${HERMETO_OUTPUT:-/cachi2/output}"
+HERMETO_OUTPUT="${HERMETO_OUTPUT:-/prefetch/output}"
 CODESERVER_SOURCE_PREFETCH="${CODESERVER_SOURCE_PREFETCH:-$(pwd)/prefetch-input/code-server}"
 
 # gcc-toolset-14 provides g++ (C++20 required by node-22 native modules).
