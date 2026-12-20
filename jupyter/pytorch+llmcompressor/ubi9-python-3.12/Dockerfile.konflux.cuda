@@ -23,10 +23,10 @@ WORKDIR /tmp/mongocli-src
 # https://hermetoproject.github.io/hermeto/gomod/#using-fetched-dependencies
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
-export GOCACHE=/cachi2/output/deps/gomod
-export GOMODCACHE=/cachi2/output/deps/gomod/pkg/mod
-export GOPATH=/cachi2/output/deps/gomod
-export GOPROXY=file:///cachi2/output/deps/gomod/pkg/mod/cache/download
+export GOCACHE=/prefetch/output/deps/gomod
+export GOMODCACHE=/prefetch/output/deps/gomod/pkg/mod
+export GOPATH=/prefetch/output/deps/gomod
+export GOPROXY=file:///prefetch/output/deps/gomod/pkg/mod/cache/download
 CGO_ENABLED=1 GOOS=linux go build -a -tags strictfipsruntime -o /tmp/mongocli ./cmd/mongocli/
 EOF
 
@@ -46,7 +46,7 @@ USER 0
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
 # CentOS key imported only if prefetched (present in Dockerfile.cpu; may be absent in Konflux).
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -77,8 +77,8 @@ WORKDIR /opt/app-root/bin
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
 # CentOS key imported only if prefetched (present in Dockerfile.cpu; may be absent in Konflux).
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -165,7 +165,7 @@ COPY ${PYTORCH_SOURCE_CODE}/requirements.${PYLOCK_FLAVOR}.txt ./requirements.txt
 
 COPY --chown=1001:0 --chmod=0755 base-images/utils/ensure-openshift-site-packages.sh /usr/local/bin/ensure-openshift-site-packages.sh
 
-# The AIPCC base does not bootstrap uv. Install uv from the hermetic/cachi2
+# The AIPCC base does not bootstrap uv. Install uv from the hermetic/prefetch
 # pip cache (offline) before installing the image's Python packages.
 # UV_VERSION is derived from this image's requirements.cpu.txt by scripts/dockerfile_fragments.py.
 ### BEGIN UV version
@@ -173,7 +173,7 @@ ARG UV_VERSION=0.13.12
 
 ### END UV version
 RUN python3 -m pip install --no-cache-dir --no-index \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     "uv==${UV_VERSION}"
 
 RUN /bin/bash <<'EOF'
@@ -187,7 +187,7 @@ UV_NO_CACHE=true UV_LINK_MODE=copy UV_PREVIEW_FEATURES=pylock uv pip install --n
     --strict --no-deps --no-config --no-progress \
     --compile-bytecode --index-strategy=unsafe-best-match \
     --no-verify-hashes \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirements=./requirements.txt
 
 # uv and uvx are only needed while building the image.

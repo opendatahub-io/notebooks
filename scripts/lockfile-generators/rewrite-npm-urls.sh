@@ -4,7 +4,7 @@
 #
 # Rewrites all resolved URLs in package-lock.json and package.json files
 # to point to the cachi2 offline cache. Base URL is configurable via CACHI2_BASE:
-#   - file:///cachi2/output/deps/npm/<filename>  (default; when deps are mounted in build)
+#   - file:///prefetch/output/deps/npm/<filename>  (default; when deps are mounted in build)
 #   - https://<mirror>/deps/npm/<filename>       (when Konflux/similar serves prefetched deps over HTTPS)
 #
 # Lockfiles committed in the repo must use https://registry.npmjs.org/... URLs
@@ -38,7 +38,7 @@ TARGET_FILENAMES=(
 
 # Cachi2 npm cache base path. Hardcoded so the rewrite is reproducible in the build container.
 # Shell-expanded into perl one-liners so it works when the script is sourced.
-CACHI2_BASE="file:///cachi2/output/deps/npm"
+CACHI2_BASE="file:///prefetch/output/deps/npm"
 
 # =============================================================================
 # Globals
@@ -90,10 +90,10 @@ find_target_files() {
 #
 # Rewrite types:
 #   1. Remove integrity hashes for git-resolved deps
-#   2. Registry URLs   https://registry.npmjs.org/...  → file:///cachi2/...
+#   2. Registry URLs   https://registry.npmjs.org/...  → file:///prefetch/...
 #   3. codeload.github.com (custom-packages / hermetic git workaround) → owner-repo-ref.tgz
-#   4. git+ssh/https   git+ssh://...#hash              → file:///cachi2/...-hash.tgz
-#   5. Shortname refs  "owner/repo#ref"                → file:///cachi2/...-ref.tgz
+#   4. git+ssh/https   git+ssh://...#hash              → file:///prefetch/...-hash.tgz
+#   5. Shortname refs  "owner/repo#ref"                → file:///prefetch/...-ref.tgz
 # =============================================================================
 process_file() {
     local file="$1"

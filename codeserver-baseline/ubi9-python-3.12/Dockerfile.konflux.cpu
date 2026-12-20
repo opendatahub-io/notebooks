@@ -3,7 +3,7 @@
 #
 # RHAIENG-2846: All build steps run without network access. Every dependency
 # (RPMs, npm packages, Python wheels, generic tarballs) is prefetched by cachi2
-# and mounted at /cachi2/output/deps/{rpm,pip,generic}/ during the build.
+# and mounted at /prefetch/output/deps/{rpm,pip,generic}/ during the build.
 #
 # Multi-stage layout:
 #   rpm-base  -> builds code-server from prefetched source (release tree, all arches)
@@ -24,7 +24,7 @@ ARG BASE_IMAGE
 # Node download). apply-patch.sh only applies patches and offline fixes. Sources:
 #   - code-server source: prefetch-input/code-server/ (git submodule)
 #   - Node.js/npm: installed from prefetched RPMs
-#   - npm dependencies: package-lock.json resolved URLs rewritten to file:///cachi2/...
+#   - npm dependencies: package-lock.json resolved URLs rewritten to file:///prefetch/...
 #   - node-gyp: system headers via nodejs-devel RPM (NPM_CONFIG_NODEDIR=/usr);
 #     preinstall.ts overlay skips Electron/Node header tarball downloads
 #   - Build scripts patched to avoid any network fetches (patches/*.patch)
@@ -50,7 +50,7 @@ ARG CODESERVER_VERSION=v4.122.1
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
 # CentOS key imported only if prefetched (may be absent in some Konflux paths).
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # [HERMETIC] Enable nodejs:22 module stream so DNF can resolve nodejs-devel
@@ -71,7 +71,7 @@ EOF
 # [HERMETIC] Git metadata needed by code-server's build scripts (version detection, submodules).
 COPY .git /root/.git
 # [HERMETIC] Rewrite script: used by setup-offline-binaries.sh to rewrite npm
-# "resolved" URLs from https://registry.npmjs.org/... to file:///cachi2/...
+# "resolved" URLs from https://registry.npmjs.org/... to file:///prefetch/...
 COPY scripts/lockfile-generators/rewrite-npm-urls.sh /root/scripts/lockfile-generators/
 
 # [HERMETIC] Copy prefetched code-server source (git submodule checked out at the target version).
@@ -99,9 +99,9 @@ RUN cd ${CODESERVER_SOURCE_CODE} && GHA_BUILD="${GHA_BUILD}" ./apply-patch.sh
 #   - node-gyp uses system headers (NPM_CONFIG_NODEDIR=/usr from nodejs-devel RPM)
 #   - ripgrep from pip (RHOAI wheel in deps/pip), .vsix from cachi2 generic; .build/node/ = system /usr/bin/node (per-arch)
 #   - pre-populates .build/builtInExtensions/ so gulp skips network downloads
-#   - rewrites package-lock.json "resolved" URLs to file:///cachi2/...
+#   - rewrites package-lock.json "resolved" URLs to file:///prefetch/...
 # CI=1 makes ci/dev/postinstall.sh run "npm ci" (not "npm install") in subdirs,
-# so resolved URLs stay absolute (file:///cachi2/...) and lockfiles are never modified.
+# so resolved URLs stay absolute (file:///prefetch/...) and lockfiles are never modified.
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 cd ${CODESERVER_SOURCE_CODE}
@@ -161,7 +161,7 @@ USER 0
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
 # CentOS key imported only if prefetched (may be absent in some Konflux paths).
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # [HERMETIC] Enable nodejs:22 module stream (see rpm-base comment).
@@ -391,19 +391,19 @@ ARG UV_VERSION=0.13.12
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 python3 -m pip install --no-cache-dir --no-index \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     "uv==${UV_VERSION}"
 EOF
 
 # [HERMETIC] Install all Python packages from cachi2 pip cache (--no-index).
-# /cachi2/output/deps/pip/ contains AIPCC wheels (and uv itself).
+# /prefetch/output/deps/pip/ contains AIPCC wheels (and uv itself).
 RUN /bin/bash <<'EOF'
 set -Eeuxo pipefail
 echo "Installing software and packages"
 UV_NO_CACHE=true UV_LINK_MODE=copy UV_PREVIEW_FEATURES=pylock uv pip install --no-index \
     --strict --no-deps --no-config --no-progress \
     --compile-bytecode --index-strategy=unsafe-best-match \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirements=./requirements.txt
 
 # change ownership to default user (all packages were installed as root and has root:root ownership

@@ -20,7 +20,7 @@ set -euo pipefail
 #                            process every package-lock.json and package.json found under them.
 #
 # Both flags can be combined.  URLs that are already local
-# (file:///cachi2/...) are automatically skipped.
+# (file:///prefetch/...) are automatically skipped.
 
 # --- Configuration & Defaults ---
 SCRIPTS_PATH="scripts/lockfile-generators"
