@@ -5,7 +5,7 @@ set -euo pipefail
 #
 # Fetches all Go dependencies for a module (go.mod + go.sum) into
 # cachi2/output/deps/gomod/ so Dockerfiles can build Go code offline
-# (e.g. GOPROXY=file:///cachi2/output/deps/gomod).
+# (e.g. GOPROXY=file:///prefetch/output/deps/gomod).
 #
 # Hermeto (hermetoproject/hermeto) runs in a container, reads go.mod/go.sum
 # from the given source directory, and downloads modules into the output

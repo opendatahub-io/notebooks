@@ -3,7 +3,7 @@
 #
 # RPMs and Python packages are installed from Cachi2 prefetch inputs:
 # - RPMs: prefetch-input/odh (see rpms.in.yaml / rpms.lock.yaml)
-# - Python: --no-index --find-links /cachi2/output/deps/pip
+# - Python: --no-index --find-links /prefetch/output/deps/pip
 #
 # Multi-stage layout:
 #   cpu-base         -> installs OS packages + tools (oc client)
@@ -29,7 +29,7 @@ USER 0
 ARG RHEL_VERSION=9.8
 
 # [HERMETIC] Import GPG keys for prefetched RPM verification.
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 ### BEGIN PyPI pip and uv index
@@ -90,8 +90,8 @@ COPY --chown=1001:0 ${JUPYTER_REUSABLE_UTILS} utils/
 
 USER 0
 
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
-RUN rpm --import /cachi2/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-CentOS-Official || true
+RUN rpm --import /prefetch/output/deps/generic/RPM-GPG-KEY-EPEL-9 || true
 RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
 
 # Bust layer cache when prefetched RPM set changes
@@ -161,7 +161,7 @@ ARG UV_VERSION=0.13.12
 
 ### END UV version
 RUN python3 -m pip install --no-cache-dir --no-index \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     "uv==${UV_VERSION}"
 
 RUN /bin/bash <<'EOF'
@@ -169,12 +169,12 @@ set -Eeuxo pipefail
 umask 0002
 
 # [HERMETIC] Install all Python packages from cachi2 pip cache (--no-index).
-# /cachi2/output/deps/pip/ contains AIPCC wheels (and uv itself).
+# /prefetch/output/deps/pip/ contains AIPCC wheels (and uv itself).
 echo "Installing software and packages"
 UV_NO_CACHE=true UV_LINK_MODE=copy UV_PREVIEW_FEATURES=pylock uv pip install --no-index \
     --strict --no-deps --no-config --no-progress \
     --compile-bytecode --index-strategy=unsafe-best-match \
-    --find-links /cachi2/output/deps/pip \
+    --find-links /prefetch/output/deps/pip \
     --requirements=./requirements.txt
 
 # JupyterLab/Elyra/Kale install only on x86_64/aarch64 (Path B allowlist; no

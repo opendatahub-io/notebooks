@@ -19,7 +19,8 @@ FROM registry.fedoraproject.org/fedora:44@sha256:88f7f8b5d1db37df588399fcfc0c71f
 # python3-pyyaml/python3-packaging: prefetch-all.sh's host-side python
 # helpers (create-artifact-lockfile.py, download-pip-packages.py) run in
 # this image too.
-RUN dnf install -y --quiet --nodocs \
+RUN dnf clean all && rm -rf /var/cache/dnf /var/cache/libdnf5
+RUN dnf install --refresh -y --quiet --nodocs \
       podman buildah make which python3 python3-pip \
       python3-pyyaml python3-packaging yq jq \
       fuse-overlayfs wget findutils tar && \

@@ -799,7 +799,7 @@ The GHA pipeline mirrors the Konflux Tekton pipeline architecture:
 | `prefetch-dependencies-oci-ta` | `prefetch-all.sh` inside the podman-builder container | Produces `cachi2/output/` on the workspace mount |
 | `build-images` (buildah-remote-oci-ta) | podman-in-docker (`Dockerfile.podman-builder`) | Fedora 44, podman 5.x, `--volume` for cachi2 |
 | SSH remote builder (multi-platform-controller) | `docker run --privileged` wrapper | Both run podman in a container on native arch |
-| `--volume /tmp/cachi2:/cachi2` | Makefile's `CACHI2_VOLUME` `--volume` | Identical mechanism |
+| `--volume /tmp/cachi2:/prefetch` | Makefile's `CACHI2_VOLUME` `--volume` | Identical mechanism |
 | `unshare --net` (hermetic) | `--network=none` (not yet enforced) | Would match Konflux |
 | `--pull=never` + pre-pulled images | s390x: `docker pull` + `podman load` | ppc64le: podman pulls natively |
 | `hermetic` param (true/false) | `hermetic` workflow input | Controls submodules, prefetch, network |
@@ -856,7 +856,7 @@ The Makefile mounts `cachi2/output` into the build container via
 `--volume` flags for hermetic builds:
 
 ```bash
-docker build --volume /path/cachi2/output:/cachi2/output:Z ...
+docker build --volume /path/cachi2/output:/prefetch/output:Z ...
 ```
 
 **`docker build` (buildx) does not support `--volume`.** This is a

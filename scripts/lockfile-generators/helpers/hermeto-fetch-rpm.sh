@@ -304,7 +304,7 @@ podman run --rm \
   --userns=keep-id \
   -v "$HERMETO_STAGING:/output:z" \
   "$HERMETO_IMAGE" \
-  inject-files /output --for-output-dir /cachi2/output
+  inject-files /output --for-output-dir /prefetch/output
 
 # Hermeto runs as root inside the container.  On rootful podman (GHA
 # runners), the output files are owned by root:root.  Without this fix,

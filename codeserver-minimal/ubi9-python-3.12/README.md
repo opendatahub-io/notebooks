@@ -157,7 +157,7 @@ gmake codeserver-minimal-ubi9-python-3.12 \
 
 The Makefile evaluates each target independently: if the target directory has
 a `prefetch-input/` subdirectory AND `cachi2/output/` exists, it injects
-`--volume .../cachi2/output:/cachi2/output:Z`. Other (non-hermetic) image
+`--volume .../cachi2/output:/prefetch/output:Z`. Other (non-hermetic) image
 targets are completely unaffected.
 
 ### Alternative: manual podman build
@@ -171,7 +171,7 @@ podman build \
     -t codeserver-test \
     --build-arg BASE_IMAGE=quay.io/opendatahub/odh-base-image-cpu-py312-c9s:latest \
     --build-arg PYLOCK_FLAVOR=cpu \
-    -v "$(realpath ./cachi2/output)":/cachi2/output:z \
+    -v "$(realpath ./cachi2/output)":/prefetch/output:z \
     -v "$(realpath ./cachi2/output/deps/rpm/x86_64/repos.d)":/etc/yum.repos.d/:z \
     .
 ```
@@ -244,7 +244,7 @@ mechanism:
    defines `prefetch-input` entries that tell [cachi2](https://github.com/containerbuildsystem/cachi2)
    which lockfiles to process.
 2. The `prefetch-dependencies` Tekton task runs before the build, downloading
-   all dependencies into `/cachi2/output/deps/`.
+   all dependencies into `/prefetch/output/deps/`.
 3. The build uses `Dockerfile.konflux.cpu`, which is tailored for hermetic
    Konflux and local prefetch builds.
 4. Konflux injects cachi2 repos automatically and manages network isolation
@@ -281,28 +281,28 @@ committed and up-to-date.
 
 ## Why the `cachi2` volume mount?
 
-The `-v $(realpath ./cachi2):/cachi2:z` flag (added automatically by the
+The `-v $(realpath ./cachi2):/prefetch:z` flag (added automatically by the
 Makefile, or manually for direct `podman build`) is the key to making hermetic
 builds work locally.
 
 **In production (Konflux/Tekton):** The CI pipeline runs a `prefetch-dependencies`
 task before the build. This task uses [cachi2](https://github.com/containerbuildsystem/cachi2)
 to download every dependency listed in the lockfiles and injects them into the
-build environment at `/cachi2/output/deps/`. The build steps never touch the
+build environment at `/prefetch/output/deps/`. The build steps never touch the
 network — all `dnf install`, `npm ci --offline`, and `uv pip install --no-index`
 commands read exclusively from that directory.
 
 **Locally:** There is no Konflux pipeline, so you simulate the same setup by
 volume-mounting the `./cachi2` directory (populated by `prefetch-all.sh`) into
-the container at `/cachi2`. This gives the Dockerfile the same
-`/cachi2/output/deps/` tree it expects:
+the container at `/prefetch`. This gives the Dockerfile the same
+`/prefetch/output/deps/` tree it expects:
 
 | Path inside container | Contents |
 |-----------------------|----------|
-| `/cachi2/output/deps/rpm/` | All RPM packages plus `repodata/` metadata. The Dockerfile points dnf at this directory as a local repo |
-| `/cachi2/output/deps/pip/` | Python wheels prefetched from the RHOAI index. Installed with `uv pip install --no-index --find-links /cachi2/output/deps/pip` |
-| `/cachi2/output/deps/npm/` | npm tarballs. `package-lock.json` resolved URLs are rewritten to `file:///cachi2/output/deps/npm/` so `npm ci --offline` finds them |
-| `/cachi2/output/deps/generic/` | GPG keys, VS Code .vsix extensions. Ripgrep comes from the RHOAI Python wheel in deps/pip; the oc client is installed via the openshift-clients RPM (deps/rpm). Node headers from nodejs-devel RPM; Electron download skipped. |
+| `/prefetch/output/deps/rpm/` | All RPM packages plus `repodata/` metadata. The Dockerfile points dnf at this directory as a local repo |
+| `/prefetch/output/deps/pip/` | Python wheels prefetched from the RHOAI index. Installed with `uv pip install --no-index --find-links /prefetch/output/deps/pip` |
+| `/prefetch/output/deps/npm/` | npm tarballs. `package-lock.json` resolved URLs are rewritten to `file:///prefetch/output/deps/npm/` so `npm ci --offline` finds them |
+| `/prefetch/output/deps/generic/` | GPG keys, VS Code .vsix extensions. Ripgrep comes from the RHOAI Python wheel in deps/pip; the oc client is installed via the openshift-clients RPM (deps/rpm). Node headers from nodejs-devel RPM; Electron download skipped. |
 
 The `:z` suffix is a SELinux relabel flag for podman — it allows the container
 process to read the bind-mounted directory on SELinux-enabled hosts (Fedora,
