@@ -1,0 +1,157 @@
+---
+name: Sync RHOAI disconnected workbench images
+
+# Push of params.env on a 3.7 or 3.8 train. The job copies only the 3.6 and 3.7
+# workbench pins onto the rhoai-additional-images branch of the same name.
+on:  # yamllint disable-line rule:truthy
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Notebooks branch to read params.env from. The disconnected branch has the same name.
+        required: true
+        type: string
+        default: rhoai-3.7-ea.1
+  push:
+    branches:
+      - rhoai-3.7
+      - rhoai-3.7-ea.1
+      - rhoai-3.7-ea.2
+      - rhoai-3.8
+      - rhoai-3.8-ea.1
+      - rhoai-3.8-ea.2
+    paths:
+      - manifests/rhoai/base/params.env
+
+# The pull request is on red-hat-data-services/rhoai-additional-images, so this
+# job runs only in the downstream notebooks repo.
+permissions:
+  contents: read
+
+jobs:
+  sync-disconnected:
+    if: github.repository == 'red-hat-data-services/notebooks'
+    runs-on: ubuntu-26.04
+    concurrency:
+      group: sync-rhoai-disconnected-${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Use the branch that changed
+        id: branch
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            nb_branch="${TARGET_BRANCH}"
+          else
+            nb_branch="${GITHUB_REF_NAME}"
+          fi
+          echo "notebook_branch=${nb_branch}" >> "${GITHUB_OUTPUT}"
+          slug="${nb_branch//./-}"
+          echo "update_branch=ci/sync-disconnected-from-notebooks-${slug}" >> "${GITHUB_OUTPUT}"
+
+      - name: Checkout the notebooks branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.sha }}
+          path: notebooks
+          persist-credentials: true
+
+      - name: Validate sync token
+        env:
+          SYNC_TOKEN: ${{ secrets.RHOAI_ADDITIONAL_IMAGES_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SYNC_TOKEN}" ]]; then
+            echo "Missing repository secret RHOAI_ADDITIONAL_IMAGES_SYNC_TOKEN." >&2
+            echo "The token needs contents and pull-request write on rhoai-additional-images." >&2
+            exit 1
+          fi
+
+      - name: Setup uv and Python
+        uses: ./notebooks/.github/actions/setup-uv
+
+      - name: Checkout the same branch of rhoai-additional-images
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: red-hat-data-services/rhoai-additional-images
+          ref: ${{ steps.branch.outputs.notebook_branch }}
+          token: ${{ secrets.RHOAI_ADDITIONAL_IMAGES_SYNC_TOKEN }}
+          path: additional-images
+          persist-credentials: true
+
+      - name: Copy 3.6 and 3.7 workbench pins
+        id: sync
+        working-directory: notebooks
+        env:
+          NOTEBOOK_BRANCH: ${{ steps.branch.outputs.notebook_branch }}
+        run: |
+          set -euo pipefail
+          uv run scripts/sync_rhoai_disconnected_images.py \
+            --notebook-branch "${NOTEBOOK_BRANCH}" \
+            --params manifests/rhoai/base/params.env \
+            --disconnected-yaml "${GITHUB_WORKSPACE}/additional-images/rhoai-disconnected-images.yaml"
+          git -C "${GITHUB_WORKSPACE}/additional-images" add --intent-to-add -- rhoai-disconnected-images.yaml
+          if git -C "${GITHUB_WORKSPACE}/additional-images" diff --quiet -- rhoai-disconnected-images.yaml; then
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "changed=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Open or refresh the disconnected pull request
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: additional-images
+        env:
+          GH_TOKEN: ${{ secrets.RHOAI_ADDITIONAL_IMAGES_SYNC_TOKEN }}
+          NOTEBOOK_BRANCH: ${{ steps.branch.outputs.notebook_branch }}
+          UPDATE_BRANCH: ${{ steps.branch.outputs.update_branch }}
+          SOURCE_SHA: ${{ github.sha }}
+          PR_BODY: |
+            ## Summary
+            Update the 3.6 and 3.7 workbench lines in `rhoai-disconnected-images.yaml` from `manifests/rhoai/base/params.env` on `${{ steps.branch.outputs.notebook_branch }}`.
+
+            Source commit: `${{ github.sha }}`
+
+            Other sections stay unchanged.
+
+            ## Test plan
+            - [ ] Diff is limited to the 3.6 and 3.7 workbench lines
+            - [ ] Those lines match the params.env pins
+
+            Created by `.github/workflows/sync-rhoai-disconnected-images.yaml`.
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+
+          git add -- rhoai-disconnected-images.yaml
+          if git diff --cached --quiet -- rhoai-disconnected-images.yaml; then
+            echo "No 3.6 or 3.7 workbench lines changed."
+            exit 0
+          fi
+
+          git checkout -B "${UPDATE_BRANCH}"
+          git add rhoai-disconnected-images.yaml
+          git commit -m "chore(${NOTEBOOK_BRANCH}): sync 3.6 and 3.7 workbench refs from params.env"
+          git fetch origin "${UPDATE_BRANCH}" || true
+          git push --force-with-lease -u origin "${UPDATE_BRANCH}"
+
+          existing_pr="$(gh pr list \
+            --repo red-hat-data-services/rhoai-additional-images \
+            --head "${UPDATE_BRANCH}" \
+            --base "${NOTEBOOK_BRANCH}" \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')"
+
+          if [[ -n "${existing_pr}" ]]; then
+            echo "Updated existing PR #${existing_pr}."
+            exit 0
+          fi
+
+          gh pr create \
+            --repo red-hat-data-services/rhoai-additional-images \
+            --title "chore(${NOTEBOOK_BRANCH}): sync disconnected 3.6 and 3.7 workbench images" \
+            --head "${UPDATE_BRANCH}" \
+            --base "${NOTEBOOK_BRANCH}" \
+            --body "${PR_BODY}"

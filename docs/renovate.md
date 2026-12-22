@@ -60,6 +60,8 @@ The command reads `manifests/rhoai/base/params.env`, inspects each 3.6 and 3.7 i
 
 `.github/workflows/update-commit-latest-env.yaml` runs this command on an RHDS `rhoai-X.Y` dispatch, after the `commit-latest.env` refresh, and opens one pull request when either file changes.
 
+The same 3.6 and 3.7 pins are copied into `rhoai-disconnected-images.yaml` on the 3.7 and 3.8 trains. See [rhoai-disconnected-sync.md](rhoai-disconnected-sync.md).
+
 ### Base image upgrade policy
 
 | Branch / Repo | Major/minor upgrades | Patch/build upgrades |
