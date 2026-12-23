@@ -3,7 +3,10 @@ ARG TARGETARCH
 #########################
 # configuration args    #
 #########################
-ARG BASE_IMAGE
+# Digest-pinned default so the RHOAI onboarding validator (RHAI-156420) can resolve
+# BASE_IMAGE statically. Konflux builds override it via build-args-file
+# (build-args/konflux.cuda.conf); keep the two in sync when bumping the base image.
+ARG BASE_IMAGE=quay.io/aipcc/base-images/cuda13.0-torch2.13-el9.8:1797603569@sha256:eb9b8d2facfc462680f9d396a9b326f062f89fc2c86c284ea49039240231353f
 
 ######################################################
 # mongocli-builder (build stage only, not published) #
