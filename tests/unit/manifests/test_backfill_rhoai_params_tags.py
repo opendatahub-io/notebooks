@@ -94,3 +94,107 @@ def test_backfill_params_env_does_not_rewrite_older_streams(tmp_path: Path) -> N
     assert errors == []
     assert changed == 0
     assert params.read_text(encoding="utf-8") == body
+
+
+_OTHER_DIGEST = "sha256:" + "b" * 64
+_DIGEST_ONLY_36 = f"registry.redhat.io/{_REPO}@{_SAMPLE_DIGEST}"
+
+
+def _fake_registry(monkeypatch: pytest.MonkeyPatch, images: dict[str, mod.skopeo_inspect.InspectedImage]) -> list[str]:
+    """Patch skopeo so only ``images`` exist; return the list of inspected refs."""
+    inspected: list[str] = []
+
+    def inspect_image(image_ref: str) -> mod.skopeo_inspect.InspectedImage:
+        inspected.append(image_ref)
+        if image_ref not in images:
+            msg = f"skopeo inspect failed for {image_ref}: manifest unknown"
+            raise ValueError(msg)
+        return images[image_ref]
+
+    monkeypatch.setattr(mod.skopeo_inspect, "inspect_image", inspect_image)
+    return inspected
+
+
+def _labelled(version: str, release: str, digest: str = _SAMPLE_DIGEST) -> mod.skopeo_inspect.InspectedImage:
+    return mod.skopeo_inspect.InspectedImage(
+        digest=digest, payload={"Digest": digest, "Labels": {"version": version, "release": release}}
+    )
+
+
+def test_backfill_line_rejects_unpublished_v_prefix_of_unprefixed_catalog_tag(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: ["3.6.0-123", "123"])
+    inspected = _fake_registry(monkeypatch, {})
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert new_value == _DIGEST_ONLY_36
+    assert err is not None
+    assert f"registry.redhat.io/{_REPO}:v3.6.0-123 is not resolvable" in err
+    assert f"registry.redhat.io/{_REPO}:v3.6.0-123" in inspected
+
+
+def test_backfill_line_writes_unprefixed_catalog_tag_once_v_form_is_verified(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: ["3.6.0-123", "123"])
+    _fake_registry(
+        monkeypatch,
+        {f"registry.redhat.io/{_REPO}:v3.6.0-123": mod.skopeo_inspect.InspectedImage(_SAMPLE_DIGEST, {})},
+    )
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert err is None
+    assert new_value == f"registry.redhat.io/{_REPO}:v3.6.0-123@{_SAMPLE_DIGEST}"
+
+
+def test_backfill_line_rejects_label_derived_tag_absent_from_registry(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: [])
+    _fake_registry(monkeypatch, {f"quay.io/{_REPO}@{_SAMPLE_DIGEST}": _labelled("3.6.0", "1793421266")})
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert new_value == _DIGEST_ONLY_36
+    assert err is not None
+    assert f"registry.redhat.io/{_REPO}:{_TAG_36} is not resolvable" in err
+
+
+def test_backfill_line_rejects_label_derived_tag_with_different_digest(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: [])
+    _fake_registry(
+        monkeypatch,
+        {
+            f"quay.io/{_REPO}@{_SAMPLE_DIGEST}": _labelled("3.6.0", "1793421266"),
+            f"registry.redhat.io/{_REPO}:{_TAG_36}": mod.skopeo_inspect.InspectedImage(_OTHER_DIGEST, {}),
+        },
+    )
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert new_value == _DIGEST_ONLY_36
+    assert err is not None
+    assert f"resolves to {_OTHER_DIGEST}, not {_SAMPLE_DIGEST}" in err
+
+
+def test_backfill_line_writes_verified_label_derived_tag(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: [])
+    _fake_registry(
+        monkeypatch,
+        {
+            f"quay.io/{_REPO}@{_SAMPLE_DIGEST}": _labelled("3.6.0", "1793421266"),
+            f"registry.redhat.io/{_REPO}:{_TAG_36}": mod.skopeo_inspect.InspectedImage(_SAMPLE_DIGEST, {}),
+        },
+    )
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert err is None
+    assert new_value == f"registry.redhat.io/{_REPO}:{_TAG_36}@{_SAMPLE_DIGEST}"
+
+
+def test_backfill_line_reports_missing_tag_when_no_candidate(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(mod, "lookup_tag_for_digest", lambda *_args: [])
+    _fake_registry(monkeypatch, {})
+
+    new_value, err = mod.backfill_line(_KEY_36, _DIGEST_ONLY_36)
+
+    assert new_value == _DIGEST_ONLY_36
+    assert err == f"{_KEY_36}: no pinned tag for digest {_SAMPLE_DIGEST}"
